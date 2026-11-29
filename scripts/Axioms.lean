@@ -20,3 +20,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.EnergyGap.massGap
 #print axioms YangMillsMassGap.energyGap_iff_massGap
 #print axioms YangMillsMassGap.energyGapToMassGap
+#print axioms YangMillsMassGap.measure_timeLow_eq_zero
+#print axioms YangMillsMassGap.projection_energyLow_eq_zero_of_decay
+#print axioms YangMillsMassGap.diagonal_vacuum
+#print axioms YangMillsMassGap.energyGap_of_decay
