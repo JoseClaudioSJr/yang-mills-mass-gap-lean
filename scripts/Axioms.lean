@@ -1,5 +1,8 @@
 import YangMillsMassGap
 
+-- Keep each `#print axioms` report on one line so check_axioms.sh can match it.
+set_option format.width 10000
+
 #print axioms YangMillsMassGap.Spectral.inner_projection_self
 #print axioms YangMillsMassGap.Spectral.diagonal_real_eq
 #print axioms YangMillsMassGap.Spectral.projection_eq_zero_iff
