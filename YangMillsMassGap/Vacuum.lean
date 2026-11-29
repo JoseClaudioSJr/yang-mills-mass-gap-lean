@@ -26,7 +26,8 @@ theorem eq_of_inner_eq_norm_sq {F : Type*} [NormedAddCommGroup F] [InnerProductS
     {φ χ : F} (hn : ‖χ‖ = ‖φ‖) (hi : inner ℂ φ χ = ((‖φ‖ ^ 2 : ℝ) : ℂ)) : χ = φ := by
   have hre : RCLike.re (inner ℂ χ φ) = ‖φ‖ ^ 2 := by
     rw [← inner_conj_symm, hi]
-    simp
+    simp only [RCLike.star_def, Complex.conj_ofReal, RCLike.re_to_complex]
+    rw [Complex.ofReal_re]
   have h : ‖χ - φ‖ ^ 2 = 0 := by
     rw [norm_sub_sq (𝕜 := ℂ), hn, hre]
     ring
