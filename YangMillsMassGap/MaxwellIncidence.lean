@@ -29,6 +29,7 @@ fed to the influence/drift machinery.
 set_option autoImplicit false
 
 open scoped Classical
+open Matrix
 
 noncomputable section
 
