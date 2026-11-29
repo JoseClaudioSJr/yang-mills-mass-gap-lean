@@ -49,9 +49,8 @@ theorem measure_timeLow_eq_zero {μ : Measure Spacetime} [IsFiniteMeasure μ]
     have hp' : 1 < Real.exp (-(t * time p)) := by
       simpa [Real.norm_eq_abs, Real.abs_exp] using hp
     by_contra hcon
-    push_neg at hcon
     have h0 : -(t * time p) ≤ 0 := by
-      have := mul_nonneg ht hcon
+      have := mul_nonneg ht (not_lt.1 hcon)
       linarith
     linarith [Real.exp_le_one_iff.2 h0]
   have hE : ∀ n : ℕ, μ {p | time p ≤ Δ - 1 / ((n : ℝ) + 1)} = 0 := by
@@ -145,7 +144,7 @@ theorem projection_energyLow_vacuum (hT : T.Axioms) (Δ : ℝ) :
     T.energyMomentum.projection (energyLowRegion Δ) T.fields.vacuum.1 = 0 := by
   have hE : T.energyMomentum.diagonal T.fields.vacuum.1 (energyLowRegion Δ) = 0 := by
     rw [diagonal_vacuum hT, Measure.dirac_apply' _ (measurableSet_energyLowRegion Δ)]
-    simp [energyLowRegion, Set.indicator_apply]
+    simp [energyLowRegion]
   have h := Spectral.diagonal_real_eq T.energyMomentum (measurableSet_energyLowRegion Δ)
     T.fields.vacuum.1
   rw [measureReal_def, hE, ENNReal.toReal_zero] at h

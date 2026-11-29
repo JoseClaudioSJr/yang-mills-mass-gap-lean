@@ -19,7 +19,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `boostLorentz` | boosts as elements of the public `ProperLorentz` (det 1, preserve `p²` and the cone) | proved |
 | `energyGap_iff_massGap` | W0 → `EnergyGap T Δ ↔ MassGap T Δ` | proved |
 | `projection_zero_eq_zero_of_orthogonal` | W0 → `ψ ⊥ Ω → P({0}) ψ = 0` (the zero-momentum sector is `ℂΩ`) | proved |
-| gap ⇔ exponential decay | `μ_ψ([0,Δ)) = 0 ↔ ⟨ψ, e^{-tH} ψ⟩ ≤ ‖ψ‖² e^{-Δt}` | planned |
+| `energyGap_of_decay` | W0–W2 → decay `⟨φ, e^{-tH} φ⟩ ≤ A_φ e^{-Δt}` on a set whose closed span contains `Ω^⊥` → `EnergyGap T Δ` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
@@ -45,6 +45,16 @@ listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
 3. **Support argument** (`Equivalence.lean`): `μ_ψ` vanishes off the cone (spectrum condition) and
    off its support. A support point in the cone with `p ≠ 0, p² < Δ²` is boosted into the open set
    `{q ≠ 0, q⁰ < Δ}`, which carries positive `B_*μ_ψ = μ_{U(g)ψ}` mass, contradicting the energy gap.
+
+## Interface for a proof of `Δ > 0`
+
+`energyGap_of_decay` is the hypothesis a constructive argument has to deliver: a family `S` of
+vectors whose closed span contains `Ω^⊥`, each with `⟨φ, e^{-tH} φ⟩ ≤ A_φ e^{-Δt}` at one common
+rate `Δ > 0` (constants may depend on `φ`). Here `⟨φ, e^{-tH} φ⟩` is written through the spectral
+measure (`heat`), since the public API has no operator `e^{-tH}`. Two-point functions of single local
+fields are not total in general; on the Euclidean side `S` should come from products of local
+observables. Linking `heat` to the Euclidean correlations of the construction (OS reconstruction,
+selected phase) is a separate, still open, interface step.
 
 ## Build
 
