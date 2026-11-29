@@ -114,12 +114,14 @@ def centerL2 (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ
 /-- Center-invariant classes: `⋂_g ker (U_g − 1)`. -/
 def invariantSubspace (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ) :
     Submodule ℝ (Lp ℝ 2 μ) :=
-  ⨅ g : G, LinearMap.ker (centerL2 hpres g - ContinuousLinearMap.id ℝ (Lp ℝ 2 μ))
+  ⨅ g : G, LinearMap.ker
+    ((centerL2 hpres g - ContinuousLinearMap.id ℝ (Lp ℝ 2 μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) :
+      Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ)
 
 theorem isClosed_invariantSubspace
     (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ) :
     IsClosed (invariantSubspace hpres : Set (Lp ℝ 2 μ)) := by
-  rw [invariantSubspace, Submodule.iInf_coe]
+  rw [invariantSubspace, Submodule.coe_iInf]
   exact isClosed_iInter fun g =>
     ContinuousLinearMap.isClosed_ker (centerL2 hpres g - ContinuousLinearMap.id ℝ (Lp ℝ 2 μ))
 
@@ -136,7 +138,7 @@ def neutralCentered (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U
 theorem isClosed_neutralCentered
     (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ) :
     IsClosed (neutralCentered hpres : Set (Lp ℝ 2 μ)) := by
-  rw [neutralCentered, Submodule.inf_coe]
+  rw [neutralCentered, Submodule.coe_inf]
   exact (isClosed_invariantSubspace hpres).inter (Submodule.isClosed_orthogonal _)
 
 end Center
