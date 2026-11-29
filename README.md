@@ -15,6 +15,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 |---|---|---|
 | `Spectral.projection_eq_zero_iff` | `P(A) = 0 ↔ ∀ ψ, μ_ψ(A) = 0` | proved |
 | `MassGap.energyGap` | W0 → `MassGap T Δ → EnergyGap T Δ` | proved |
+| `diagonal_onStates` | W0 → `μ_{U(g)ψ} = ((Λ⁻¹)†)_* μ_ψ` (Poincaré covariance, public axioms only) | proved |
 | `EnergyGapToMassGap` | W0–W3 → `EnergyGap T Δ → MassGap T Δ` | open (stated as a `Prop`) |
 | `projection_zero_eq_zero_of_orthogonal` | W0 → `ψ ⊥ Ω → P({0}) ψ = 0` (the zero-momentum sector is `ℂΩ`) | proved |
 | gap ⇔ exponential decay | `μ_ψ([0,Δ)) = 0 ↔ ⟨ψ, e^{-tH} ψ⟩ ≤ ‖ψ‖² e^{-Δt}` | planned |
@@ -31,10 +32,9 @@ listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 ## Plan for `EnergyGapToMassGap`
 
-1. Lorentz covariance of the diagonal measures, `μ_{U(Λ)ψ} = (Λ^{-T})_* μ_ψ`, from the public
-   `spectralRepresentation`, `PoincareAction.productCoordinates` and `translationCompatibility`.
-   The internal construction already proves this for its own structure
-   (`YM.Boundary.Action.placed`, `YM/Fields/Spectrum.lean`); the public statement must be re-derived.
+1. ✅ Lorentz covariance of the diagonal measures, `μ_{U(g)ψ} = ((Λ⁻¹)†)_* μ_ψ`
+   (`YangMillsMassGap/Covariance.lean`), re-derived from the public fields only. The internal
+   construction proves the analogue for its own structure (`YM.Boundary.Action.placed`).
 2. A countable family of boosts `Λₙ` with `massLowRegion Δ ∩ cone ⊆ ⋃ₙ Λₙ⁻¹(energyLowRegion Δ)`
    (rest frame for `p² > 0`, strong boosts for lightlike `p ≠ 0`).
 3. Conclude `μ_ψ(massLowRegion Δ) ≤ Σₙ μ_{U(Λₙ)ψ}(energyLowRegion Δ) = 0`.
