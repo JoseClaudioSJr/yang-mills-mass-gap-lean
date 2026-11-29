@@ -44,3 +44,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.RG.exp_neg_two_mul_le_one_sub
 #print axioms YangMillsMassGap.RG.ratio_lower_bound
 #print axioms YangMillsMassGap.RG.ratio_pos
+#print axioms YangMillsMassGap.Block.dirichlet_identity
+#print axioms YangMillsMassGap.Block.sum_cubes
+#print axioms YangMillsMassGap.Block.drift_le
+#print axioms YangMillsMassGap.Block.drift_le_uniform
