@@ -72,6 +72,7 @@ variable {X U : Type*} [Fintype X] [Fintype U] [DecidableEq U]
 /-- Multiplicity of a unit: the number of cubes containing it. -/
 def mult (V : X → Finset U) (e : U) : ℝ := ∑ x, if e ∈ V x then (1 : ℝ) else 0
 
+omit [Fintype U] in
 theorem mult_nonneg (V : X → Finset U) (e : U) : 0 ≤ mult V e :=
   Finset.sum_nonneg fun x _ => by split_ifs <;> norm_num
 

@@ -27,6 +27,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `energyGap_of_lattice_decay` | uniform lattice rate `rₙ ≤ e^{-Δaₙ}`, lattice decay with `C_φ` independent of `n`, convergence to `⟨φ,e^{-tH}φ⟩` → continuum `EnergyGap T Δ` | proved |
 | `Dobrushin.decay_of_influence` | weighted Dobrushin `∑_y c_xy e^{α d(x,y)} ≤ 1−ε` and `δ ≤ cδ + b`, `b` localized at `x₀` → `δ_x ≤ (b_{x₀}/ε) e^{-α d(x,x₀)}` (deterministic core) | proved |
 | `RG.ratio_lower_bound` | `ρ_{k+1} ≥ ρ_k(1−x_k)`, `0 ≤ x_k ≤ 1/2`, `∑x_k < ∞` → `ρ_n ≥ ρ_0 e^{-2∑x_k} > 0` | proved |
+| `Block.dirichlet_identity`, `Block.drift_le_uniform` | `−⟨f, L_block f⟩ = ∑ₓ‖f − Pₓf‖²` for orthogonal `Pₓ`; weighted column condition → drift `≤ −ω m_min D_w` (algebra only: no coupling, no BP₀) | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
