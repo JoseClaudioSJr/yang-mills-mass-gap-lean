@@ -21,6 +21,8 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `projection_zero_eq_zero_of_orthogonal` | W0 → `ψ ⊥ Ω → P({0}) ψ = 0` (the zero-momentum sector is `ℂΩ`) | proved |
 | `energyGap_of_decay` | W0–W2 → decay `⟨φ, e^{-tH} φ⟩ ≤ A_φ e^{-Δt}` on a set whose closed span contains `Ω^⊥` → `EnergyGap T Δ` | proved |
 | `Transfer.norm_pow_le_of_clustering` | lattice: self-adjoint `T`, `TΩ = Ω`, `‖Tⁿv‖ ≤ C_v rⁿ` on a family total in `Ω^⊥` → `‖Tⁿw‖ ≤ rⁿ‖w‖` on `Ω^⊥` | proved |
+| `RG.cov_eq_cov_condExp_add_integral_condCov` | law of total covariance in `L²`: `Cov(X,Y) = Cov(X_G,Y_G) + ∫ C_G(X,Y)` | proved |
+| `RG.abs_cov_le_of_RG_bounds` | IR bound on `Cov(X_G,Y_G)` + integrated UV bound on `∫|C_G|` → clustering at rate `min m₁ m₂` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
