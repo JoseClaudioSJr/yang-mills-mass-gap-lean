@@ -31,3 +31,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Transfer.norm_apply_le_of_inner_clustering
 #print axioms YangMillsMassGap.RG.cov_eq_cov_condExp_add_integral_condCov
 #print axioms YangMillsMassGap.RG.abs_cov_le_of_RG_bounds
+#print axioms YangMillsMassGap.seq_pow_le
+#print axioms YangMillsMassGap.le_of_seq_bound
+#print axioms YangMillsMassGap.OSData.sq_le
+#print axioms YangMillsMassGap.OSData.null_preserved
+#print axioms YangMillsMassGap.OSData.contraction
+#print axioms YangMillsMassGap.OSData.gap_of_clustering
