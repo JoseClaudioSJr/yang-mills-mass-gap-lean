@@ -55,3 +55,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Gibbs.dirichlet_condExp
 #print axioms YangMillsMassGap.Gibbs.isClosed_invariantSubspace
 #print axioms YangMillsMassGap.Gibbs.isClosed_neutralCentered
+#print axioms YangMillsMassGap.Gibbs.condExp_comp_smul
+#print axioms YangMillsMassGap.Gibbs.condProj_centerL2_comm
+#print axioms YangMillsMassGap.Gibbs.condProj_constOne
+#print axioms YangMillsMassGap.Gibbs.condProj_mem_neutralCentered

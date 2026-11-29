@@ -20,9 +20,10 @@ the links outside the cube, `μ` the Gibbs measure and `K` the block kernel.
   the closed subspace of center-invariant classes, and the closed neutral
   mean-zero subspace `L²_{0,neutral}`.
 
-Not yet proved: `condProj` commutes with `centerL2` (this needs the center action
-to preserve the outside σ-algebra, i.e. to act link by link), hence that each
-block projection preserves `L²_{0,neutral}`.
+* `condProj_centerL2_comm`: if the center action preserves `μ` and is local
+  (maps the outside σ-algebra into itself, i.e. acts link by link), then
+  `Pₓ U_g = U_g Pₓ`; with `Pₓ 1 = 1`, each block projection preserves
+  `L²_{0,neutral}` (`condProj_mem_neutralCentered`).
 -/
 
 set_option autoImplicit false
@@ -140,6 +141,90 @@ theorem isClosed_neutralCentered
     IsClosed (neutralCentered hpres : Set (Lp ℝ 2 μ)) := by
   rw [neutralCentered, Submodule.coe_inf]
   exact (isClosed_invariantSubspace hpres).inter (Submodule.isClosed_orthogonal _)
+
+/-! ## Commutation of block projections with the center action -/
+
+/-- The center acts by measurable bijections. -/
+theorem measurableEmbedding_smul
+    (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ) (g : G) :
+    MeasurableEmbedding (fun U : Ω => g • U) :=
+  (MeasurableEquiv.mk (MulAction.toPerm g) (hpres g).measurable
+    (hpres g⁻¹).measurable).measurableEmbedding
+
+/-- **Conditional expectation commutes with a local, measure-preserving center
+transformation.** Locality: `g • ·` maps the outside σ-algebra `mO` into itself. -/
+theorem condExp_comp_smul (hm : mO ≤ m₀)
+    (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ)
+    (hloc : ∀ g : G, ∀ A : Set Ω, MeasurableSet[mO] A →
+      MeasurableSet[mO] ((fun U : Ω => g • U) ⁻¹' A))
+    (g : G) {f : Ω → ℝ} (hf : Integrable f μ) :
+    (fun U => (μ[f | mO]) (g • U)) =ᵐ[μ] μ[(fun U => f (g • U)) | mO] := by
+  have hemb := measurableEmbedding_smul hpres g
+  have hfg : Integrable (fun U => f (g • U)) μ := (hpres g).integrable_comp_of_integrable hf
+  refine ae_eq_condExp_of_forall_setIntegral_eq hm hfg ?_ ?_ ?_
+  · intro s _ _
+    exact ((hpres g).integrable_comp_of_integrable
+      (integrable_condExp (m := mO) (μ := μ) (f := f))).integrableOn
+  · intro s hs _
+    have hset : s = (fun U : Ω => g • U) ⁻¹' ((fun U : Ω => g⁻¹ • U) ⁻¹' s) := by
+      ext x
+      simp
+    rw [hset, (hpres g).setIntegral_preimage_emb hemb,
+      (hpres g).setIntegral_preimage_emb hemb, setIntegral_condExp hm hf (hloc g⁻¹ s hs)]
+  · have hTm : @Measurable Ω Ω mO mO (fun U : Ω => g • U) := fun A hA => hloc g A hA
+    exact ⟨_, (stronglyMeasurable_condExp (m := mO) (μ := μ) (f := f)).comp_measurable hTm,
+      EventuallyEq.rfl⟩
+
+/-- **`Pₓ U_g = U_g Pₓ` on `L²(μ)`.** -/
+theorem condProj_centerL2_comm (hm : mO ≤ m₀)
+    (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ)
+    (hloc : ∀ g : G, ∀ A : Set Ω, MeasurableSet[mO] A →
+      MeasurableSet[mO] ((fun U : Ω => g • U) ⁻¹' A))
+    (g : G) (f : Lp ℝ 2 μ) :
+    condProj hm (centerL2 hpres g f) = centerL2 hpres g (condProj hm f) := by
+  apply Lp.ext
+  have hP : ∀ u : Lp ℝ 2 μ, (condProj hm u : Ω → ℝ) =ᵐ[μ] μ[(u : Ω → ℝ) | mO] := by
+    intro u
+    have h := (Lp.memLp u).condExpL2_ae_eq_condExp (𝕜 := ℝ) hm
+    rwa [Lp.toLp_coeFn] at h
+  have h2 : (centerL2 hpres g f : Ω → ℝ) =ᵐ[μ] fun U => f (g⁻¹ • U) :=
+    Lp.coeFn_compMeasurePreserving f (hpres g⁻¹)
+  have h3 : μ[(centerL2 hpres g f : Ω → ℝ) | mO] =ᵐ[μ] μ[(fun U => f (g⁻¹ • U)) | mO] :=
+    condExp_congr_ae h2
+  have hfint : Integrable (f : Ω → ℝ) μ :=
+    MemLp.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2) (Lp.memLp f)
+  have h4 := condExp_comp_smul hm hpres hloc g⁻¹ hfint
+  have h6 : (fun U => (condProj hm f : Ω → ℝ) (g⁻¹ • U)) =ᵐ[μ]
+      fun U => (μ[(f : Ω → ℝ) | mO]) (g⁻¹ • U) :=
+    (hpres g⁻¹).quasiMeasurePreserving.ae_eq_comp (hP f)
+  have h7 : (centerL2 hpres g (condProj hm f) : Ω → ℝ) =ᵐ[μ]
+      fun U => (condProj hm f : Ω → ℝ) (g⁻¹ • U) :=
+    Lp.coeFn_compMeasurePreserving _ (hpres g⁻¹)
+  exact (hP _).trans (h3.trans (h4.symm.trans (h6.symm.trans h7.symm)))
+
+/-- `Pₓ 1 = 1`. -/
+theorem condProj_constOne (hm : mO ≤ m₀) : condProj hm (constOne (μ := μ)) = constOne :=
+  condExpL2_indicator_of_measurable hm MeasurableSet.univ (measure_ne_top μ _) (1 : ℝ)
+
+/-- **Each block projection preserves `L²_{0,neutral}`.** -/
+theorem condProj_mem_neutralCentered (hm : mO ≤ m₀)
+    (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ)
+    (hloc : ∀ g : G, ∀ A : Set Ω, MeasurableSet[mO] A →
+      MeasurableSet[mO] ((fun U : Ω => g • U) ⁻¹' A))
+    {f : Lp ℝ 2 μ} (hf : f ∈ neutralCentered hpres) :
+    condProj hm f ∈ neutralCentered hpres := by
+  obtain ⟨hinv, hcen⟩ := hf
+  have hinv' : ∀ g : G, centerL2 hpres g f = f := by
+    intro g
+    have h := (Submodule.mem_iInf _).1 hinv g
+    rw [LinearMap.mem_ker] at h
+    exact sub_eq_zero.1 h
+  refine ⟨(Submodule.mem_iInf _).2 fun g => ?_, ?_⟩
+  · rw [LinearMap.mem_ker]
+    show centerL2 hpres g (condProj hm f) - condProj hm f = 0
+    rw [← condProj_centerL2_comm hm hpres hloc g f, hinv' g, sub_self]
+  · rw [Submodule.mem_orthogonal_singleton_iff_inner_right] at hcen ⊢
+    rw [← condProj_symm, condProj_constOne, hcen]
 
 end Center
 
