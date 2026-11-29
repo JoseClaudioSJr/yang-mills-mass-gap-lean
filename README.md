@@ -33,6 +33,9 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Gibbs.isClosed_neutralCentered` | center action on `L²` (`f ↦ f(g⁻¹·)`), closed neutral mean-zero subspace | proved |
 | `Gibbs.condProj_centerL2_comm`, `condProj_mem_neutralCentered` | local, measure-preserving center action ⇒ `Pₓ U_g = U_g Pₓ`; with `Pₓ1 = 1`, each `Pₓ` preserves `L²_{0,neutral}` | proved |
 | `Maxwell.treeGauge_positiveDefinite`, `D2_gram_det` | tree (axial) gauge: `D_I` injective ⇒ `D_Iᵀ D_I` positive definite and invertible; exact `d=2, n=2` check (`det = 4`) | proved |
+| `Cube.link_trichotomy`, `Cube.forest_not_boundary` | cube `{0,…,n}^d`: links split into boundary `B`, axial forest `T`, free `I` (`T ∩ B = ∅`) | proved |
+| `Cube.eq_zero_of_closed` | axial gauge, `d ≥ 2`: a closed 1-form vanishing on `B ∪ T` vanishes on every link (two inductions) | proved |
+| `Cube.DI_mulVec_eq_zero_iff`, `Cube.DI_injective`, `Cube.DI_gram_posDef` | free-link incidence matrix `D_I` (extend by zero, then curl): kernel = closed forms vanishing on `B ∪ T`, hence `D_I` injective and `D_Iᵀ D_I ≻ 0` for every `n` and every `d ≥ 2` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):

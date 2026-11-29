@@ -48,7 +48,7 @@ theorem axial_zero_below_top {v : Vert m} (hv : InCube n v)
     (hlt : v (Fin.last m) + 1 < n) : A v (Fin.last m) = 0 := by
   by_cases h : ∀ i, i ≠ Fin.last m → 0 < v i ∧ v i < n
   · exact hT v _ ⟨hv, by omega⟩ ⟨rfl, h, hlt⟩
-  · simp only [not_forall, _root_.not_imp] at h
+  · simp only [not_forall] at h
     obtain ⟨i, hi, hface⟩ := h
     exact axial_zero_of_face hB hv (by omega) hi hface
 
