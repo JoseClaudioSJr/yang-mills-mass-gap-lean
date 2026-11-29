@@ -32,6 +32,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Gibbs.dirichlet_condExp` | block Dirichlet identity for the `L²` conditional expectations (idempotent, self-adjoint) | proved |
 | `Gibbs.isClosed_neutralCentered` | center action on `L²` (`f ↦ f(g⁻¹·)`), closed neutral mean-zero subspace | proved |
 | `Gibbs.condProj_centerL2_comm`, `condProj_mem_neutralCentered` | local, measure-preserving center action ⇒ `Pₓ U_g = U_g Pₓ`; with `Pₓ1 = 1`, each `Pₓ` preserves `L²_{0,neutral}` | proved |
+| `Maxwell.treeGauge_positiveDefinite`, `D2_gram_det` | tree (axial) gauge: `D_I` injective ⇒ `D_Iᵀ D_I` positive definite and invertible; exact `d=2, n=2` check (`det = 4`) | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
