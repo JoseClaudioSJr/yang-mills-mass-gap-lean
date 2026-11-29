@@ -144,6 +144,7 @@ theorem isClosed_neutralCentered
 
 /-! ## Commutation of block projections with the center action -/
 
+omit [IsFiniteMeasure μ] in
 /-- The center acts by measurable bijections. -/
 theorem measurableEmbedding_smul
     (hpres : ∀ g : G, MeasurePreserving (fun U : Ω => g • U) μ μ) (g : G) :
@@ -213,13 +214,13 @@ theorem condProj_mem_neutralCentered (hm : mO ≤ m₀)
       MeasurableSet[mO] ((fun U : Ω => g • U) ⁻¹' A))
     {f : Lp ℝ 2 μ} (hf : f ∈ neutralCentered hpres) :
     condProj hm f ∈ neutralCentered hpres := by
-  obtain ⟨hinv, hcen⟩ := hf
+  obtain ⟨hinv, hcen⟩ := Submodule.mem_inf.1 hf
   have hinv' : ∀ g : G, centerL2 hpres g f = f := by
     intro g
     have h := (Submodule.mem_iInf _).1 hinv g
     rw [LinearMap.mem_ker] at h
     exact sub_eq_zero.1 h
-  refine ⟨(Submodule.mem_iInf _).2 fun g => ?_, ?_⟩
+  refine Submodule.mem_inf.2 ⟨(Submodule.mem_iInf _).2 fun g => ?_, ?_⟩
   · rw [LinearMap.mem_ker]
     show centerL2 hpres g (condProj hm f) - condProj hm f = 0
     rw [← condProj_centerL2_comm hm hpres hloc g f, hinv' g, sub_self]
