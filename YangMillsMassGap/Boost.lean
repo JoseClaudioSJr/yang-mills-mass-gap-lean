@@ -68,7 +68,8 @@ theorem spacetime_ext {x y : Spacetime} (ht : time x = time y)
 /-- `⟨x, y⟩ = x⁰ y⁰ + ⟨x⃗, y⃗⟩`. -/
 theorem inner_spacetime (x y : Spacetime) :
     inner ℝ x y = time x * time y + inner ℝ (spatial x) (spatial y) := by
-  simp [PiLp.inner_apply, Fin.sum_univ_castSucc, time, spatial, timeAxis] <;> ring
+  simp [PiLp.inner_apply, Fin.sum_univ_castSucc, time, spatial, timeAxis]
+  ring
 
 theorem mem_forwardCone_iff (x : Spacetime) :
     x ∈ forwardCone ↔ 0 ≤ time x ∧ 0 ≤ minkowskiSquare x := by

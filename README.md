@@ -16,7 +16,8 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Spectral.projection_eq_zero_iff` | `P(A) = 0 ↔ ∀ ψ, μ_ψ(A) = 0` | proved |
 | `MassGap.energyGap` | W0 → `MassGap T Δ → EnergyGap T Δ` | proved |
 | `diagonal_onStates` | W0 → `μ_{U(g)ψ} = ((Λ⁻¹)†)_* μ_ψ` (Poincaré covariance, public axioms only) | proved |
-| `EnergyGapToMassGap` | W0–W3 → `EnergyGap T Δ → MassGap T Δ` | open (stated as a `Prop`) |
+| `boostLorentz` | boosts as elements of the public `ProperLorentz` (det 1, preserve `p²` and the cone) | proved |
+| `energyGap_iff_massGap` | W0 → `EnergyGap T Δ ↔ MassGap T Δ` | proved |
 | `projection_zero_eq_zero_of_orthogonal` | W0 → `ψ ⊥ Ω → P({0}) ψ = 0` (the zero-momentum sector is `ℂΩ`) | proved |
 | gap ⇔ exponential decay | `μ_ψ([0,Δ)) = 0 ↔ ⟨ψ, e^{-tH} ψ⟩ ≤ ‖ψ‖² e^{-Δt}` | planned |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
@@ -30,14 +31,20 @@ The repository contains no `sorry` and no `axiom`. CI builds the library and fai
 listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
 (`scripts/check_axioms.sh`).
 
-## Plan for `EnergyGapToMassGap`
+## How `EnergyGap → MassGap` is proved
 
-1. ✅ Lorentz covariance of the diagonal measures, `μ_{U(g)ψ} = ((Λ⁻¹)†)_* μ_ψ`
-   (`YangMillsMassGap/Covariance.lean`), re-derived from the public fields only. The internal
-   construction proves the analogue for its own structure (`YM.Boundary.Action.placed`).
-2. A countable family of boosts `Λₙ` with `massLowRegion Δ ∩ cone ⊆ ⋃ₙ Λₙ⁻¹(energyLowRegion Δ)`
-   (rest frame for `p² > 0`, strong boosts for lightlike `p ≠ 0`).
-3. Conclude `μ_ψ(massLowRegion Δ) ≤ Σₙ μ_{U(Λₙ)ψ}(energyLowRegion Δ) = 0`.
+1. **Covariance** (`Covariance.lean`): `μ_{U(g)ψ} = ((Λ⁻¹)†)_* μ_ψ`, derived from the public fields
+   only (`spectralRepresentation`, `translationCompatibility`, `PoincareAction.composition`,
+   `unitary`, `productCoordinates`, `translationCoordinates`). The internal construction proves the
+   analogue for its own structure (`YM.Boundary.Action.placed`).
+2. **Boosts** (`Boost.lean`): `boostL e t` for a unit spatial direction `e`, built as an element of
+   the public `ProperLorentz`. The determinant is `1` because `D(t) = D(t/2)²` and, conjugating by
+   the spatial reflection, `D(−t) = D(t)`. Boosts are self-adjoint for the Euclidean inner product.
+   `exists_boost_time_lt`: every `p ≠ 0` in the forward cone with `p² < Δ²` is boosted to energy
+   `< Δ` (rest frame for timelike `p`, a strong boost for lightlike `p`).
+3. **Support argument** (`Equivalence.lean`): `μ_ψ` vanishes off the cone (spectrum condition) and
+   off its support. A support point in the cone with `p ≠ 0, p² < Δ²` is boosted into the open set
+   `{q ≠ 0, q⁰ < Δ}`, which carries positive `B_*μ_ψ = μ_{U(g)ψ}` mass, contradicting the energy gap.
 
 ## Build
 
@@ -53,3 +60,5 @@ Lean 4.32.0 and Mathlib `81a5d257`, the same pins as the upstream construction.
 
 Project code: MIT (see `LICENSE`). `PublicTheory.lean` is a verbatim copy from
 OpenAI-YM-20261028 under Apache-2.0; its licence and notice are in `third_party/OpenAI-YM-20261028/`.
+`YangMillsMassGap/Boost.lean` adapts the boost construction and determinant argument of
+`YM/Mink/Boost.lean` from the same source (Apache-2.0), rewritten against the public definitions.
