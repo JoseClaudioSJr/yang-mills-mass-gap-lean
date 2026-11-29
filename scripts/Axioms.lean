@@ -63,3 +63,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Maxwell.treeGauge_det_ne_zero
 #print axioms YangMillsMassGap.Maxwell.D2_gram_det
 #print axioms YangMillsMassGap.Maxwell.D2_gram_posDef
+#print axioms YangMillsMassGap.Cube.axial_zero_below_top
+#print axioms YangMillsMassGap.Cube.transverse_zero
+#print axioms YangMillsMassGap.Cube.top_axial_zero
+#print axioms YangMillsMassGap.Cube.eq_zero_of_closed
