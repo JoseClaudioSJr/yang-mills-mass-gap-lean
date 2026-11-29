@@ -48,3 +48,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Block.sum_cubes
 #print axioms YangMillsMassGap.Block.drift_le
 #print axioms YangMillsMassGap.Block.drift_le_uniform
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.stationary
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.condExp_indicator_ae_eq
+#print axioms YangMillsMassGap.Gibbs.condProj_idem
+#print axioms YangMillsMassGap.Gibbs.condProj_symm
+#print axioms YangMillsMassGap.Gibbs.dirichlet_condExp
+#print axioms YangMillsMassGap.Gibbs.isClosed_invariantSubspace
+#print axioms YangMillsMassGap.Gibbs.isClosed_neutralCentered

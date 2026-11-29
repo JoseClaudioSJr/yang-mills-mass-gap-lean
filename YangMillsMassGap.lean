@@ -12,3 +12,4 @@ import YangMillsMassGap.LatticeToContinuum
 import YangMillsMassGap.DobrushinInfluence
 import YangMillsMassGap.RGCorrelationRatio
 import YangMillsMassGap.BlockDrift
+import YangMillsMassGap.GibbsSpecification
