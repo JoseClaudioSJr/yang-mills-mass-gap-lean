@@ -16,7 +16,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Spectral.projection_eq_zero_iff` | `P(A) = 0 ↔ ∀ ψ, μ_ψ(A) = 0` | proved |
 | `MassGap.energyGap` | W0 → `MassGap T Δ → EnergyGap T Δ` | proved |
 | `EnergyGapToMassGap` | W0–W3 → `EnergyGap T Δ → MassGap T Δ` | open (stated as a `Prop`) |
-| vacuum sector | `ψ ⊥ Ω → μ_ψ({0}) = 0` | planned |
+| `projection_zero_eq_zero_of_orthogonal` | W0 → `ψ ⊥ Ω → P({0}) ψ = 0` (the zero-momentum sector is `ℂΩ`) | proved |
 | gap ⇔ exponential decay | `μ_ψ([0,Δ)) = 0 ↔ ⟨ψ, e^{-tH} ψ⟩ ≤ ‖ψ‖² e^{-Δt}` | planned |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
