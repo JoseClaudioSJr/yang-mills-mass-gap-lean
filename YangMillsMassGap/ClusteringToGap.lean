@@ -79,7 +79,7 @@ theorem norm_apply_le_of_decay (hT : IsSelfAdjoint T) {r C : ℝ} (hr : 0 ≤ r)
     · exact hpos
     · exfalso
       have hv0 : v = 0 := norm_eq_zero.1 hzero.symm
-      rw [hv0, map_zero, norm_zero, norm_zero, mul_zero] at hcon
+      simp only [hv0, map_zero, norm_zero, mul_zero] at hcon
       exact lt_irrefl _ hcon
   have hk : ∀ k : ℕ, ‖v‖ * ‖T v‖ ^ (2 ^ k) ≤ C * (r * ‖v‖) ^ (2 ^ k) := by
     intro k
@@ -123,8 +123,9 @@ theorem norm_apply_le_of_decay (hT : IsSelfAdjoint T) {r C : ℝ} (hr : 0 ≤ r)
     have hx : 0 < ‖T v‖ := lt_of_eq_of_lt hy0 hcon
     nlinarith [mul_pos hv hx]
 
+omit [CompleteSpace E] in
 /-- The decay bound passes to the span. -/
-theorem decay_of_mem_span {r : ℝ} (hr : 0 ≤ r) {D : Set E}
+theorem decay_of_mem_span {r : ℝ} {D : Set E}
     (hdecay : ∀ v ∈ D, ∃ C : ℝ, ∀ n : ℕ, ‖(T ^ n) v‖ ≤ C * r ^ n) {v : E}
     (hv : v ∈ Submodule.span ℂ D) : ∃ C : ℝ, ∀ n : ℕ, ‖(T ^ n) v‖ ≤ C * r ^ n := by
   induction hv using Submodule.span_induction with
@@ -154,7 +155,7 @@ theorem norm_apply_le_of_clustering (hT : IsSelfAdjoint T) (Ω : E) (D : Set E)
     isClosed_le (continuous_norm.comp T.continuous) (continuous_const.mul continuous_norm)
   have hspan : (Submodule.span ℂ D : Set E) ⊆ {w : E | ‖T w‖ ≤ r * ‖w‖} := by
     intro w hw
-    obtain ⟨C, hC⟩ := decay_of_mem_span hr hdecay hw
+    obtain ⟨C, hC⟩ := decay_of_mem_span hdecay hw
     exact norm_apply_le_of_decay hT hr w hC
   exact fun w hw => closure_minimal hspan hclosed (hD w hw)
 
