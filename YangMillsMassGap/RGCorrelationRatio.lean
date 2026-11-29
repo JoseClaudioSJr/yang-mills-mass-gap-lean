@@ -36,7 +36,7 @@ theorem exp_neg_two_mul_le_one_sub {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 2) :
     ring
   rw [he] at hE
   rw [Real.exp_neg]
-  exact (inv_le_comm₀ (Real.exp_pos _) hx1).1 hE
+  exact (inv_le_comm₀ (Real.exp_pos _) hx1).2 hE
 
 /-- **Summable losses keep the ratio bounded below.** -/
 theorem ratio_lower_bound (ρ x : ℕ → ℝ) (hx0 : ∀ k, 0 ≤ x k) (hx1 : ∀ k, x k ≤ 1 / 2)
