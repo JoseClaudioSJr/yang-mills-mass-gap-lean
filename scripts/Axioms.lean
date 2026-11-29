@@ -13,3 +13,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.translation_mul_eq_mul_translation
 #print axioms YangMillsMassGap.inner_translation_onStates
 #print axioms YangMillsMassGap.diagonal_onStates
+#print axioms YangMillsMassGap.det_boost
+#print axioms YangMillsMassGap.boostLorentz
+#print axioms YangMillsMassGap.boost_adjoint
+#print axioms YangMillsMassGap.exists_boost_time_lt
+#print axioms YangMillsMassGap.EnergyGap.massGap
+#print axioms YangMillsMassGap.energyGap_iff_massGap
+#print axioms YangMillsMassGap.energyGapToMassGap
