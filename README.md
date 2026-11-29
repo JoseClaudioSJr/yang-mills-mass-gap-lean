@@ -28,6 +28,9 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Dobrushin.decay_of_influence` | weighted Dobrushin `∑_y c_xy e^{α d(x,y)} ≤ 1−ε` and `δ ≤ cδ + b`, `b` localized at `x₀` → `δ_x ≤ (b_{x₀}/ε) e^{-α d(x,x₀)}` (deterministic core) | proved |
 | `RG.ratio_lower_bound` | `ρ_{k+1} ≥ ρ_k(1−x_k)`, `0 ≤ x_k ≤ 1/2`, `∑x_k < ∞` → `ρ_n ≥ ρ_0 e^{-2∑x_k} > 0` | proved |
 | `Block.dirichlet_identity`, `Block.drift_le_uniform` | `−⟨f, L_block f⟩ = ∑ₓ‖f − Pₓf‖²` for orthogonal `Pₓ`; weighted column condition → drift `≤ −ω m_min D_w` (algebra only: no coupling, no BP₀) | proved |
+| `Gibbs.IsGibbsKernel.condExp_indicator_ae_eq`, `stationary` | DLR kernel ⇒ `K(·,B)` is a version of `μ[1_B | F_out]`, and `μK = μ` | proved |
+| `Gibbs.dirichlet_condExp` | block Dirichlet identity for the `L²` conditional expectations (idempotent, self-adjoint) | proved |
+| `Gibbs.isClosed_neutralCentered` | center action on `L²` (`f ↦ f(g⁻¹·)`), closed neutral mean-zero subspace | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
