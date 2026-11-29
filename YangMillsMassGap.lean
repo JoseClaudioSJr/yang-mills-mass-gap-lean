@@ -9,3 +9,5 @@ import YangMillsMassGap.ClusteringToGap
 import YangMillsMassGap.RGMarginalTransfer
 import YangMillsMassGap.ReflectionPositivity
 import YangMillsMassGap.LatticeToContinuum
+import YangMillsMassGap.DobrushinInfluence
+import YangMillsMassGap.RGCorrelationRatio

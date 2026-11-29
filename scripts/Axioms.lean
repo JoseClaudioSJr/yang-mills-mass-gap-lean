@@ -39,3 +39,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.OSData.gap_of_clustering
 #print axioms YangMillsMassGap.pow_floor_le_exp
 #print axioms YangMillsMassGap.energyGap_of_lattice_decay
+#print axioms YangMillsMassGap.Dobrushin.weighted_le_of_influence
+#print axioms YangMillsMassGap.Dobrushin.decay_of_influence
+#print axioms YangMillsMassGap.RG.exp_neg_two_mul_le_one_sub
+#print axioms YangMillsMassGap.RG.ratio_lower_bound
+#print axioms YangMillsMassGap.RG.ratio_pos
