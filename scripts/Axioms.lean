@@ -73,3 +73,11 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.DI_injective
 #print axioms YangMillsMassGap.Cube.DI_gram_posDef
 #print axioms YangMillsMassGap.Cube.DI_gram_det_ne_zero
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.mem_translatedCube
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.gaussian_sync_coupling_lipschitz
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.gaussian_column_sum_eq_card
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.translation_mult_eq_card
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.gaussian_column_eq_mult
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.translationMult_eq_BlockMult
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.gaussianColumn_eq_finsetSum
+#print axioms YangMillsMassGap.GaussianScalarBenchmark.no_positive_weighted_contraction_of_gaussian

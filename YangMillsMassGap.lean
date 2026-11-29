@@ -17,3 +17,4 @@ import YangMillsMassGap.MaxwellTreeGauge
 import YangMillsMassGap.CubeGeometry
 import YangMillsMassGap.AxialGaugeInjective
 import YangMillsMassGap.MaxwellIncidence
+import YangMillsMassGap.GaussianScalarBenchmark
