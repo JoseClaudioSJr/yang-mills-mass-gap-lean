@@ -10,3 +10,6 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.translation_zeroSector
 #print axioms YangMillsMassGap.projection_zero_eq_zero_of_orthogonal
 #print axioms YangMillsMassGap.diagonal_zero_eq_zero_of_orthogonal
+#print axioms YangMillsMassGap.translation_mul_eq_mul_translation
+#print axioms YangMillsMassGap.inner_translation_onStates
+#print axioms YangMillsMassGap.diagonal_onStates
