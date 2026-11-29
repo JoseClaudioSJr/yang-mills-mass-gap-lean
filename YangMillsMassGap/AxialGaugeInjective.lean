@@ -1,4 +1,4 @@
-import Mathlib
+import YangMillsMassGap.CubeGeometry
 
 /-!
 # Axial gauge on the cube: a closed 1-form vanishing on `B ∪ T` vanishes
@@ -25,39 +25,6 @@ namespace YangMillsMassGap.Cube
 
 variable {m : ℕ}
 
-/-- Vertices with natural coordinates. -/
-abbrev Vert (m : ℕ) := Fin (m + 1) → ℕ
-
-/-- `v + e_μ`. -/
-def shift (v : Vert m) (μ : Fin (m + 1)) : Vert m := v + Pi.single μ 1
-
-@[simp] theorem shift_apply (v : Vert m) (μ i : Fin (m + 1)) :
-    shift v μ i = v i + if i = μ then 1 else 0 := by
-  simp [shift, Pi.single_apply]
-
-def InCube (n : ℕ) (v : Vert m) : Prop := ∀ i, v i ≤ n
-
-def Interior (n : ℕ) (v : Vert m) : Prop := ∀ i, 0 < v i ∧ v i < n
-
-/-- `(v, μ)` is a link of the cube. -/
-def IsLink (n : ℕ) (v : Vert m) (μ : Fin (m + 1)) : Prop := InCube n v ∧ v μ < n
-
-/-- Boundary link: neither endpoint is interior. -/
-def IsBoundary (n : ℕ) (v : Vert m) (μ : Fin (m + 1)) : Prop :=
-  ¬ Interior n v ∧ ¬ Interior n (shift v μ)
-
-/-- Axial forest link. -/
-def IsForest (n : ℕ) (v : Vert m) (μ : Fin (m + 1)) : Prop :=
-  μ = Fin.last m ∧ (∀ i, i ≠ Fin.last m → 0 < v i ∧ v i < n) ∧ v (Fin.last m) + 1 < n
-
-/-- Curl of a 1-form on the plaquette at `v` in the `(μ, ν)` plane. -/
-def curl (A : Vert m → Fin (m + 1) → ℝ) (v : Vert m) (μ ν : Fin (m + 1)) : ℝ :=
-  A v μ + A (shift v μ) ν - A (shift v ν) μ - A v ν
-
-/-- Closed 1-form on the cube. -/
-def Closed (n : ℕ) (A : Vert m → Fin (m + 1) → ℝ) : Prop :=
-  ∀ v μ ν, μ < ν → InCube n v → v μ < n → v ν < n → curl A v μ ν = 0
-
 section Proof
 
 variable {n : ℕ} {A : Vert m → Fin (m + 1) → ℝ}
@@ -81,7 +48,7 @@ theorem axial_zero_below_top {v : Vert m} (hv : InCube n v)
     (hlt : v (Fin.last m) + 1 < n) : A v (Fin.last m) = 0 := by
   by_cases h : ∀ i, i ≠ Fin.last m → 0 < v i ∧ v i < n
   · exact hT v _ ⟨hv, by omega⟩ ⟨rfl, h, hlt⟩
-  · simp only [not_forall, not_imp] at h
+  · simp only [not_forall, _root_.not_imp] at h
     obtain ⟨i, hi, hface⟩ := h
     exact axial_zero_of_face hB hv (by omega) hi hface
 

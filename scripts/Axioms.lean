@@ -67,3 +67,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.transverse_zero
 #print axioms YangMillsMassGap.Cube.top_axial_zero
 #print axioms YangMillsMassGap.Cube.eq_zero_of_closed
+#print axioms YangMillsMassGap.Cube.forest_not_boundary
+#print axioms YangMillsMassGap.Cube.link_trichotomy
+#print axioms YangMillsMassGap.Cube.DI_mulVec_eq_zero_iff
+#print axioms YangMillsMassGap.Cube.DI_injective
+#print axioms YangMillsMassGap.Cube.DI_gram_posDef
+#print axioms YangMillsMassGap.Cube.DI_gram_det_ne_zero

@@ -14,4 +14,6 @@ import YangMillsMassGap.RGCorrelationRatio
 import YangMillsMassGap.BlockDrift
 import YangMillsMassGap.GibbsSpecification
 import YangMillsMassGap.MaxwellTreeGauge
+import YangMillsMassGap.CubeGeometry
 import YangMillsMassGap.AxialGaugeInjective
+import YangMillsMassGap.MaxwellIncidence
