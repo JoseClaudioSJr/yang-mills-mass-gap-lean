@@ -30,11 +30,11 @@ open scoped ENNReal
 variable {Ω : Type*} {m m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
 /-- Covariance under `μ`. -/
-def cov (μ : Measure Ω) (X Y : Ω → ℝ) : ℝ :=
+def cov (μ : @Measure Ω m₀) (X Y : Ω → ℝ) : ℝ :=
   ∫ ω, X ω * Y ω ∂μ - (∫ ω, X ω ∂μ) * (∫ ω, Y ω ∂μ)
 
 /-- Conditional covariance `μ[XY | m] − μ[X | m] · μ[Y | m]`. -/
-def condCov (m : MeasurableSpace Ω) (μ : Measure Ω) (X Y : Ω → ℝ) : Ω → ℝ :=
+def condCov (m : MeasurableSpace Ω) (μ : @Measure Ω m₀) (X Y : Ω → ℝ) : Ω → ℝ :=
   fun ω => (μ[(fun ω => X ω * Y ω) | m]) ω - (μ[X | m]) ω * (μ[Y | m]) ω
 
 /-- **Law of total covariance** in `L²`. -/
