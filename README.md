@@ -20,6 +20,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `energyGap_iff_massGap` | W0 → `EnergyGap T Δ ↔ MassGap T Δ` | proved |
 | `projection_zero_eq_zero_of_orthogonal` | W0 → `ψ ⊥ Ω → P({0}) ψ = 0` (the zero-momentum sector is `ℂΩ`) | proved |
 | `energyGap_of_decay` | W0–W2 → decay `⟨φ, e^{-tH} φ⟩ ≤ A_φ e^{-Δt}` on a set whose closed span contains `Ω^⊥` → `EnergyGap T Δ` | proved |
+| `Transfer.norm_pow_le_of_clustering` | lattice: self-adjoint `T`, `TΩ = Ω`, `‖Tⁿv‖ ≤ C_v rⁿ` on a family total in `Ω^⊥` → `‖Tⁿw‖ ≤ rⁿ‖w‖` on `Ω^⊥` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
@@ -55,6 +56,15 @@ measure (`heat`), since the public API has no operator `e^{-tH}`. Two-point func
 fields are not total in general; on the Euclidean side `S` should come from products of local
 observables. Linking `heat` to the Euclidean correlations of the construction (OS reconstruction,
 selected phase) is a separate, still open, interface step.
+
+## Lattice side: clustering ⇒ transfer-matrix gap
+
+`ClusteringToGap.lean` is independent of the continuum API. For a bounded self-adjoint `T` (the
+reflection-positivity transfer matrix) and a family `D` whose closed span contains `Ω^⊥`, decay
+`‖Tⁿ v‖ ≤ C_v rⁿ` (or `⟨v, Tⁿ v⟩ ≤ C_v rⁿ`) at one rate `r` gives `‖T w‖ ≤ r‖w‖` on `Ω^⊥`. Mathlib
+has no spectral measure for general bounded self-adjoint operators, so the proof uses
+`‖Tv‖^(2^k) ≤ ‖v‖^(2^k-1) ‖T^(2^k) v‖` instead. This is a gap at fixed lattice spacing; it feeds
+`EnergyGap` of a continuum theory only through bounds uniform in the spacing and the volume.
 
 ## Build
 

@@ -102,11 +102,7 @@ theorem norm_apply_le_of_decay (hT : IsSelfAdjoint T) {r C : ℝ} (hr : 0 ≤ r)
     obtain ⟨k, hk'⟩ :=
       ((tendsto_pow_atTop_atTop_of_one_lt hq).eventually_gt_atTop (C / ‖v‖)).exists
     have hle : (‖T v‖ / (r * ‖v‖)) ^ k ≤ (‖T v‖ / (r * ‖v‖)) ^ (2 ^ k) :=
-      pow_le_pow_right₀ hq.le (by
-        first
-        | exact Nat.lt_two_pow_self.le
-        | exact (Nat.lt_two_pow_self k).le
-        | exact (Nat.lt_two_pow k).le)
+      pow_le_pow_right₀ hq.le Nat.lt_two_pow_self.le
     have h3 := hk k
     rw [hxq, mul_pow, ← mul_assoc] at h3
     have h4 : ‖v‖ * (‖T v‖ / (r * ‖v‖)) ^ (2 ^ k) ≤ C :=
