@@ -32,7 +32,7 @@ namespace YangMillsMassGap
 open YangMills MeasureTheory Filter Topology
 
 /-- Discretization: `r ≤ e^{-Δ a}` gives `r^⌊t/a⌋ ≤ e^{Δ a} e^{-Δ t}`. -/
-theorem pow_floor_le_exp {Δ a t r : ℝ} (hΔ : 0 ≤ Δ) (ha : 0 < a) (ht : 0 ≤ t)
+theorem pow_floor_le_exp {Δ a t r : ℝ} (hΔ : 0 ≤ Δ) (ha : 0 < a)
     (hr0 : 0 ≤ r) (hr : r ≤ Real.exp (-(Δ * a))) :
     r ^ ⌊t / a⌋₊ ≤ Real.exp (Δ * a) * Real.exp (-(Δ * t)) := by
   have h1 : r ^ ⌊t / a⌋₊ ≤ Real.exp (-(Δ * a)) ^ ⌊t / a⌋₊ := pow_le_pow_left₀ hr0 hr _
@@ -70,7 +70,7 @@ theorem energyGap_of_lattice_decay (hT : T.Axioms) {Δ : ℝ} (hΔ : 0 < Δ)
       (hC n t htpos).trans
         ((mul_le_mul_of_nonneg_right (le_max_left C 0) (pow_nonneg (hr0 n) _)).trans
           (mul_le_mul_of_nonneg_left
-            (pow_floor_le_exp hΔ.le (ha n) htpos.le (hr0 n) (hr n)) (le_max_right C 0)))
+            (pow_floor_le_exp (t := t) hΔ.le (ha n) (hr0 n) (hr n)) (le_max_right C 0)))
     have hexp : Tendsto (fun n => Real.exp (Δ * a n)) atTop (𝓝 1) := by
       have h1 : Tendsto (fun n => Δ * a n) atTop (𝓝 0) := by
         simpa using ha0.const_mul Δ

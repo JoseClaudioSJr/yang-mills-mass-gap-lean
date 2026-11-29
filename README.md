@@ -23,6 +23,8 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Transfer.norm_pow_le_of_clustering` | lattice: self-adjoint `T`, `TΩ = Ω`, `‖Tⁿv‖ ≤ C_v rⁿ` on a family total in `Ω^⊥` → `‖Tⁿw‖ ≤ rⁿ‖w‖` on `Ω^⊥` | proved |
 | `RG.cov_eq_cov_condExp_add_integral_condCov` | law of total covariance in `L²`: `Cov(X,Y) = Cov(X_G,Y_G) + ∫ C_G(X,Y)` | proved |
 | `RG.abs_cov_le_of_RG_bounds` | IR bound on `Cov(X_G,Y_G)` + integrated UV bound on `∫|C_G|` → clustering at rate `min m₁ m₂` | proved |
+| `OSData.contraction`, `null_preserved`, `gap_of_clustering` | reflection positivity on the semi-definite OS form: `‖T‖ ≤ 1`, `T` descends to the quotient, `B(x,τⁿx) ≤ C rⁿ` → `‖T[x]‖ ≤ r‖[x]‖` | proved |
+| `energyGap_of_lattice_decay` | uniform lattice rate `rₙ ≤ e^{-Δaₙ}`, lattice decay with `C_φ` independent of `n`, convergence to `⟨φ,e^{-tH}φ⟩` → continuum `EnergyGap T Δ` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
