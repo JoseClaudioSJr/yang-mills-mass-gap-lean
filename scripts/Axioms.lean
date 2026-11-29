@@ -5,3 +5,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Spectral.projection_eq_zero_iff
 #print axioms YangMillsMassGap.energyLowRegion_subset
 #print axioms YangMillsMassGap.MassGap.energyGap
+#print axioms YangMillsMassGap.Spectral.diagonal_projection_null
+#print axioms YangMillsMassGap.inner_translation_zeroSector
+#print axioms YangMillsMassGap.translation_zeroSector
+#print axioms YangMillsMassGap.projection_zero_eq_zero_of_orthogonal
+#print axioms YangMillsMassGap.diagonal_zero_eq_zero_of_orthogonal

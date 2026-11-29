@@ -34,17 +34,11 @@ def massLowRegion (Δ : ℝ) : Set Spacetime := {p | p ≠ 0 ∧ minkowskiSquare
 
 theorem continuous_time : Continuous time := by
   unfold time
-  first
-  | fun_prop
-  | exact (EuclideanSpace.proj timeAxis).continuous
-  | exact PiLp.continuous_apply 2 _ timeAxis
+  fun_prop
 
 theorem continuous_spatial : Continuous spatial := by
   unfold spatial
-  first
-  | fun_prop
-  | exact (PiLp.continuous_toLp 2 _).comp
-      (continuous_pi fun i => PiLp.continuous_apply 2 _ i.castSucc)
+  fun_prop
 
 theorem continuous_minkowskiSquare : Continuous minkowskiSquare := by
   unfold minkowskiSquare

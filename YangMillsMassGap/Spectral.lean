@@ -58,7 +58,7 @@ theorem projection_eq_zero_iff {A : Set Spacetime} (hA : MeasurableSet A) :
   constructor
   · intro h ψ
     have hψ := diagonal_real_eq E hA ψ
-    rw [h, ContinuousLinearMap.zero_apply, norm_zero] at hψ
+    rw [h, zero_apply, norm_zero] at hψ
     exact (measureReal_eq_zero_iff (measure_ne_top _ _)).1 (by simpa using hψ)
   · intro h
     refine ContinuousLinearMap.ext fun ψ => ?_
@@ -67,6 +67,21 @@ theorem projection_eq_zero_iff {A : Set Spacetime} (hA : MeasurableSet A) :
     have h2 : ‖E.projection A ψ‖ ^ 2 = 0 := hψ.symm
     have h3 : ‖E.projection A ψ‖ = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h2
     simpa using h3
+
+/-- The diagonal measure of `P(B) ψ` on `A` is that of `ψ` on `A ∩ B`. -/
+theorem diagonal_projection_real {A B : Set Spacetime} (hA : MeasurableSet A)
+    (hB : MeasurableSet B) (ψ : H.carrier) :
+    (E.diagonal (E.projection B ψ)).real A = (E.diagonal ψ).real (A ∩ B) := by
+  rw [diagonal_real_eq E hA, diagonal_real_eq E (hA.inter hB), ← ContinuousLinearMap.comp_apply,
+    E.intersection hA hB]
+
+/-- `P(B) ψ` carries no spectral mass outside `B`. -/
+theorem diagonal_projection_null {A B : Set Spacetime} (hA : MeasurableSet A)
+    (hB : MeasurableSet B) (hAB : A ∩ B = ∅) (ψ : H.carrier) :
+    E.diagonal (E.projection B ψ) A = 0 := by
+  have h := diagonal_projection_real E hA hB ψ
+  rw [hAB, measureReal_empty] at h
+  exact (measureReal_eq_zero_iff (measure_ne_top _ _)).1 h
 
 end Spectral
 
