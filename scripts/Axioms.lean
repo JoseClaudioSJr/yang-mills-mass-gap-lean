@@ -59,3 +59,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Gibbs.condProj_centerL2_comm
 #print axioms YangMillsMassGap.Gibbs.condProj_constOne
 #print axioms YangMillsMassGap.Gibbs.condProj_mem_neutralCentered
+#print axioms YangMillsMassGap.Maxwell.treeGauge_positiveDefinite
+#print axioms YangMillsMassGap.Maxwell.treeGauge_det_ne_zero
+#print axioms YangMillsMassGap.Maxwell.D2_gram_det
+#print axioms YangMillsMassGap.Maxwell.D2_gram_posDef
