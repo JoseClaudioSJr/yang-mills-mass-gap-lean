@@ -32,36 +32,43 @@ open YangMills MeasureTheory Set
 
 variable {H : HilbertSpace} {Labels : FieldLabels} {T : WightmanTheory H Labels}
 
+/-- `Λ⁻¹` for the Lorentz part `Λ` of a symmetry, as a continuous linear map. -/
+def lorentzInv (T : WightmanTheory H Labels) (g : T.poincare.Symmetry) :
+    Spacetime →L[ℝ] Spacetime :=
+  ((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ).val
+
 /-- `Λ (Λ⁻¹ z) = z` for the Lorentz part of a symmetry. -/
 theorem lorentz_apply_inv_apply (g : T.poincare.Symmetry) (z : Spacetime) :
     ((T.poincare.coordinates g).1.val : Spacetime →L[ℝ] Spacetime)
-      (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z) = z := by
-  rw [← ContinuousLinearMap.mul_apply, Units.mul_inv, ContinuousLinearMap.one_apply]
+      (lorentzInv T g z) = z := by
+  show (((T.poincare.coordinates g).1.val : Spacetime →L[ℝ] Spacetime) * lorentzInv T g) z = z
+  rw [lorentzInv, Units.mul_inv]
+  rfl
 
 /-- In the symmetry group, `t(z) · g = g · t(Λ⁻¹ z)`. -/
 theorem translation_mul_eq_mul_translation (g : T.poincare.Symmetry) (z : Spacetime) :
     T.poincare.pureTranslation z * g =
       g * T.poincare.pureTranslation
-        (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z) := by
+        (lorentzInv T g z) := by
   apply T.poincare.coordinates.injective
   obtain ⟨h1, h2⟩ := T.poincare.productCoordinates (T.poincare.pureTranslation z) g
   obtain ⟨h3, h4⟩ := T.poincare.productCoordinates g
     (T.poincare.pureTranslation
-      (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z))
+      (lorentzInv T g z))
   obtain ⟨t1, t2⟩ := T.poincare.translationCoordinates z
   obtain ⟨t3, t4⟩ := T.poincare.translationCoordinates
-    (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z)
+    (lorentzInv T g z)
   refine Prod.ext (Subtype.ext ?_) ?_
   · rw [h1, h3, t1, t3, one_mul, mul_one]
-  · rw [h2, h4, t1, t2, t4, Units.val_one, ContinuousLinearMap.one_apply,
-      lorentz_apply_inv_apply, add_comm]
+  · rw [h2, h4, t1, t2, t4, lorentz_apply_inv_apply]
+    simp [add_comm]
 
 /-- `U(t(z)) U(g) ψ = U(g) U(t(Λ⁻¹ z)) ψ`. -/
 theorem onStates_translation_comm (g : T.poincare.Symmetry) (z : Spacetime)
     (ψ : H.carrier) :
     T.poincare.onStates (T.poincare.pureTranslation z) (T.poincare.onStates g ψ) =
       T.poincare.onStates g (T.poincare.onStates (T.poincare.pureTranslation
-        (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z)) ψ) := by
+        (lorentzInv T g z)) ψ) := by
   rw [← ContinuousLinearMap.comp_apply, ← T.poincare.composition,
     translation_mul_eq_mul_translation, T.poincare.composition,
     ContinuousLinearMap.comp_apply]
@@ -72,7 +79,7 @@ theorem inner_translation_onStates (g : T.poincare.Symmetry) (z : Spacetime)
     inner ℂ (T.poincare.onStates g ψ)
         (T.translations.operator z (T.poincare.onStates g ψ)) =
       inner ℂ ψ (T.translations.operator
-        (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z) ψ) := by
+        (lorentzInv T g z) ψ) := by
   rw [← T.translationCompatibility, ← T.translationCompatibility,
     onStates_translation_comm]
   let V : H.carrier →ₗᵢ[ℂ] H.carrier :=
@@ -84,15 +91,13 @@ axioms: `μ_{U(g) ψ} = ((Λ⁻¹)†)_* μ_ψ`. -/
 theorem diagonal_onStates (hT : T.W0) (g : T.poincare.Symmetry) (ψ : H.carrier) :
     T.energyMomentum.diagonal (T.poincare.onStates g ψ) =
       (T.energyMomentum.diagonal ψ).map (ContinuousLinearMap.adjoint
-        ((((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) :
-          Spacetime →L[ℝ] Spacetime))) := by
+        (lorentzInv T g)) := by
   apply Measure.ext_of_charFun
   funext z
   have hR : charFun ((T.energyMomentum.diagonal ψ).map (ContinuousLinearMap.adjoint
-        ((((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) :
-          Spacetime →L[ℝ] Spacetime)))) z =
+        (lorentzInv T g))) z =
       charFun (T.energyMomentum.diagonal ψ)
-        (((T.poincare.coordinates g).1.val⁻¹ : (Spacetime →L[ℝ] Spacetime)ˣ) z) := by
+        (lorentzInv T g z) := by
     rw [charFun_apply, charFun_apply,
       integral_map (ContinuousLinearMap.continuous _).aemeasurable]
     · simp only [ContinuousLinearMap.adjoint_inner_left]
