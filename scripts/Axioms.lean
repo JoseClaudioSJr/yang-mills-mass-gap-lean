@@ -24,3 +24,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.projection_energyLow_eq_zero_of_decay
 #print axioms YangMillsMassGap.diagonal_vacuum
 #print axioms YangMillsMassGap.energyGap_of_decay
+#print axioms YangMillsMassGap.Transfer.norm_apply_pow_le
+#print axioms YangMillsMassGap.Transfer.norm_apply_le_of_decay
+#print axioms YangMillsMassGap.Transfer.norm_apply_le_of_clustering
+#print axioms YangMillsMassGap.Transfer.norm_pow_le_of_clustering
+#print axioms YangMillsMassGap.Transfer.norm_apply_le_of_inner_clustering
