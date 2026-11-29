@@ -37,3 +37,5 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.OSData.null_preserved
 #print axioms YangMillsMassGap.OSData.contraction
 #print axioms YangMillsMassGap.OSData.gap_of_clustering
+#print axioms YangMillsMassGap.pow_floor_le_exp
+#print axioms YangMillsMassGap.energyGap_of_lattice_decay

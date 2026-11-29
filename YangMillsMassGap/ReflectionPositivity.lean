@@ -184,8 +184,8 @@ theorem contraction (x : V) {M : ℝ} (hM : ∀ n, D.q x n ≤ M) :
   simpa [q] using h
 
 /-- **Clustering gives the gap.** If `B(x, τⁿ x) ≤ C rⁿ` for all `n`, then
-`B(τx, τx) ≤ r² B(x, x)`: `‖T [x]‖ ≤ r ‖[x]‖` in the OS norm. -/
-theorem gap_of_clustering (x : V) {C r : ℝ} (hr : 0 ≤ r)
+`B(τx, τx) ≤ r² B(x, x)`: `‖T [x]‖ ≤ |r| ‖[x]‖` in the OS norm. -/
+theorem gap_of_clustering (x : V) {C r : ℝ}
     (hdec : ∀ n, D.B x ((D.τ ^ n) x) ≤ C * r ^ n) :
     D.B (D.τ x) (D.τ x) ≤ r ^ 2 * D.B x x := by
   have h := le_of_seq_bound (D.q x) (D.q_nonneg x) (D.q_sq_le x) (C := C) (sq_nonneg r)
