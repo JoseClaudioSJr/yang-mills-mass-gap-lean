@@ -81,3 +81,11 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.GaussianScalarBenchmark.translationMult_eq_BlockMult
 #print axioms YangMillsMassGap.GaussianScalarBenchmark.gaussianColumn_eq_finsetSum
 #print axioms YangMillsMassGap.GaussianScalarBenchmark.no_positive_weighted_contraction_of_gaussian
+#print axioms YangMillsMassGap.SignedKernel.no_positive_drift_of_row_ge_one
+#print axioms YangMillsMassGap.SignedKernel.no_positive_contraction_of_row_ge_one
+#print axioms YangMillsMassGap.SignedKernel.one_le_sum_abs_of_witness
+#print axioms YangMillsMassGap.SignedKernel.no_positive_drift_of_witness
+#print axioms YangMillsMassGap.Cube.curl_linPot_eq
+#print axioms YangMillsMassGap.Cube.curl_linPot
+#print axioms YangMillsMassGap.Cube.abs_curl_linPot_le_one
+#print axioms YangMillsMassGap.Cube.curl_linPot_self
