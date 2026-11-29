@@ -28,6 +28,7 @@ open Matrix
 
 variable {P L : Type*} [Fintype P] [Fintype L] [DecidableEq L]
 
+omit [DecidableEq L] in
 /-- **Tree gauge: `D_I` injective ⇒ `M_II = D_Iᵀ D_I` positive definite.** -/
 theorem treeGauge_positiveDefinite (D : Matrix P L ℝ) (hD : Function.Injective D.mulVec) :
     (Dᵀ * D).PosDef := by
@@ -50,10 +51,11 @@ def D2 : Matrix (Fin 4) (Fin 3) ℝ := !![-1, 0, 0; 0, -1, 0; 1, 0, 1; 0, 1, -1]
 theorem D2_gram : D2ᵀ * D2 = !![2, 0, 1; 0, 2, -1; 1, -1, 2] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [D2, Matrix.mul_apply, Fin.sum_univ_four, Matrix.transpose_apply]
+    simp [D2, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.transpose_apply] <;> norm_num
 
 theorem D2_gram_det : (D2ᵀ * D2).det = 4 := by
-  rw [D2_gram, Matrix.det_fin_three]
+  rw [D2_gram]
+  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
   norm_num
 
 theorem D2_injective : Function.Injective D2.mulVec := by
