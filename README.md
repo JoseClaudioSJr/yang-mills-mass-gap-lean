@@ -31,6 +31,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Gibbs.IsGibbsKernel.condExp_indicator_ae_eq`, `stationary` | DLR kernel ⇒ `K(·,B)` is a version of `μ[1_B | F_out]`, and `μK = μ` | proved |
 | `Gibbs.dirichlet_condExp` | block Dirichlet identity for the `L²` conditional expectations (idempotent, self-adjoint) | proved |
 | `Gibbs.isClosed_neutralCentered` | center action on `L²` (`f ↦ f(g⁻¹·)`), closed neutral mean-zero subspace | proved |
+| `Gibbs.condProj_centerL2_comm`, `condProj_mem_neutralCentered` | local, measure-preserving center action ⇒ `Pₓ U_g = U_g Pₓ`; with `Pₓ1 = 1`, each `Pₓ` preserves `L²_{0,neutral}` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
