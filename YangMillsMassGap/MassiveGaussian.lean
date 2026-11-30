@@ -39,7 +39,7 @@ variable {m n : ℕ}
 
 /-! ## Indicator bookkeeping -/
 
-theorem ite_eq_comm' {α : Type*} (a b : α) :
+theorem ite_eq_comm' {α : Type*} [DecidableEq α] (a b : α) :
     (if a = b then (1 : ℝ) else 0) = if b = a then 1 else 0 := by
   by_cases h : a = b
   · rw [if_pos h, if_pos h.symm]
@@ -54,11 +54,12 @@ theorem ite_congr_iff {P Q : Prop} [Decidable P] [Decidable Q] (h : P ↔ Q) :
 theorem sum_ite_inj_le_one {α β : Type*} [Fintype α] [DecidableEq β] (g : α → β)
     (hg : Function.Injective g) (w : β) : ∑ a, (if g a = w then (1 : ℝ) else 0) ≤ 1 := by
   rw [Finset.sum_boole]
-  exact_mod_cast Finset.card_le_one.2 fun a ha b hb =>
-    hg ((Finset.mem_filter.1 ha).2.trans (Finset.mem_filter.1 hb).2.symm)
+  exact_mod_cast Finset.card_le_one.2 fun a ha b hb => by
+    rw [Finset.mem_filter] at ha hb
+    exact hg (ha.2.trans hb.2.symm)
 
 theorem toNat_injective : Function.Injective (toNat : FVert m n → Vert m) :=
-  fun u v h => funext fun i => Fin.ext (congrFun h i)
+  fun _ _ h => funext fun i => Fin.ext (congrFun h i)
 
 theorem shift_injective (μ : Fin (m + 1)) : Function.Injective fun v : Vert m => shift v μ := by
   intro a b h
@@ -74,14 +75,15 @@ theorem unshift_eq_iff {w z : Vert m} {μ : Fin (m + 1)} (h : 1 ≤ w μ) :
     funext i
     by_cases hi : i = μ
     · subst hi
-      simp only [shift_apply, if_pos rfl, unshift, Function.update_self]
+      simp only [shift_apply, unshift, Function.update_self, if_true]
       omega
     · simp only [shift_apply, if_neg hi, add_zero, unshift, Function.update_of_ne hi]
   · rintro rfl
     funext i
     by_cases hi : i = μ
     · subst hi
-      simp only [unshift, Function.update_self, shift_apply, if_pos rfl, Nat.add_sub_cancel]
+      simp only [unshift, Function.update_self, shift_apply, if_true]
+      omega
     · simp only [unshift, Function.update_of_ne hi, shift_apply, if_neg hi, add_zero]
 
 /-! ## The precision matrix -/
@@ -188,7 +190,7 @@ def ibSplit : IV m n ⊕ BV m n ≃ FVert m n := Equiv.sumCompl fun v => Interio
 variable (m n) in
 /-- The precision reindexed along interior ⊕ boundary. -/
 def Qs (massSq : ℝ) : Matrix (IV m n ⊕ BV m n) (IV m n ⊕ BV m n) ℝ :=
-  (Qf m n massSq).submatrix ibSplit split
+  (Qf m n massSq).submatrix ibSplit ibSplit
 
 theorem Qs_posDef {massSq : ℝ} (hmass : 0 < massSq) : (Qs m n massSq).PosDef :=
   (Qf_posDef hmass).submatrix ibSplit.injective
@@ -196,22 +198,22 @@ theorem Qs_posDef {massSq : ℝ} (hmass : 0 < massSq) : (Qs m n massSq).PosDef :
 theorem extI_single (y : IV m n) (w : Vert m) :
     extI (Pi.single y (1 : ℝ)) w = if w = toNat y.1 then 1 else 0 := by
   unfold extI
-  split_ifs with h1
-  · rw [Pi.single_apply]
+  by_cases h1 : InCube n w ∧ Interior n w
+  · rw [dif_pos h1, Pi.single_apply]
     exact ite_congr_iff ⟨fun h => congrArg (fun v : IV m n => toNat v.1) h,
       fun h => Subtype.ext (funext fun i => Fin.ext (congrFun h i))⟩
-  · rw [if_neg]
+  · rw [dif_neg h1, if_neg]
     rintro rfl
     exact h1 ⟨toNat_inCube _, y.2⟩
 
 theorem extBV_single (z : BV m n) (w : Vert m) :
     extBV (Pi.single z (1 : ℝ)) w = if w = toNat z.1 then 1 else 0 := by
   unfold extBV
-  split_ifs with h1
-  · rw [Pi.single_apply]
+  by_cases h1 : InCube n w ∧ ¬ Interior n w
+  · rw [dif_pos h1, Pi.single_apply]
     exact ite_congr_iff ⟨fun h => congrArg (fun v : BV m n => toNat v.1) h,
       fun h => Subtype.ext (funext fun i => Fin.ext (congrFun h i))⟩
-  · rw [if_neg]
+  · rw [dif_neg h1, if_neg]
     rintro rfl
     exact h1 ⟨toNat_inCube _, z.2⟩
 
