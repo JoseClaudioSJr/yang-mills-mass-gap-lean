@@ -67,7 +67,7 @@ theorem exists_potential (A : Vert m → Fin (m + 1) → ℝ) (c : Vert m) :
         by_cases hi : i = κ
         · subst hi
           simp
-        · simp [Function.update_of_ne hi, shift_apply, hi]
+        · simp [shift_apply, hi]
       have h2 : shift v κ κ = v κ + 1 := by simp [shift_apply]
       simp only [h1]
       rw [h2, Finset.sum_range_succ, Function.update_eq_self]
@@ -88,7 +88,7 @@ theorem exists_potential (A : Vert m → Fin (m + 1) → ℝ) (c : Vert m) :
         by_cases hi : i = κ
         · subst hi
           simp [shift_apply]
-        · simp [Function.update_of_ne hi, shift_apply, hi]
+        · simp [shift_apply, hi]
       -- base point on the face `v_κ = 0`
       have hIH : A (Function.update v κ 0) μ =
           φ (Function.update (shift v μ) κ 0) - φ (Function.update v κ 0) := by
@@ -120,7 +120,10 @@ theorem exists_potential (A : Vert m → Fin (m + 1) → ℝ) (c : Vert m) :
           split_ifs <;> omega
         have hxS : ∀ i ∉ insert κ S, Function.update v κ j i = c i := by
           intro i hi
-          rw [Function.update_of_ne (fun h => hi (h ▸ Finset.mem_insert_self κ S))]
+          have hiκ : i ≠ κ := by
+            rintro rfl
+            exact hi (Finset.mem_insert_self _ S)
+          rw [Function.update_of_ne hiκ]
           exact hvS i hi
         have hxμ : Function.update v κ j μ < n := by
           rw [Function.update_of_ne hμκ]
