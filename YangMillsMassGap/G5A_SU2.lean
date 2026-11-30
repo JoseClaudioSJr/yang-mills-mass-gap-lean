@@ -44,8 +44,14 @@ instance instLattice4DTorus (L : ℕ) [NeZero L] : Lattice4D (Torus4D L) where
   shift := torusShift
   shift_comm x μ ν := by
     funext α
-    by_cases hμ : α = μ <;> by_cases hν : α = ν <;>
-      simp [torusShift, hμ, hν]
+    by_cases hμν : μ = ν
+    · subst ν
+      simp [torusShift]
+    · by_cases hμ : α = μ <;> by_cases hν : α = ν
+      · exact (hμν (hμ.symm.trans hν)).elim
+      · simp [torusShift, hμ, hν]
+      · simp [torusShift, hμ, hν]
+      · simp [torusShift, hμ, hν]
 
 end ConcreteTorus
 
