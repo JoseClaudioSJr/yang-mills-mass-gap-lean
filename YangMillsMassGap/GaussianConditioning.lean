@@ -35,12 +35,13 @@ variable {I B : Type*} [Fintype I] [Fintype B] [DecidableEq I] [DecidableEq B]
 def regMat (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Matrix I B ℝ := Q.toBlocks₁₁⁻¹ * Q.toBlocks₁₂
 
 /-- The centered Gaussian with precision `Q` (covariance `Q⁻¹`). -/
-def gaussPrec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Measure (EuclideanSpace ℝ (I ⊕ B)) :=
+abbrev gaussPrec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Measure (EuclideanSpace ℝ (I ⊕ B)) :=
   multivariateGaussian 0 Q⁻¹
 
 /-- `S = Q⁻¹` is a valid covariance. -/
 theorem cov_posDef {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) : (Q⁻¹).PosDef := hQ.inv
 
+omit [Fintype I] [Fintype B] [DecidableEq I] [DecidableEq B] in
 theorem block11_posDef {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) : Q.toBlocks₁₁.PosDef :=
   hQ.submatrix Sum.inl_injective
 
@@ -66,6 +67,7 @@ theorem block_identity {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
 /-! ## Joint Gaussianity -/
 
 /-- **Continuous linear functionals of a Gaussian vector form a Gaussian process.** -/
+omit [DecidableEq I] [DecidableEq B] in
 theorem isGaussianProcess_clm {T : Type*} (P : Measure (EuclideanSpace ℝ (I ⊕ B)))
     [IsGaussian P] (L : T → EuclideanSpace ℝ (I ⊕ B) →L[ℝ] ℝ) :
     IsGaussianProcess (fun t x => L t x) P :=
@@ -86,7 +88,7 @@ def yvec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) : EuclideanSpace ℝ (I �
 
 theorem he (j : I ⊕ B) (x : EuclideanSpace ℝ (I ⊕ B)) : innerSL ℝ (e j) x = x j := by
   rw [innerSL_apply_apply]
-  exact EuclideanSpace.basisFun_inner x j
+  simp [e]
 
 theorem hk (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) (x : EuclideanSpace ℝ (I ⊕ B)) :
     innerSL ℝ (kvec Q i) x = ∑ c, regMat Q i c * x (Sum.inr c) := by
@@ -117,13 +119,13 @@ theorem indep_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
     (fun s t => by
       simp only [innerSL_apply_apply]
       rw [← covarianceBilin_apply_eq_cov IsGaussian.memLp_two_id, yvec, kvec]
-      simp only [map_add, map_sum, map_smul, ContinuousLinearMap.add_apply,
-        ContinuousLinearMap.coe_sum', Finset.sum_apply, ContinuousLinearMap.smul_apply,
-        smul_eq_mul, covBilin_e hQ]
+      simp only [map_add, map_sum, map_smul, _root_.add_apply, FunLike.coe_sum,
+        Finset.sum_apply, _root_.smul_apply, smul_eq_mul, covBilin_e hQ]
       have := congrFun (congrFun (block_identity hQ) s) t
       simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂] using this)
-  have hB : (fun ω (t : B) => innerSL ℝ (e (Sum.inr t)) ω) = fun ω t => ω (Sum.inr t) :=
-    funext fun ω => funext fun t => he _ _
+  have hB : (fun ω (t : B) => innerSL ℝ (e (Sum.inr t)) ω) = fun ω t => ω (Sum.inr t) := by
+    funext ω t
+    exact he _ _
   rw [hB] at h
   exact h
 
@@ -140,10 +142,14 @@ theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i
     measurable_pi_lambda _ fun s => (innerSL ℝ (yvec Q s)).continuous.measurable
   have hind := (IndepFun_iff_Indep _ _ _).1 (indep_residual hQ)
   -- the residual: conditional expectation = expectation = 0
+  have hmY' : Measurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) :=
+    Measurable.of_comap_le le_rfl
   have hYsm : StronglyMeasurable[MeasurableSpace.comap
       (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
       (fun x => innerSL ℝ (yvec Q i) x) :=
-    ((measurable_pi_apply i).comp (Measurable.of_comap_le le_rfl)).stronglyMeasurable
+    ((continuous_apply i).measurable.comp hmY').stronglyMeasurable
   have hY := condExp_indep_eq hmY.comap_le hmB.comap_le hYsm hind
   have hint0 : ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
     rw [ContinuousLinearMap.integral_comp_comm _ IsGaussian.integrable_id]
@@ -171,7 +177,7 @@ theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i
         fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c) := by
     funext x
     show x (Sum.inl i) = innerSL ℝ (yvec Q i) x - ∑ c, regMat Q i c * x (Sum.inr c)
-    rw [yvec, map_add, ContinuousLinearMap.add_apply, he, hk]
+    rw [yvec, map_add, _root_.add_apply, he, hk]
     ring
   rw [hf]
   filter_upwards [condExp_sub hYint hgint
