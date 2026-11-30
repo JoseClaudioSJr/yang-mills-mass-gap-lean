@@ -73,12 +73,15 @@ def trefl (x : Torus4D L) : Torus4D L := fun ν => if ν = 0 then -1 - x ν else
 
 theorem shift_torus (x : Torus4D L) (μ : Fin 4) : Lattice4D.shift x μ = torusShift x μ := rfl
 
+omit [NeZero L] in
 theorem trefl_trefl (x : Torus4D L) : trefl (trefl x) = x := by
   funext ν
   by_cases h : ν = 0 <;> simp [trefl, h]
 
+omit [NeZero L] in
 theorem trefl_time (x : Torus4D L) : trefl x 0 = -1 - x 0 := by simp [trefl]
 
+omit [NeZero L] in
 /-- `θ` commutes with spatial shifts. -/
 theorem trefl_shift (x : Torus4D L) {k : Fin 4} (hk : k ≠ 0) :
     trefl (torusShift x k) = torusShift (trefl x) k := by
@@ -88,10 +91,12 @@ theorem trefl_shift (x : Torus4D L) {k : Fin 4} (hk : k ≠ 0) :
     simp [trefl, torusShift, hk.symm]
   · simp [trefl, torusShift, h]
 
+omit [NeZero L] in
 theorem trefl_shift_trefl (x : Torus4D L) {k : Fin 4} (hk : k ≠ 0) :
     trefl (torusShift (trefl x) k) = torusShift x k := by
   rw [trefl_shift _ hk, trefl_trefl]
 
+omit [NeZero L] in
 /-- `θ(x + e₀) + e₀ = θx`. -/
 theorem shift0_trefl_shift0 (x : Torus4D L) :
     torusShift (trefl (torusShift x 0)) 0 = trefl x := by
@@ -112,12 +117,14 @@ theorem torusShift_comm (x : Torus4D L) (μ ν : Fin 4) :
 def reflLink (ℓ : Link (Torus4D L)) : Link (Torus4D L) :=
   if ℓ.dir = 0 then ⟨trefl (torusShift ℓ.site 0), 0⟩ else ⟨trefl ℓ.site, ℓ.dir⟩
 
+omit [NeZero L] in
 theorem reflLink_dir (ℓ : Link (Torus4D L)) : (reflLink ℓ).dir = ℓ.dir := by
   unfold reflLink
   split_ifs with h
   · exact h.symm
   · rfl
 
+omit [NeZero L] in
 theorem reflLink_reflLink (ℓ : Link (Torus4D L)) : reflLink (reflLink ℓ) = ℓ := by
   obtain ⟨x, μ⟩ := ℓ
   by_cases h : μ = 0
@@ -129,6 +136,7 @@ theorem reflLink_reflLink (ℓ : Link (Torus4D L)) : reflLink (reflLink ℓ) = �
 def reflConfig (U : GaugeConfig (Torus4D L)) : GaugeConfig (Torus4D L) :=
   fun ℓ => if ℓ.dir = 0 then (U (reflLink ℓ))⁻¹ else U (reflLink ℓ)
 
+omit [NeZero L] in
 theorem reflConfig_reflConfig (U : GaugeConfig (Torus4D L)) :
     reflConfig (reflConfig U) = U := by
   funext ℓ
@@ -141,10 +149,12 @@ def reflPlaq (p : Plaquette (Torus4D L)) : Plaquette (Torus4D L) :=
   if p.dir1 = 0 then ⟨trefl (torusShift p.site 0), p.dir1, p.dir2, p.h_lt⟩
   else ⟨trefl p.site, p.dir1, p.dir2, p.h_lt⟩
 
+omit [NeZero L] in
 theorem reflPlaq_dir1 (p : Plaquette (Torus4D L)) : (reflPlaq p).dir1 = p.dir1 := by
   unfold reflPlaq
   split_ifs <;> rfl
 
+omit [NeZero L] in
 theorem reflPlaq_reflPlaq (p : Plaquette (Torus4D L)) : reflPlaq (reflPlaq p) = p := by
   obtain ⟨x, μ, ν, h⟩ := p
   by_cases h0 : μ = 0
@@ -233,8 +243,12 @@ theorem plaq_classes (hLN : L = 2 * N) (p : Plaquette (Torus4D L)) :
     (IsPos N p ∧ ¬IsNeg N p ∧ ¬IsBdry N p) ∨ (¬IsPos N p ∧ IsNeg N p ∧ ¬IsBdry N p) ∨
       (¬IsPos N p ∧ ¬IsNeg N p ∧ IsBdry N p) := by
   have hv := ZMod.val_lt (p.site 0)
-  unfold IsPos IsNeg IsBdry
-  split_ifs <;> omega
+  by_cases h0 : p.dir1 = 0
+  · simp only [IsPos, IsNeg, IsBdry, if_pos h0]
+    omega
+  · simp only [IsPos, IsNeg, IsBdry, if_neg h0, not_false_eq_true, and_true, and_false,
+      or_false]
+    omega
 
 theorem time_reflPlaq_spatial (p : Plaquette (Torus4D L)) (h0 : p.dir1 ≠ 0) :
     ((reflPlaq p).site 0).val = L - 1 - (p.site 0).val := by
@@ -294,10 +308,10 @@ theorem sumNeg_eq_sumPos_refl (hLN : L = 2 * N) (hN : 1 ≤ N) (U : GaugeConfig 
       ∑ p ∈ Finset.univ.filter (IsPos N), plaqTerm (reflConfig U) p := by
   refine Finset.sum_nbij' reflPlaq reflPlaq ?_ ?_ ?_ ?_ ?_
   · intro p hp
-    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
     exact (isNeg_iff_isPos_refl hLN hN p).1 hp
   · intro p hp
-    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
     exact (isPos_iff_isNeg_refl hLN hN p).1 hp
   · intro p _
     exact reflPlaq_reflPlaq p
