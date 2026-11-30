@@ -235,6 +235,72 @@ theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i
       MeasurableSpace.pi), hY] with x h1 h2
   simp only [h1, Pi.sub_apply, h2, hg, hint0, zero_sub]
 
+/-- **Linear combinations:** `𝔼[∑_i c_i X_i | σ(X_B)] = −∑_i c_i (K X_B)_i` a.e. -/
+theorem condExp_interior_lin {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (c : I → ℝ) :
+    (gaussPrec Q)[fun x => ∑ i, c i * x (Sum.inl i) |
+        MeasurableSpace.comap (fun x (t : B) => x (Sum.inr t)) MeasurableSpace.pi] =ᵐ[gaussPrec Q]
+      fun x => -∑ i, c i * ∑ b, regMat Q i b * x (Sum.inr b) := by
+  have hres : ∀ (k : I) (x : EuclideanSpace ℝ (I ⊕ B)),
+      innerSL ℝ (yvec Q k) x = x (Sum.inl k) + ∑ b, regMat Q k b * x (Sum.inr b) :=
+    fun k x => by rw [yvec, map_add, _root_.add_apply, he, hk]
+  have hmB : Measurable fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t) := by
+    fun_prop
+  have hmY : Measurable fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x :=
+    measurable_pi_lambda _ fun s => (innerSL ℝ (yvec Q s)).continuous.measurable
+  have hmY' : Measurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) :=
+    Measurable.of_comap_le le_rfl
+  have hind := (IndepFun_iff_Indep _ _ _).1 (indep_residual hQ)
+  -- the residual combination
+  have hYsm : StronglyMeasurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
+      (fun x => ∑ i, c i * innerSL ℝ (yvec Q i) x) :=
+    ((continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_apply i)).measurable.comp
+      hmY').stronglyMeasurable
+  have hY := condExp_indep_eq hmY.comap_le hmB.comap_le hYsm hind
+  have hYint : ∀ i, Integrable (fun x => innerSL ℝ (yvec Q i) x) (gaussPrec Q) :=
+    fun i => (innerSL ℝ (yvec Q i)).integrable_comp IsGaussian.integrable_id
+  have hint0 : ∫ x, ∑ i, c i * innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
+    rw [integral_finset_sum _ fun i _ => (hYint i).const_mul (c i)]
+    simp [integral_const_mul, integral_residual]
+  have hYcint : Integrable (fun x => ∑ i, c i * innerSL ℝ (yvec Q i) x) (gaussPrec Q) :=
+    integrable_finset_sum _ fun i _ => (hYint i).const_mul (c i)
+  -- the boundary part
+  have hcont : Continuous fun v : B → ℝ => ∑ i, c i * ∑ b, regMat Q i b * v b :=
+    continuous_finsetSum _ fun i _ => continuous_const.mul
+      (continuous_finsetSum _ fun b _ => continuous_const.mul (continuous_apply b))
+  have hgsm : StronglyMeasurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t)) MeasurableSpace.pi]
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ i, c i * ∑ b, regMat Q i b * x (Sum.inr b)) :=
+    (hcont.measurable.comp (Measurable.of_comap_le le_rfl)).stronglyMeasurable
+  have hgint : Integrable
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ i, c i * ∑ b, regMat Q i b * x (Sum.inr b))
+      (gaussPrec Q) := by
+    have hg_eq : (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ i, c i * innerSL ℝ (kvec Q i) x) =
+        fun x => ∑ i, c i * ∑ b, regMat Q i b * x (Sum.inr b) := by
+      funext x
+      simp only [hk]
+    rw [← hg_eq]
+    exact integrable_finset_sum _ fun i _ =>
+      ((innerSL ℝ (kvec Q i)).integrable_comp IsGaussian.integrable_id).const_mul (c i)
+  have hg := condExp_of_stronglyMeasurable hmB.comap_le hgsm hgint
+  -- `∑ c_i X_i = ∑ c_i Y_i − g`
+  have hf : (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ i, c i * x (Sum.inl i)) =
+      (fun x => ∑ i, c i * innerSL ℝ (yvec Q i) x) -
+        fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ i, c i * ∑ b, regMat Q i b * x (Sum.inr b) := by
+    funext x
+    show ∑ i, c i * x (Sum.inl i) = ∑ i, c i * innerSL ℝ (yvec Q i) x -
+      ∑ i, c i * ∑ b, regMat Q i b * x (Sum.inr b)
+    simp only [hres]
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  rw [hf]
+  filter_upwards [condExp_sub hYcint hgint
+    (MeasurableSpace.comap (fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t))
+      MeasurableSpace.pi), hY] with x h1 h2
+  simp only [h1, Pi.sub_apply, h2, hg, hint0, zero_sub]
+
 /-! ## The conditional covariance -/
 
 /-- **Conditional covariance `Cov(X_I | X_B) = Q_II⁻¹`:** with

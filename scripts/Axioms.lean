@@ -168,3 +168,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.MassiveGauss.regMat_eq
 #print axioms YangMillsMassGap.MassiveGauss.massive_condExp
 #print axioms YangMillsMassGap.MassiveGauss.massive_condCov
+#print axioms YangMillsMassGap.GaussianCond.condExp_interior_lin
+#print axioms YangMillsMassGap.MaxwellGauss.Qmax_isHermitian
+#print axioms YangMillsMassGap.MaxwellGauss.quad_eq
+#print axioms YangMillsMassGap.MaxwellGauss.Qmax_posDef
+#print axioms YangMillsMassGap.MaxwellGauss.Qmax_block11
+#print axioms YangMillsMassGap.MaxwellGauss.Qmax_block12
+#print axioms YangMillsMassGap.MaxwellGauss.regMat_max
+#print axioms YangMillsMassGap.MaxwellGauss.maxwell_condExp_links
+#print axioms YangMillsMassGap.MaxwellGauss.R_eq_regMat
+#print axioms YangMillsMassGap.MaxwellGauss.field_algebra
+#print axioms YangMillsMassGap.MaxwellGauss.maxwell_condExp_field
