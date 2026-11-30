@@ -182,7 +182,7 @@ theorem exists_third (hm : 2 ≤ m) (j k : Fin (m + 1)) : ∃ i : Fin (m + 1), i
 theorem boundary_link_face (hm : 1 ≤ m) {v : Vert m} {μ : Fin (m + 1)} (hl : IsLink n v μ)
     (hb : IsBoundary n v μ) : ∃ k, k ≠ μ ∧ (v k = 0 ∨ v k = n) := by
   by_contra h
-  push_neg at h
+  push Not at h
   have htr : ∀ i, i ≠ μ → 0 < v i ∧ v i < n := fun i hi => by
     have := h i hi
     have := hl.1 i
@@ -303,7 +303,7 @@ theorem boundary_potential (hm : 2 ≤ m) (A : Vert m → Fin (m + 1) → ℝ)
       φU k v = φL j v := by
     intro k j v hjk hv hvk hvj
     have hpt : Function.update (Function.update (0 : Vert m) k n) j 0 =
-        Function.update 0 k n := by
+        Function.update (0 : Vert m) k n := by
       funext i
       by_cases hij : i = j
       · subst hij
@@ -318,7 +318,8 @@ theorem boundary_potential (hm : 2 ≤ m) (A : Vert m → Fin (m + 1) → ℝ)
       φU k v = φU j v := by
     intro j k v hjk hv hvk hvj
     obtain ⟨i, hij, hik⟩ := exists_third hm j k
-    obtain ⟨q, hq⟩ : ∃ q : Vert m, q = Function.update (Function.update 0 k n) j n := ⟨_, rfl⟩
+    obtain ⟨q, hq⟩ : ∃ q : Vert m, q = Function.update (Function.update (0 : Vert m) k n) j n :=
+      ⟨_, rfl⟩
     have hqk : q k = n := by rw [hq, Function.update_of_ne hjk.symm, Function.update_self]
     have hqj : q j = n := by rw [hq, Function.update_self]
     have hqi : q i = 0 := by simp [hq, Function.update_of_ne hij, Function.update_of_ne hik]
