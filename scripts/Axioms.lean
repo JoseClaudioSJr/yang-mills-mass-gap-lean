@@ -232,3 +232,11 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5A.gaugeAction_comp
 #print axioms YangMillsMassGap.G5A.plaquette_gauge_covariant
 #print axioms YangMillsMassGap.G5A.trace_gauge_invariant
+#print axioms YangMillsMassGap.G5A.continuous_coe_SU2
+#print axioms YangMillsMassGap.G5A.isClosed_SU2
+#print axioms YangMillsMassGap.G5A.isCompact_SU2
+#print axioms YangMillsMassGap.G5A.haarSU2_univ
+#print axioms YangMillsMassGap.G5A.haarSU2_map_mul_left
+#print axioms YangMillsMassGap.G5A.eq_haarSU2
+#print axioms YangMillsMassGap.G5A.haarSU2_map_mul_right
+#print axioms YangMillsMassGap.G5A.haarSU2_inv
