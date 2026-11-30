@@ -134,12 +134,12 @@ theorem linPot_decompose {μ ν : Fin (m + 1)} (hν : ν ≠ Fin.last m) :
   exact h1
 
 /-- Elementary free variation `1_e`. -/
-def unitFree (e : FreeLink m n) : FreeLink m n → ℝ := fun j => if j = e then 1 else 0
+def unitFree (e : FreeLink m n) : FreeLink m n → ℝ := Pi.single e 1
 
 /-- **Column `e` of `D_I` is the curl of `B_e = extendZero 1_e`.** -/
 theorem DI_apply (p : Plaq m n) (e : FreeLink m n) :
     DI m n p e = curl (extendZero (unitFree e)) (toNat p.1.1) p.1.2.1 p.1.2.2 :=
-  LinearMap.toMatrix'_apply _ _ _
+  LinearMap.toMatrix'_apply curlMap p e
 
 /-- **`(D_Iᵀ F)(e) = ∑_{p ∈ Plaq} curl(B_e)(p) · F(p)`.** -/
 theorem DI_transpose_mulVec_apply (F : Plaq m n → ℝ) (e : FreeLink m n) :
