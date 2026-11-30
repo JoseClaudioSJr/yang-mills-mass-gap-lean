@@ -586,6 +586,7 @@ def coords (y : Torus m N) : Vert m := fun i => (y i).val
 /-- Image of a lattice point in the torus. -/
 def embed (v : Vert m) : Torus m N := fun i => (v i : ZMod N)
 
+omit [NeZero N] in
 theorem coords_embed (hN : n + 1 ≤ N) {v : Vert m} (hv : InCube n v) :
     coords (embed v : Torus m N) = v :=
   funext fun i => ZMod.val_natCast_of_lt (by have := hv i; omega)
