@@ -220,3 +220,11 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.GaussianSpec.regionKernel_isGibbs
 #print axioms YangMillsMassGap.GaussianSpec.region_compat
 #print axioms YangMillsMassGap.GaussianSpec.region_compat_op
+#print axioms YangMillsMassGap.MassiveGauss.massive_region_isGibbs
+#print axioms YangMillsMassGap.MassiveGauss.massive_region_compat
+#print axioms YangMillsMassGap.MaxwellGauss.maxwell_region_isGibbs
+#print axioms YangMillsMassGap.MaxwellGauss.maxwell_region_compat
+#print axioms YangMillsMassGap.MaxwellGauss.Qmax_row_inl
+#print axioms YangMillsMassGap.MaxwellGauss.gibbsKernel_congr
+#print axioms YangMillsMassGap.MaxwellGauss.maxwell_regionKernel_P_indep
+#print axioms YangMillsMassGap.MaxwellGauss.maxwell_block11_bdry
