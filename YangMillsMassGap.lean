@@ -27,3 +27,4 @@ import YangMillsMassGap.MaxwellBoundaryExact
 import YangMillsMassGap.MaxwellUniformResponse
 import YangMillsMassGap.MassiveScalarBenchmark
 import YangMillsMassGap.GaussianConditioning
+import YangMillsMassGap.MassiveGaussian

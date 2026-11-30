@@ -159,3 +159,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.GaussianCond.cov_yvec
 #print axioms YangMillsMassGap.GaussianCond.integral_residual
 #print axioms YangMillsMassGap.GaussianCond.condCov_interior
+#print axioms YangMillsMassGap.MassiveGauss.nbr_symm
+#print axioms YangMillsMassGap.MassiveGauss.nbr_row_le
+#print axioms YangMillsMassGap.MassiveGauss.Qf_posDef
+#print axioms YangMillsMassGap.MassiveGauss.Qs_posDef
+#print axioms YangMillsMassGap.MassiveGauss.block11_eq
+#print axioms YangMillsMassGap.MassiveGauss.block12_eq
+#print axioms YangMillsMassGap.MassiveGauss.regMat_eq
+#print axioms YangMillsMassGap.MassiveGauss.massive_condExp
+#print axioms YangMillsMassGap.MassiveGauss.massive_condCov
