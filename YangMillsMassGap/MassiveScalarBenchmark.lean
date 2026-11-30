@@ -22,6 +22,10 @@ boundary `B` (the other vertices). `massSq > 0` stands for `m²`,
 * `rho_eq_one_sub_omega`, `massOmega_pos`, `massOmega_lt_one`:
   `ω = m² / (2d + m²) ∈ (0, 1)`, `ρ = 1 − ω`.
 
+**G3-C (decay).** `response_decay`, `Hmat_row_sum_le_pow`: at depth `R` the rows
+are `≤ q^R`, by induction on `R` (maximum principle at `R = 0`, the equation at
+an interior point for the step).
+
 **G3-B/C (blocks, abstract translation).** For a nonnegative kernel with rows
 `≤ ρ` on translated blocks of a finite abelian group: column sums `≤ ρ · mult`
 (`massive_column_le`, the `≤` version of the G1 change of variables), hence the
@@ -389,6 +393,107 @@ theorem Hmat_row_sum_le {massSq : ℝ} (hmass : 0 < massSq) (x : IV m n) :
   rw [hrow, rho, le_div_iff₀ (kappa_pos hmass)]
   show u x * kappa m massSq ≤ 2 * ((m : ℝ) + 1)
   linarith
+
+/-! ## G3-C: decay `q^R` with the depth -/
+
+theorem nbrSum_le_of {f : Vert m → ℝ} {x : Vert m} {c : ℝ}
+    (h : ∀ μ, f (shift x μ) ≤ c ∧ f (unshift x μ) ≤ c) :
+    nbrSum f x ≤ 2 * ((m : ℝ) + 1) * c := by
+  calc nbrSum f x ≤ ∑ _μ : Fin (m + 1), (c + c) :=
+        Finset.sum_le_sum fun μ _ => add_le_add (h μ).1 (h μ).2
+    _ = 2 * ((m : ℝ) + 1) * c := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        push_cast
+        ring
+
+theorem core_shift {x : Vert m} {R : ℕ} {μ : Fin (m + 1)}
+    (hx : ∀ i, R + 1 ≤ x i ∧ x i + (R + 1) ≤ n) : ∀ i, R ≤ shift x μ i ∧ shift x μ i + R ≤ n := by
+  intro i
+  have := hx i
+  rw [shift_apply]
+  split_ifs <;> omega
+
+theorem core_unshift {x : Vert m} {R : ℕ} {μ : Fin (m + 1)}
+    (hx : ∀ i, R + 1 ≤ x i ∧ x i + (R + 1) ≤ n) :
+    ∀ i, R ≤ unshift x μ i ∧ unshift x μ i + R ≤ n := by
+  intro i
+  have := hx i
+  unfold unshift
+  rw [Function.update_apply]
+  split_ifs with h
+  · subst h
+    omega
+  · omega
+
+theorem rho_mul_kappa {massSq : ℝ} (hmass : 0 < massSq) :
+    rho m massSq * kappa m massSq = 2 * ((m : ℝ) + 1) :=
+  div_mul_cancel₀ _ (kappa_pos hmass).ne'
+
+variable (m n) in
+/-- Response to the constant boundary datum `1`, on the whole cube. -/
+def respOne (massSq : ℝ) (y : Vert m) : ℝ :=
+  extI (Hmat m n massSq *ᵥ fun _ => (1 : ℝ)) y + extBV (fun _ : BV m n => (1 : ℝ)) y
+
+theorem respOne_eq {massSq : ℝ} (hmass : 0 < massSq) :
+    ∀ y, InCube n y → Interior n y →
+      kappa m massSq * respOne m n massSq y = nbrSum (respOne m n massSq) y :=
+  solution_eq (response_solves hmass (fun _ : BV m n => (1 : ℝ)))
+
+theorem respOne_le_one {massSq : ℝ} (hmass : 0 < massSq) :
+    ∀ y, InCube n y → respOne m n massSq y ≤ 1 :=
+  max_principle hmass (respOne m n massSq) (respOne_eq hmass) zero_le_one
+    (fun w hw hb => by
+      show extI (Hmat m n massSq *ᵥ fun _ => (1 : ℝ)) w
+          + extBV (fun _ : BV m n => (1 : ℝ)) w ≤ 1
+      rw [extI_bdry _ hb, extBV_one hw hb, zero_add])
+
+/-- **G3-C:** at depth `R` (every coordinate in `[R, n − R]`) the response to the
+boundary datum `1` is at most `q^R`, `q = 2d / (2d + m²)`. -/
+theorem response_decay {massSq : ℝ} (hmass : 0 < massSq) :
+    ∀ R : ℕ, ∀ y : Vert m, (∀ i, R ≤ y i ∧ y i + R ≤ n) →
+      respOne m n massSq y ≤ rho m massSq ^ R := by
+  intro R
+  induction R with
+  | zero =>
+    intro y hy
+    rw [pow_zero]
+    exact respOne_le_one hmass y fun i => by
+      have := hy i
+      omega
+  | succ R ih =>
+    intro y hy
+    have hin : InCube n y := fun i => by
+      have := hy i
+      omega
+    have hint : Interior n y := fun i => by
+      have := hy i
+      omega
+    have heq := respOne_eq hmass y hin hint
+    have hnb := nbrSum_le_of (f := respOne m n massSq) (x := y)
+      fun μ => ⟨ih _ (core_shift hy), ih _ (core_unshift hy)⟩
+    have hk := kappa_pos (m := m) hmass
+    have h1 : kappa m massSq * respOne m n massSq y ≤
+        kappa m massSq * (rho m massSq ^ R * rho m massSq) := by
+      rw [heq]
+      calc nbrSum (respOne m n massSq) y ≤ 2 * ((m : ℝ) + 1) * rho m massSq ^ R := hnb
+        _ = kappa m massSq * (rho m massSq ^ R * rho m massSq) := by
+          rw [← rho_mul_kappa hmass]
+          ring
+    rw [pow_succ]
+    exact le_of_mul_le_mul_left h1 hk
+
+/-- **Rows decay exponentially with the depth:** `∑_{z ∈ B} H_m(x, z) ≤ q^R` for
+interior `x` at depth `R`. -/
+theorem Hmat_row_sum_le_pow {massSq : ℝ} (hmass : 0 < massSq) (x : IV m n) (R : ℕ)
+    (hx : ∀ i, R ≤ toNat x.1 i ∧ toNat x.1 i + R ≤ n) :
+    ∑ z, Hmat m n massSq x z ≤ rho m massSq ^ R := by
+  have h := response_decay hmass R (toNat x.1) hx
+  unfold respOne at h
+  rw [extI_val, extBV_int _ x.2, add_zero] at h
+  have hrow : ∑ z, Hmat m n massSq x z = (Hmat m n massSq *ᵥ fun _ => 1) x := by
+    simp [Matrix.mulVec, dotProduct]
+  rw [hrow]
+  exact h
 
 /-! ## G3-B/C: blocks (abstract translation) -/
 

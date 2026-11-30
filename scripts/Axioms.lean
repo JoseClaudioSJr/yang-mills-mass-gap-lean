@@ -139,3 +139,5 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Massive.mult_block
 #print axioms YangMillsMassGap.Massive.massive_column_le
 #print axioms YangMillsMassGap.Massive.massive_drift
+#print axioms YangMillsMassGap.Massive.response_decay
+#print axioms YangMillsMassGap.Massive.Hmat_row_sum_le_pow
