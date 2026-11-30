@@ -155,10 +155,13 @@ theorem tTerm_inv (V V' : SConfig L) (W : TConfig L) (e : SLink L) :
   unfold tTerm reTr
   have h1 : (W e.1)⁻¹ * V' e * ((W (sshift e.1 e.2))⁻¹)⁻¹ * (V e)⁻¹ =
       (V e * (W (sshift e.1 e.2))⁻¹ * (V' e)⁻¹ * W e.1)⁻¹ := by group
-  rw [h1, re_trace_inv]
-  congr 2
-  simp only [Submonoid.coe_mul]
-  exact (Matrix.trace_mul_comm _ _).trans (by simp only [Matrix.mul_assoc])
+  have h2 : Matrix.trace (((V e * (W (sshift e.1 e.2))⁻¹ * (V' e)⁻¹ * W e.1 : SU2)) :
+        Matrix (Fin 2) (Fin 2) ℂ) =
+      Matrix.trace (((W e.1 * V e * (W (sshift e.1 e.2))⁻¹ * (V' e)⁻¹ : SU2)) :
+        Matrix (Fin 2) (Fin 2) ℂ) := by
+    simp only [Submonoid.coe_mul]
+    exact (Matrix.trace_mul_comm _ _).trans (by simp only [Matrix.mul_assoc])
+  rw [h1, re_trace_inv, h2]
 
 theorem tHaar_map_inv : (tHaar (L := L)).map (fun W y => (W y)⁻¹) = tHaar := by
   have hf : ∀ y : SSite L, AEMeasurable (fun u : SU2 => u⁻¹) haarSU2 :=
@@ -185,10 +188,11 @@ theorem integral_temporal_symm (β : ℝ) (V V' : SConfig L) :
     measurable_pi_lambda _ fun y => (measurable_pi_apply y).inv
   have hc : Continuous fun W : TConfig L => Real.exp (-β * tAction V V' W) :=
     Real.continuous_exp.comp (continuous_const.mul (continuous_tAction V V'))
-  conv_lhs => rw [← tHaar_map_inv]
-  rw [integral_map hm.aemeasurable hc.aestronglyMeasurable]
-  congr 1
-  funext W
+  have h := integral_map (μ := tHaar (L := L)) hm.aemeasurable hc.aestronglyMeasurable
+  beta_reduce at h
+  rw [tHaar_map_inv] at h
+  rw [h]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun W => ?_)
   simp only [tAction, tTerm_inv]
 
 /-- **The transfer kernel is symmetric.** -/
