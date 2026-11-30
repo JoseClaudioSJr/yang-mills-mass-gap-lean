@@ -39,6 +39,12 @@ through it; it is needed for the Borel structure of the product `Link → SU(2)`
 instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) ℂ) :=
   inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → ℂ))
 
+/-- SU(2) is second countable (as a subspace; stated through the set coercion, which is
+where Mathlib's instance lives). -/
+instance : SecondCountableTopology SU2 :=
+  inferInstanceAs (SecondCountableTopology
+    (Matrix.specialUnitaryGroup (Fin 2) ℂ : Set (Matrix (Fin 2) (Fin 2) ℂ)))
+
 /-! ## `|Re tr V| ≤ 2` on SU(2) -/
 
 theorem re_trace_bounds (V : SU2) :
