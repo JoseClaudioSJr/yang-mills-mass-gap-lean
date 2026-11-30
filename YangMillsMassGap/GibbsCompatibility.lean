@@ -103,7 +103,7 @@ theorem ae_kernel_eq_of_forall_measurableSet {β : Type*} [MeasurableSpace β] {
   have hall : ∀ᵐ x ∂ν, ∀ s : Finset ℕ, κ x (piGen s) = η x (piGen s) :=
     ae_all_iff.2 fun s => h _ (measurableSet_piGen s)
   filter_upwards [hall] with x hx
-  refine Measure.ext_of_generate_finite _ generateFrom_piGen isPiSystem_piGen ?_ ?_
+  refine ext_of_generate_finite _ generateFrom_piGen isPiSystem_piGen ?_ ?_
   · rintro _ ⟨s, rfl⟩
     exact hx s
   · have h0 : (piGen (∅ : Finset ℕ) : Set α) = univ := by simp [piGen]
@@ -114,10 +114,11 @@ end Determining
 
 /-! ## Compatibility -/
 
-variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
+-- the outside σ-algebras are declared before `m₀`, so that `m₀` is the ambient instance
+variable {Ω : Type*} {mO mΔ mΛ : MeasurableSpace Ω} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
 /-- DLR for functions: `∫_A (∫ h dγ(x)) dμ(x) = ∫_A h dμ` for `A ∈ F`. -/
-theorem IsGibbsKernel.setLIntegral_lintegral {mO : MeasurableSpace Ω} {K : Kernel Ω Ω}
+theorem IsGibbsKernel.setLIntegral_lintegral {K : Kernel Ω Ω}
     (hK : IsGibbsKernel mO μ K) {A : Set Ω} (hA : MeasurableSet[mO] A) {h : Ω → ℝ≥0∞}
     (hh : Measurable h) :
     ∫⁻ x in A, ∫⁻ y, h y ∂K x ∂μ = ∫⁻ y in A, h y ∂μ := by
@@ -129,7 +130,7 @@ theorem IsGibbsKernel.setLIntegral_lintegral {mO : MeasurableSpace Ω} {K : Kern
     hbind]
 
 /-- `x ↦ ∫ h dγ(x)` is measurable for the outside σ-algebra. -/
-theorem IsGibbsKernel.measurable_lintegral {mO : MeasurableSpace Ω} {K : Kernel Ω Ω}
+theorem IsGibbsKernel.measurable_lintegral {K : Kernel Ω Ω}
     (hK : IsGibbsKernel mO μ K) {h : Ω → ℝ≥0∞} (hh : Measurable h) :
     Measurable[mO] fun x => ∫⁻ y, h y ∂K x := by
   have hKm : Measurable[mO] fun x => K x :=
@@ -141,7 +142,7 @@ variable [IsProbabilityMeasure μ]
 
 /-- **Compatibility, one set at a time**: for `F_Δ ≤ F_Λ`,
 `(γ_Λ ∘ₖ γ_Δ)(x, S) = γ_Δ(x, S)` for `μ`-a.e. `x`. -/
-theorem IsGibbsKernel.comp_apply_ae_eq {mΔ mΛ : MeasurableSpace Ω} {KΔ KΛ : Kernel Ω Ω}
+theorem IsGibbsKernel.comp_apply_ae_eq {KΔ KΛ : Kernel Ω Ω}
     (hΔ : IsGibbsKernel mΔ μ KΔ) (hΛ : IsGibbsKernel mΛ μ KΛ) (hle : mΔ ≤ mΛ)
     {S : Set Ω} (hS : MeasurableSet S) :
     (fun x => (KΛ ∘ₖ KΔ) x S) =ᵐ[μ] fun x => KΔ x S := by
@@ -161,7 +162,7 @@ variable [MeasurableSpace.CountablyGenerated Ω]
 
 /-- **Compatibility of kernels** (`Λ ⊆ Δ`, i.e. `F_Δ ≤ F_Λ`): `γ_Λ ∘ₖ γ_Δ = γ_Δ` as measures,
 outside one `μ`-null set. -/
-theorem IsGibbsKernel.comp_ae_eq {mΔ mΛ : MeasurableSpace Ω} {KΔ KΛ : Kernel Ω Ω}
+theorem IsGibbsKernel.comp_ae_eq {KΔ KΛ : Kernel Ω Ω}
     [IsMarkovKernel KΔ] [IsMarkovKernel KΛ]
     (hΔ : IsGibbsKernel mΔ μ KΔ) (hΛ : IsGibbsKernel mΛ μ KΛ) (hle : mΔ ≤ mΛ) :
     ∀ᵐ x ∂μ, (KΛ ∘ₖ KΔ) x = KΔ x :=
@@ -169,7 +170,7 @@ theorem IsGibbsKernel.comp_ae_eq {mΔ mΛ : MeasurableSpace Ω} {KΔ KΛ : Kerne
 
 /-- **Operator form** `(Γ_Δ Γ_Λ) f = Γ_Δ f` (first `Δ`, then `Λ`), for all measurable `f ≥ 0`
 simultaneously, outside one `μ`-null set. -/
-theorem IsGibbsKernel.compat_ae {mΔ mΛ : MeasurableSpace Ω} {KΔ KΛ : Kernel Ω Ω}
+theorem IsGibbsKernel.compat_ae {KΔ KΛ : Kernel Ω Ω}
     [IsMarkovKernel KΔ] [IsMarkovKernel KΛ]
     (hΔ : IsGibbsKernel mΔ μ KΔ) (hΛ : IsGibbsKernel mΛ μ KΛ) (hle : mΔ ≤ mΛ) :
     ∀ᵐ x ∂μ, ∀ f : Ω → ℝ≥0∞, Measurable f →
