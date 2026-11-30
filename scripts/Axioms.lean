@@ -325,3 +325,15 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.holonomy_crossing
 #print axioms YangMillsMassGap.G5C.sum_mul_pow_eq
 #print axioms YangMillsMassGap.G5C.integral_exp_inner_nonneg
+#print axioms YangMillsMassGap.G5C.haarSU2_mul
+#print axioms YangMillsMassGap.G5C.haarSU2_mul_inv
+#print axioms YangMillsMassGap.G5C.refl_of_pos
+#print axioms YangMillsMassGap.G5C.measurable_psi
+#print axioms YangMillsMassGap.G5C.haarSU2_map_psi
+#print axioms YangMillsMassGap.G5C.measurable_psiConfig
+#print axioms YangMillsMassGap.G5C.haarConfig_map_psiConfig
+#print axioms YangMillsMassGap.G5C.measurable_doubled
+#print axioms YangMillsMassGap.G5C.haarConfig_map_doubled
+#print axioms YangMillsMassGap.G5C.doubled_pos
+#print axioms YangMillsMassGap.G5C.flipLink_flipLink_refl
+#print axioms YangMillsMassGap.G5C.refl_doubled_pos

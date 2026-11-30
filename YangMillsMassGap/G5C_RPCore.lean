@@ -122,7 +122,7 @@ theorem integral_exp_inner_nonneg (ν : Measure X) [IsProbabilityMeasure ν] {ι
       exact mul_le_mul (hp _) (hp _) (abs_nonneg _) ((abs_nonneg _).trans (hp p.1))
   show 0 ≤ ∫ p, F k p ∂(ν.prod ν)
   simp_rw [hexp]
-  rw [integral_const_mul, integral_finset_sum _ fun f _ => hint f]
+  rw [integral_const_mul, integral_finsetSum _ fun f _ => hint f]
   refine mul_nonneg (div_nonneg (pow_nonneg hγ k) (Nat.cast_nonneg _))
     (Finset.sum_nonneg fun f _ => ?_)
   rw [integral_prod_mul (fun x => G x * ∏ j, u (f j) x) (fun y => G y * ∏ j, u (f j) y)]
