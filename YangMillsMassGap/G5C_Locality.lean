@@ -56,16 +56,16 @@ theorem plaqTerm_local (hLN : L = 2 * N) (hN : 1 ≤ N) {U U' : GaugeConfig (Tor
     have h1 : (torusShift x 0 0).val = (x 0).val + 1 := by
       rw [show torusShift x 0 0 = x 0 + 1 by simp [torusShift], val_add_one _ (by omega),
         if_pos (by omega)]
-    have e1 := h ⟨x, 0⟩ (by simp [IsPosLink] <;> omega)
-    have e2 := h ⟨torusShift x 0, ν⟩ (by simp [IsPosLink, hν, h1] <;> omega)
-    have e3 := h ⟨torusShift x ν, 0⟩ (by simp [IsPosLink, torusShift, hν.symm] <;> omega)
-    have e4 := h ⟨x, ν⟩ (by simp [IsPosLink, hν] <;> omega)
+    have e1 := h ⟨x, 0⟩ (by simp [IsPosLink]; omega)
+    have e2 := h ⟨torusShift x 0, ν⟩ (by simp [IsPosLink, hν, h1]; omega)
+    have e3 := h ⟨torusShift x ν, 0⟩ (by simp [IsPosLink, torusShift, hν.symm]; omega)
+    have e4 := h ⟨x, ν⟩ (by simp [IsPosLink, hν]; omega)
     simp only [plaqTerm, plaquetteHolonomy, shift_torus, e1, e2, e3, e4]
   · rw [if_neg h0] at hp
-    have e1 := h ⟨x, μ⟩ (by simp [IsPosLink, h0] <;> omega)
-    have e2 := h ⟨torusShift x μ, ν⟩ (by simp [IsPosLink, hν, torusShift, Ne.symm h0] <;> omega)
-    have e3 := h ⟨torusShift x ν, μ⟩ (by simp [IsPosLink, h0, torusShift, Ne.symm hν] <;> omega)
-    have e4 := h ⟨x, ν⟩ (by simp [IsPosLink, hν] <;> omega)
+    have e1 := h ⟨x, μ⟩ (by simp [IsPosLink, h0]; omega)
+    have e2 := h ⟨torusShift x μ, ν⟩ (by simp [IsPosLink, hν, torusShift, Ne.symm h0]; omega)
+    have e3 := h ⟨torusShift x ν, μ⟩ (by simp [IsPosLink, h0, torusShift, Ne.symm hν]; omega)
+    have e4 := h ⟨x, ν⟩ (by simp [IsPosLink, hν]; omega)
     simp only [plaqTerm, plaquetteHolonomy, shift_torus, e1, e2, e3, e4]
 
 /-- **`S₊` depends only on the links of `Λ₊`.** -/
@@ -84,14 +84,16 @@ def reflEquiv : Link (Torus4D L) ≃ Link (Torus4D L) :=
 /-- Permutation of the links by `θ`: `(PU)_ℓ = U_{θℓ}`. -/
 def permConfig (U : GaugeConfig (Torus4D L)) : GaugeConfig (Torus4D L) := fun ℓ => U (reflLink ℓ)
 
+omit [NeZero L] in
 theorem permConfig_eq :
     (permConfig : GaugeConfig (Torus4D L) → GaugeConfig (Torus4D L)) =
       ⇑(MeasurableEquiv.piCongrLeft (fun _ : Link (Torus4D L) => SU2) reflEquiv) := by
   funext U ℓ
   show U (reflLink ℓ) = _
   conv_rhs => rw [← reflLink_reflLink ℓ]
-  exact (MeasurableEquiv.piCongrLeft_apply_apply reflEquiv U (reflLink ℓ)).symm
+  exact (MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ => SU2) reflEquiv U (reflLink ℓ)).symm
 
+omit [NeZero L] in
 theorem measurable_permConfig :
     Measurable (permConfig : GaugeConfig (Torus4D L) → GaugeConfig (Torus4D L)) :=
   measurable_pi_lambda _ fun _ => measurable_pi_apply _
@@ -99,6 +101,7 @@ theorem measurable_permConfig :
 /-- Inversion on temporal links, identity on spatial links. -/
 def flipLink (ℓ : Link (Torus4D L)) (u : SU2) : SU2 := if ℓ.dir = 0 then u⁻¹ else u
 
+omit [NeZero L] in
 theorem measurable_flipLink (ℓ : Link (Torus4D L)) : Measurable (flipLink ℓ) := by
   unfold flipLink
   by_cases h : ℓ.dir = 0
@@ -107,25 +110,32 @@ theorem measurable_flipLink (ℓ : Link (Torus4D L)) : Measurable (flipLink ℓ)
   · simp only [h, if_false]
     exact measurable_id'
 
+omit [NeZero L] in
 theorem haarSU2_map_flipLink (ℓ : Link (Torus4D L)) : haarSU2.map (flipLink ℓ) = haarSU2 := by
   unfold flipLink
   by_cases h : ℓ.dir = 0
   · simp only [h, if_true]
-    exact map_inv_eq_self haarSU2
+    exact Measure.map_inv_eq_self haarSU2
   · simp only [h, if_false]
     exact Measure.map_id'
 
+omit [NeZero L] in
 theorem reflConfig_eq_comp :
     (reflConfig : GaugeConfig (Torus4D L) → GaugeConfig (Torus4D L)) =
       (fun V ℓ => flipLink ℓ (V ℓ)) ∘ permConfig := by
   funext U ℓ
   rfl
 
+omit [NeZero L] in
+theorem measurable_flipConfig :
+    Measurable (fun (V : GaugeConfig (Torus4D L)) (ℓ : Link (Torus4D L)) => flipLink ℓ (V ℓ)) :=
+  measurable_pi_lambda _ fun ℓ => (measurable_flipLink ℓ).comp (measurable_pi_apply ℓ)
+
+omit [NeZero L] in
 theorem measurable_reflConfig :
     Measurable (reflConfig : GaugeConfig (Torus4D L) → GaugeConfig (Torus4D L)) := by
   rw [reflConfig_eq_comp]
-  exact (measurable_pi_lambda _ fun ℓ => (measurable_flipLink ℓ).comp (measurable_pi_apply ℓ)).comp
-    measurable_permConfig
+  exact measurable_flipConfig.comp measurable_permConfig
 
 /-- **`Θ` preserves the product Haar measure.** -/
 theorem haarConfig_reflConfig :
@@ -135,9 +145,7 @@ theorem haarConfig_reflConfig :
     exact Measure.pi_map_piCongrLeft reflEquiv (fun _ => haarSU2)
   have hf : ∀ ℓ : Link (Torus4D L), AEMeasurable (flipLink ℓ) haarSU2 :=
     fun ℓ => (measurable_flipLink ℓ).aemeasurable
-  rw [reflConfig_eq_comp, ← Measure.map_map
-    (measurable_pi_lambda _ fun ℓ => (measurable_flipLink ℓ).comp (measurable_pi_apply ℓ))
-    measurable_permConfig, hP]
+  rw [reflConfig_eq_comp, ← Measure.map_map measurable_flipConfig measurable_permConfig, hP]
   unfold haarConfig
   rw [Measure.pi_map_pi hf]
   congr 1

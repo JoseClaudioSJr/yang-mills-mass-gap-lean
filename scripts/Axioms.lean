@@ -313,3 +313,4 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.reflConfig_eq_comp
 #print axioms YangMillsMassGap.G5C.measurable_reflConfig
 #print axioms YangMillsMassGap.G5C.haarConfig_reflConfig
+#print axioms YangMillsMassGap.G5C.measurable_flipConfig
