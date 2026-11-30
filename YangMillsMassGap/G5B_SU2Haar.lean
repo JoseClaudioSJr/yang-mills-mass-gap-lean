@@ -103,7 +103,7 @@ theorem eq_haarSU2 (ν : Measure SU2) [IsMulLeftInvariant ν] [IsProbabilityMeas
 
 /-- **Right invariance** `( · g)_* haar = haar`. -/
 theorem haarSU2_map_mul_right (g : SU2) : haarSU2.map (· * g) = haarSU2 := by
-  have hm : Measurable (· * g : SU2 → SU2) := (continuous_mul_right g).measurable
+  have hm : Measurable (· * g : SU2 → SU2) := (continuous_mul_const g).measurable
   haveI : IsProbabilityMeasure (haarSU2.map (· * g)) :=
     isProbabilityMeasure_map hm.aemeasurable
   exact eq_haarSU2 _
