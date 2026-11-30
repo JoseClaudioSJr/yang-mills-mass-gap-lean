@@ -262,10 +262,10 @@ theorem condExp_interior_lin {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef
   have hYint : ∀ i, Integrable (fun x => innerSL ℝ (yvec Q i) x) (gaussPrec Q) :=
     fun i => (innerSL ℝ (yvec Q i)).integrable_comp IsGaussian.integrable_id
   have hint0 : ∫ x, ∑ i, c i * innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
-    rw [integral_finset_sum _ fun i _ => (hYint i).const_mul (c i)]
-    simp [integral_const_mul, integral_residual]
+    rw [integral_finsetSum _ fun i _ => (hYint i).const_mul (c i)]
+    simp only [integral_const_mul, integral_residual, mul_zero, Finset.sum_const_zero]
   have hYcint : Integrable (fun x => ∑ i, c i * innerSL ℝ (yvec Q i) x) (gaussPrec Q) :=
-    integrable_finset_sum _ fun i _ => (hYint i).const_mul (c i)
+    integrable_finsetSum _ fun i _ => (hYint i).const_mul (c i)
   -- the boundary part
   have hcont : Continuous fun v : B → ℝ => ∑ i, c i * ∑ b, regMat Q i b * v b :=
     continuous_finsetSum _ fun i _ => continuous_const.mul
@@ -282,7 +282,7 @@ theorem condExp_interior_lin {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef
       funext x
       simp only [hk]
     rw [← hg_eq]
-    exact integrable_finset_sum _ fun i _ =>
+    exact integrable_finsetSum _ fun i _ =>
       ((innerSL ℝ (kvec Q i)).integrable_comp IsGaussian.integrable_id).const_mul (c i)
   have hg := condExp_of_stronglyMeasurable hmB.comap_le hgsm hgint
   -- `∑ c_i X_i = ∑ c_i Y_i − g`

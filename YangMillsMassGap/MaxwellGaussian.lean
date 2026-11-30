@@ -158,10 +158,10 @@ theorem maxwell_condExp_field (hm : 1 ≤ m) {P : Matrix (BLink m n) (BLink m n)
     simpa only [id, he] using h
   have hIint : Integrable (fun ω : EuclideanSpace ℝ (FreeLink m n ⊕ BLink m n) =>
       ∑ i, DI m n p i * ω (Sum.inl i)) (gaussPrec (Qmax m n P)) :=
-    integrable_finset_sum _ fun i _ => (hcoord _).const_mul _
+    integrable_finsetSum _ fun i _ => (hcoord _).const_mul _
   have hBint : Integrable (fun ω : EuclideanSpace ℝ (FreeLink m n ⊕ BLink m n) =>
       ∑ c, DB m n p c * ω (Sum.inr c)) (gaussPrec (Qmax m n P)) :=
-    integrable_finset_sum _ fun c _ => (hcoord _).const_mul _
+    integrable_finsetSum _ fun c _ => (hcoord _).const_mul _
   have hmB : Measurable fun ω : EuclideanSpace ℝ (FreeLink m n ⊕ BLink m n) =>
       fun c : BLink m n => ω (Sum.inr c) := by
     fun_prop
