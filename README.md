@@ -46,7 +46,8 @@ future proof would plug into, and keeps a strict record of what is proved.
 | `Cube.linPot_decompose`, `Cube.linPot_stationary_free`, `Cube.response_eq_uniform_field`, `Cube.maxwell_l1_obstruction` | **G2-D**: for non-axial `μ < ν`, `D_I x₀ + D_B b₀ = F₀` (the linear potential vanishes on the forest), `D_Iᵀ F₀ = 0` (Euler–Lagrange, `plaqSum` ↔ sums over `Plaq`), hence `R b₀ = F₀`; the boundary fluxes of `b₀` are bounded by `1`, so for `d ≥ 3` **every** factorization `R = K D_∂` has `∑_q |K(p,q)| ≥ 1` on every `(μ,ν)`-plaquette. Scope: a property of the matrix response; its identification with the Gaussian conditional mean is not formalized | proved |
 | `Massive.max_principle`, `Massive.Amat_isUnit`, `Massive.Hmat_nonneg`, `Massive.Hmat_row_sum_le` | **G3-A** (massive scalar benchmark, `−Δ + m²` on the cube, `m² > 0`): discrete maximum/minimum principle; the interior operator `A_m` is invertible (trivial kernel by the maximum principle); the boundary response `H_m = A_m⁻¹ C` is nonnegative with row sums `≤ q = 2d/(2d+m²) < 1`, i.e. `ω = m²/(2d+m²) > 0`. Not proved here: an energy identity or an `ℓ²` bound for `A_m⁻¹` | proved |
 | `Massive.response_decay`, `Massive.Hmat_row_sum_le_pow` | **G3-C**: at depth `R` from the boundary the rows are `≤ q^R` (induction on `R`: maximum principle, then the equation at an interior point) | proved |
-| `Massive.massive_column_le`, `Massive.massive_drift` | **G3-D (abstract)**: on a finite abelian group, all translates `x + I` of a block whose rows are `≤ 1 − ω` give column sums `≤ (1 − ω)·mult` with `mult = |I|`, hence the hypothesis of `Block.drift_le_uniform` (no boundary counting, no polynomial prefactor). Pending: transporting the concrete cube kernel `H_m` to a torus `(ZMod N)^d`. Deterministic response only; no Gaussian conditional measure, nothing about Yang–Mills | proved (abstract) |
+| `Massive.massive_column_le`, `Massive.massive_drift` | **G3-D (abstract)**: on a finite abelian group, all translates `x + I` of a block whose rows are `≤ 1 − ω` give column sums `≤ (1 − ω)·mult` with `mult = |I|`, hence the hypothesis of `Block.drift_le_uniform` (no boundary counting, no polynomial prefactor). Deterministic response only; no Gaussian conditional measure, nothing about Yang–Mills | proved (abstract) |
+| `Massive.HT_row_le`, `Massive.massive_drift_torus` | **G3-D (concrete)**: the cube kernel `H_m` transported to the torus `(ZMod N)^d` (`N ≥ n + 1`), with the core of depth `≥ R ≥ 1` as block, has rows `≤ q^R`; all translates then satisfy `Block.drift_le_uniform` with rate `(1 − q^R)·|core| > 0` | proved |
 | `Δ > 0` for 4D Yang–Mills | Clay problem | **open** |
 
 Definitions (`YangMillsMassGap/Gap.lean`):
@@ -55,8 +56,8 @@ Definitions (`YangMillsMassGap/Gap.lean`):
 - `MassGap T Δ` — `0 < Δ` and `P({p ≠ 0, p² < Δ²}) = 0` (Lorentz-invariant form).
 
 The repository contains no `sorry` and no `axiom`. CI builds the library and fails unless every
-listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
-(`scripts/check_axioms.sh`).
+listed theorem depends only on (a subset of) `propext`, `Classical.choice` and `Quot.sound`
+(`scripts/check_axioms.sh`, which self-tests that a `sorryAx` dependency is caught).
 
 ## How `EnergyGap → MassGap` is proved
 
