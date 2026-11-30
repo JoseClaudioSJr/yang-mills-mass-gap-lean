@@ -27,6 +27,8 @@ argument is what turns it into a statement about the whole of `Ω^⊥`. Relating
 second part of G6-B, not done here.
 -/
 
+noncomputable section
+
 namespace YangMillsMassGap
 
 open YangMills Set Topology
@@ -47,7 +49,7 @@ def centeredWord (T : WightmanTheory H Labels) (w : List (Labels.carrier × Test
   wordVec T w - inner ℂ (vac T) (wordVec T w) • vac T
 
 /-- `P = 1 − |Ω⟩⟨Ω|`. -/
-noncomputable def centerCLM (T : WightmanTheory H Labels) : H.carrier →L[ℂ] H.carrier :=
+def centerCLM (T : WightmanTheory H Labels) : H.carrier →L[ℂ] H.carrier :=
   ContinuousLinearMap.id ℂ H.carrier - (innerSL ℂ (vac T)).smulRight (vac T)
 
 theorem centerCLM_apply (x : H.carrier) :
