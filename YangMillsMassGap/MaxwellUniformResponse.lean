@@ -75,7 +75,12 @@ theorem sum_plaq_eq_plaqSum (G : Vert m → Fin (m + 1) → Fin (m + 1) → ℝ)
         if x.2.1 < x.2.2 ∧ (x.1 x.2.1 : ℕ) < n ∧ (x.1 x.2.2 : ℕ) < n then
           G (toNat x.1) x.2.1 x.2.2 else 0 := by
     rw [← Finset.sum_filter]
-    exact (Finset.sum_subtype _ (fun x => by simp) _).symm
+    exact (Finset.sum_subtype
+      (Finset.univ.filter fun x : FVert m n × Fin (m + 1) × Fin (m + 1) =>
+        x.2.1 < x.2.2 ∧ (x.1 x.2.1 : ℕ) < n ∧ (x.1 x.2.2 : ℕ) < n)
+      (p := fun x : FVert m n × Fin (m + 1) × Fin (m + 1) =>
+        x.2.1 < x.2.2 ∧ (x.1 x.2.1 : ℕ) < n ∧ (x.1 x.2.2 : ℕ) < n)
+      (fun x => by simp) (fun x => G (toNat x.1) x.2.1 x.2.2)).symm
   rw [hsub, Fintype.sum_prod_type, plaqSum, hbox]
   exact Finset.sum_congr rfl fun w _ =>
     (Fintype.sum_prod_type _).trans
@@ -140,7 +145,7 @@ theorem linPot_stationary_free {μ ν : Fin (m + 1)} (hμν : μ < ν) :
     exact h
   have h := horth ((DI m n)ᵀ *ᵥ F0 μ ν)
   rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose] at h
-  exact Matrix.dotProduct_self_eq_zero.1 h
+  exact dotProduct_self_eq_zero.1 h
 
 /-- **The matrix response reproduces the uniform field:** `R b₀ = F₀`. -/
 theorem response_eq_uniform_field (hm : 1 ≤ m) {μ ν : Fin (m + 1)} (hμν : μ < ν)
