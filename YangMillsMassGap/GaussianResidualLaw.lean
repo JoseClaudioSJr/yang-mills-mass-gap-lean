@@ -41,10 +41,12 @@ theorem resid_apply (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ
     resid Q x i = innerSL ℝ (yvec Q i) x := by
   simp [resid, EuclideanSpace.basisFun_apply, Finset.sum_apply, Pi.single_apply]
 
+omit [DecidableEq B] in
 theorem inner_basis_resid (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ (I ⊕ B)) (i : I) :
     ⟪EuclideanSpace.basisFun I ℝ i, resid Q x⟫ = innerSL ℝ (yvec Q i) x := by
   rw [EuclideanSpace.basisFun_inner, resid_apply]
 
+omit [DecidableEq B] in
 /-- `resid† e_i = yvec i`. -/
 theorem resid_adjoint (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) :
     (resid Q).adjoint (EuclideanSpace.basisFun I ℝ i) = yvec Q i := by
