@@ -29,3 +29,4 @@ import YangMillsMassGap.MassiveScalarBenchmark
 import YangMillsMassGap.GaussianConditioning
 import YangMillsMassGap.MassiveGaussian
 import YangMillsMassGap.MaxwellGaussian
+import YangMillsMassGap.GaussianResidualLaw

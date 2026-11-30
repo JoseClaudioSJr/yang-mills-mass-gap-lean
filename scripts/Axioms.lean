@@ -179,3 +179,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.MaxwellGauss.R_eq_regMat
 #print axioms YangMillsMassGap.MaxwellGauss.field_algebra
 #print axioms YangMillsMassGap.MaxwellGauss.maxwell_condExp_field
+#print axioms YangMillsMassGap.GaussianCond.resid_apply
+#print axioms YangMillsMassGap.GaussianCond.inner_basis_resid
+#print axioms YangMillsMassGap.GaussianCond.resid_adjoint
+#print axioms YangMillsMassGap.GaussianCond.law_residual
+#print axioms YangMillsMassGap.GaussianCond.hasLaw_residual
