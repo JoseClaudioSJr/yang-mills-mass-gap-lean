@@ -34,6 +34,11 @@ namespace YangMillsMassGap.G5B
 
 open YangMillsMassGap.G5A
 
+/-- `Matrix` is a `def`, so the second countability of `Fin 2 → Fin 2 → ℂ` is not found
+through it; it is needed for the Borel structure of the product `Link → SU(2)`. -/
+instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) ℂ) :=
+  inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → ℂ))
+
 /-! ## `|Re tr V| ≤ 2` on SU(2) -/
 
 theorem re_trace_bounds (V : SU2) :
@@ -133,7 +138,7 @@ theorem integrable_boltz {β : ℝ} (hβ : 0 ≤ β) :
     Integrable (boltz β) (haarConfig (Site := Site)) :=
   Integrable.of_bound (continuous_boltz β).aestronglyMeasurable 1
     (Filter.Eventually.of_forall fun U => by
-      rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+      rw [Real.norm_eq_abs, boltz, abs_of_pos (Real.exp_pos _)]
       exact boltz_le_one hβ U)
 
 /-- **Partition function** `Z_β = ∫ e^{−S_β} d(haar product)`. -/
