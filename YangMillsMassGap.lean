@@ -38,3 +38,4 @@ import YangMillsMassGap.G5A_SU2
 import YangMillsMassGap.G5B_SU2Haar
 import YangMillsMassGap.G5B_Lattice
 import YangMillsMassGap.G5B_ProductHaar
+import YangMillsMassGap.G5B_Wilson
