@@ -43,8 +43,7 @@ def frob (A B : Matrix (Fin 2) (Fin 2) ℂ) : ℝ := (Matrix.trace (A * Bᴴ)).r
 theorem frob_eq (A B : Matrix (Fin 2) (Fin 2) ℂ) :
     frob A B = ∑ k, ∑ l, ((A k l).re * (B k l).re + (A k l).im * (B k l).im) := by
   simp [frob, Matrix.trace, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two,
-    Complex.mul_re, Complex.star_def, Complex.conj_re, Complex.conj_im]
-  ring
+    Complex.mul_re, Complex.conj_re, Complex.conj_im]
 
 variable {ι : Type*} [Fintype ι]
 
@@ -121,7 +120,8 @@ theorem frobKernel_posSemidef {γ : ℝ} (hγ : 0 ≤ γ) (A : ι → Matrix (Fi
 /-- **SU(2) kernel** `exp(β/2 · Re tr(U_i U_j⁻¹))` is positive semidefinite for `β ≥ 0`. -/
 theorem su2Kernel_posSemidef {β : ℝ} (hβ : 0 ≤ β) (U : ι → SU2) :
     (Matrix.of fun i j => Real.exp (β / 2 *
-      (Matrix.trace ((U i : Matrix (Fin 2) (Fin 2) ℂ) * ((U j)⁻¹ : SU2))).re)).PosSemidef := by
+      (Matrix.trace ((U i : Matrix (Fin 2) (Fin 2) ℂ) *
+        (((U j)⁻¹ : SU2) : Matrix (Fin 2) (Fin 2) ℂ))).re)).PosSemidef := by
   have h := frobKernel_posSemidef (by positivity : 0 ≤ β / 2) fun i => (U i : Matrix (Fin 2) (Fin 2) ℂ)
   convert h using 3 with i j
   simp only [frob, coe_inv_SU2, star_eq_conjTranspose]
@@ -136,7 +136,7 @@ theorem complex_form_re_nonneg {K : Matrix ι ι ℝ} (hK : K.PosSemidef) (c : �
   have key : ∀ i j, (star (c i) * c j * (K i j : ℂ)).re =
       (c i).re * (K i j * (c j).re) + (c i).im * (K i j * (c j).im) := by
     intro i j
-    simp [Complex.mul_re, Complex.mul_im, Complex.star_def, Complex.conj_re, Complex.conj_im]
+    simp [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
     ring
   simp_rw [Complex.re_sum, key, Finset.sum_add_distrib]
   exact add_nonneg ha hb
