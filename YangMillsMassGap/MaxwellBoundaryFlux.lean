@@ -171,7 +171,7 @@ theorem grad_flat_forest (φ : Vert m → ℝ) {w : Vert m} {κ : Fin (m + 1)}
     by_cases hi : i = Fin.last m
     · subst hi
       simp
-    · simp [Function.update_of_ne hi, shift_apply, hi]
+    · simp [shift_apply, hi]
   unfold grad flat
   rw [if_pos hint, hupd]
   by_cases hw : Interior n w
@@ -212,7 +212,7 @@ theorem curl_congr {A A' : Vert m → Fin (m + 1) → ℝ}
 theorem response_kills_boundaryGradient (hm : 1 ≤ m) (φ : Vert m → ℝ) :
     R m n *ᵥ gradB φ = 0 := by
   have hagree : ∀ w κ, IsLink n w κ →
-      extendZero (flatG n φ) w κ + extendB (gradB φ) w κ = grad (flat n φ) w κ := by
+      extendZero (flatG n φ) w κ + extendB (gradB (n := n) φ) w κ = grad (flat n φ) w κ := by
     intro w κ hl
     rcases link_trichotomy hl with hb | hf | hfree
     · rw [extendZero_boundary _ hb, zero_add]
@@ -226,16 +226,16 @@ theorem response_kills_boundaryGradient (hm : 1 ≤ m) (φ : Vert m → ℝ) :
       rw [dif_pos ⟨hl.1, hfree⟩]
       rfl
   have hcurl : ∀ p : Plaq m n, curlB (gradB φ) p = -(curlMap (flatG n φ) p) := fun p => by
-    have h1 := curl_congr (A := fun w κ => extendZero (flatG n φ) w κ + extendB (gradB φ) w κ)
+    have h1 := curl_congr (A := fun w κ => extendZero (flatG n φ) w κ + extendB (gradB (n := n) φ) w κ)
       (A' := grad (flat n φ)) hagree p.2.1.ne (toNat_inCube p.1.1) p.2.2.1 p.2.2.2
-    have h2 : curl (fun w κ => extendZero (flatG n φ) w κ + extendB (gradB φ) w κ)
+    have h2 : curl (fun w κ => extendZero (flatG n φ) w κ + extendB (gradB (n := n) φ) w κ)
         (toNat p.1.1) p.1.2.1 p.1.2.2 =
         curl (extendZero (flatG n φ)) (toNat p.1.1) p.1.2.1 p.1.2.2
-          + curl (extendB (gradB φ)) (toNat p.1.1) p.1.2.1 p.1.2.2 := by
+          + curl (extendB (gradB (n := n) φ)) (toNat p.1.1) p.1.2.1 p.1.2.2 := by
       simp only [curl]
       ring
     rw [h2, curl_grad] at h1
-    show curl (extendB (gradB φ)) (toNat p.1.1) p.1.2.1 p.1.2.2 =
+    show curl (extendB (gradB (n := n) φ)) (toNat p.1.1) p.1.2.1 p.1.2.2 =
       -(curl (extendZero (flatG n φ)) (toNat p.1.1) p.1.2.1 p.1.2.2)
     linarith
   have hsum : DB m n *ᵥ gradB φ = -(DI m n *ᵥ flatG n φ) := by
