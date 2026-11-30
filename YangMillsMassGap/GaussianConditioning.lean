@@ -1,0 +1,182 @@
+import Mathlib
+
+/-!
+# G4-A: conditioning a finite-dimensional Gaussian on a block of coordinates
+
+Coordinates `I ⊕ B` (interior, boundary). Precision `Q` symmetric positive
+definite, covariance `S = Q⁻¹`, law `X ∼ N(0, S)` = Mathlib's
+`multivariateGaussian 0 S` (normalized there). With `K = Q_II⁻¹ Q_IB`:
+
+* `cov_posDef`: `S` is a valid (positive definite) covariance;
+* `block_identity`: `S_IB + K S_BB = 0` (from `Q S = 1`);
+* `isGaussianProcess_clm`: any family of continuous linear functionals of a
+  Gaussian vector is a Gaussian process (joint Gaussianity);
+* `indep_residual`: the residual `Y = X_I + K X_B` is independent of `X_B`
+  (jointly Gaussian and uncorrelated, `IsGaussianProcess.indepFun_of_covariance_eq_zero`);
+* `condExp_interior`: `𝔼[X_i | σ(X_B)] = −∑_b K_{ib} X_b` almost everywhere.
+
+The conditional mean formula is derived, not assumed. The conditional covariance
+`Q_II⁻¹` is a separate step (not in this file). No dependence on
+`BochnerMinlos` / `OSforGFF`.
+-/
+
+set_option autoImplicit false
+
+open MeasureTheory ProbabilityTheory Matrix
+open scoped RealInnerProductSpace
+
+noncomputable section
+
+namespace YangMillsMassGap.GaussianCond
+
+variable {I B : Type*} [Fintype I] [Fintype B] [DecidableEq I] [DecidableEq B]
+
+/-- Regression matrix `K = Q_II⁻¹ Q_IB`. -/
+def regMat (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Matrix I B ℝ := Q.toBlocks₁₁⁻¹ * Q.toBlocks₁₂
+
+/-- The centered Gaussian with precision `Q` (covariance `Q⁻¹`). -/
+def gaussPrec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Measure (EuclideanSpace ℝ (I ⊕ B)) :=
+  multivariateGaussian 0 Q⁻¹
+
+/-- `S = Q⁻¹` is a valid covariance. -/
+theorem cov_posDef {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) : (Q⁻¹).PosDef := hQ.inv
+
+theorem block11_posDef {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) : Q.toBlocks₁₁.PosDef :=
+  hQ.submatrix Sum.inl_injective
+
+/-- **`S_IB + K S_BB = 0`.** -/
+theorem block_identity {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
+    (Q⁻¹).toBlocks₁₂ + regMat Q * (Q⁻¹).toBlocks₂₂ = 0 := by
+  have hdet : IsUnit Q.det := (Matrix.isUnit_iff_isUnit_det Q).1 hQ.isUnit
+  have hQS : Q * Q⁻¹ = 1 := Matrix.mul_nonsing_inv Q hdet
+  have h11 : IsUnit Q.toBlocks₁₁.det :=
+    (Matrix.isUnit_iff_isUnit_det _).1 (block11_posDef hQ).isUnit
+  have h0 : Q.toBlocks₁₁ * (Q⁻¹).toBlocks₁₂ + Q.toBlocks₁₂ * (Q⁻¹).toBlocks₂₂ = 0 := by
+    ext i b
+    have := congrFun (congrFun hQS (Sum.inl i)) (Sum.inr b)
+    rw [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply_ne Sum.inl_ne_inr] at this
+    simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₁, Matrix.toBlocks₁₂,
+      Matrix.toBlocks₂₂] using this
+  calc (Q⁻¹).toBlocks₁₂ + regMat Q * (Q⁻¹).toBlocks₂₂
+      = Q.toBlocks₁₁⁻¹ * (Q.toBlocks₁₁ * (Q⁻¹).toBlocks₁₂ + Q.toBlocks₁₂ * (Q⁻¹).toBlocks₂₂) := by
+        rw [Matrix.mul_add, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ h11, Matrix.one_mul,
+          regMat, ← Matrix.mul_assoc]
+    _ = 0 := by rw [h0, Matrix.mul_zero]
+
+/-! ## Joint Gaussianity -/
+
+/-- **Continuous linear functionals of a Gaussian vector form a Gaussian process.** -/
+theorem isGaussianProcess_clm {T : Type*} (P : Measure (EuclideanSpace ℝ (I ⊕ B)))
+    [IsGaussian P] (L : T → EuclideanSpace ℝ (I ⊕ B) →L[ℝ] ℝ) :
+    IsGaussianProcess (fun t x => L t x) P :=
+  ⟨fun J => IsGaussian.hasGaussianLaw_id.map_fun (ContinuousLinearMap.pi fun t : J => L t)⟩
+
+/-! ## The residual and its independence from the boundary -/
+
+/-- Unit vector of the coordinate `j`. -/
+def e (j : I ⊕ B) : EuclideanSpace ℝ (I ⊕ B) := EuclideanSpace.basisFun (I ⊕ B) ℝ j
+
+/-- `∑_b K_{ib} e_b`. -/
+def kvec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) : EuclideanSpace ℝ (I ⊕ B) :=
+  ∑ c, regMat Q i c • e (Sum.inr c)
+
+/-- Residual direction: `Y_i = X_i + ∑_b K_{ib} X_b`. -/
+def yvec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) : EuclideanSpace ℝ (I ⊕ B) :=
+  e (Sum.inl i) + kvec Q i
+
+theorem he (j : I ⊕ B) (x : EuclideanSpace ℝ (I ⊕ B)) : innerSL ℝ (e j) x = x j := by
+  rw [innerSL_apply_apply]
+  exact EuclideanSpace.basisFun_inner x j
+
+theorem hk (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) (x : EuclideanSpace ℝ (I ⊕ B)) :
+    innerSL ℝ (kvec Q i) x = ∑ c, regMat Q i c * x (Sum.inr c) := by
+  rw [innerSL_apply_apply, kvec, sum_inner]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [real_inner_smul_left, ← innerSL_apply_apply, he]
+
+theorem covBilin_e {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (j k : I ⊕ B) :
+    covarianceBilin (gaussPrec Q) (e j) (e k) = Q⁻¹ j k := by
+  rw [gaussPrec, covarianceBilin_multivariateGaussian hQ.inv.posSemidef]
+  simp [e]
+
+/-- **The residual `Y = X_I + K X_B` is independent of `X_B`.** -/
+theorem indep_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
+    IndepFun (fun x (s : I) => innerSL ℝ (yvec Q s) x) (fun x (t : B) => x (Sum.inr t))
+      (gaussPrec Q) := by
+  have hGP := isGaussianProcess_clm (gaussPrec Q)
+    (Sum.elim (fun s => innerSL ℝ (yvec Q s)) (fun t => innerSL ℝ (e (Sum.inr t))))
+  have hsplit : (fun t x => Sum.elim (fun s => innerSL ℝ (yvec Q s))
+      (fun t => innerSL ℝ (e (Sum.inr t))) t x) =
+      Sum.elim (fun s x => innerSL ℝ (yvec Q s) x) (fun t x => innerSL ℝ (e (Sum.inr t)) x) := by
+    funext t
+    cases t <;> rfl
+  rw [hsplit] at hGP
+  have h := hGP.indepFun_of_covariance_eq_zero
+    (fun s => (innerSL ℝ (yvec Q s)).continuous.measurable.aemeasurable)
+    (fun t => (innerSL ℝ (e (Sum.inr t))).continuous.measurable.aemeasurable)
+    (fun s t => by
+      simp only [innerSL_apply_apply]
+      rw [← covarianceBilin_apply_eq_cov IsGaussian.memLp_two_id, yvec, kvec]
+      simp only [map_add, map_sum, map_smul, ContinuousLinearMap.add_apply,
+        ContinuousLinearMap.coe_sum', Finset.sum_apply, ContinuousLinearMap.smul_apply,
+        smul_eq_mul, covBilin_e hQ]
+      have := congrFun (congrFun (block_identity hQ) s) t
+      simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂] using this)
+  have hB : (fun ω (t : B) => innerSL ℝ (e (Sum.inr t)) ω) = fun ω t => ω (Sum.inr t) :=
+    funext fun ω => funext fun t => he _ _
+  rw [hB] at h
+  exact h
+
+/-! ## The conditional mean -/
+
+/-- **G4-A: `𝔼[X_i | σ(X_B)] = −∑_b K_{ib} X_b` almost everywhere**, `K = Q_II⁻¹ Q_IB`. -/
+theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i : I) :
+    (gaussPrec Q)[fun x => x (Sum.inl i) |
+        MeasurableSpace.comap (fun x (t : B) => x (Sum.inr t)) MeasurableSpace.pi] =ᵐ[gaussPrec Q]
+      fun x => -∑ c, regMat Q i c * x (Sum.inr c) := by
+  have hmB : Measurable fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t) := by
+    fun_prop
+  have hmY : Measurable fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x :=
+    measurable_pi_lambda _ fun s => (innerSL ℝ (yvec Q s)).continuous.measurable
+  have hind := (IndepFun_iff_Indep _ _ _).1 (indep_residual hQ)
+  -- the residual: conditional expectation = expectation = 0
+  have hYsm : StronglyMeasurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
+      (fun x => innerSL ℝ (yvec Q i) x) :=
+    ((measurable_pi_apply i).comp (Measurable.of_comap_le le_rfl)).stronglyMeasurable
+  have hY := condExp_indep_eq hmY.comap_le hmB.comap_le hYsm hind
+  have hint0 : ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
+    rw [ContinuousLinearMap.integral_comp_comm _ IsGaussian.integrable_id]
+    simp [gaussPrec]
+  -- the boundary part `g = ∑_b K_{ib} X_b` is measurable for the conditioning σ-algebra
+  have hg_eq : (fun x => innerSL ℝ (kvec Q i) x) =
+      fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c) :=
+    funext fun x => hk Q i x
+  have hcont : Continuous fun v : B → ℝ => ∑ c, regMat Q i c * v c :=
+    continuous_finset_sum _ fun c _ => continuous_const.mul (continuous_apply c)
+  have hgsm : StronglyMeasurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t)) MeasurableSpace.pi]
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c)) :=
+    (hcont.measurable.comp (Measurable.of_comap_le le_rfl)).stronglyMeasurable
+  have hgint : Integrable (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c))
+      (gaussPrec Q) := by
+    rw [← hg_eq]
+    exact (innerSL ℝ (kvec Q i)).integrable_comp IsGaussian.integrable_id
+  have hYint : Integrable (fun x => innerSL ℝ (yvec Q i) x) (gaussPrec Q) :=
+    (innerSL ℝ (yvec Q i)).integrable_comp IsGaussian.integrable_id
+  have hg := condExp_of_stronglyMeasurable hmB.comap_le hgsm hgint
+  -- `X_i = Y_i − g`
+  have hf : (fun x : EuclideanSpace ℝ (I ⊕ B) => x (Sum.inl i)) =
+      (fun x => innerSL ℝ (yvec Q i) x) -
+        fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c) := by
+    funext x
+    show x (Sum.inl i) = innerSL ℝ (yvec Q i) x - ∑ c, regMat Q i c * x (Sum.inr c)
+    rw [yvec, map_add, ContinuousLinearMap.add_apply, he, hk]
+    ring
+  rw [hf]
+  filter_upwards [condExp_sub hYint hgint
+    (MeasurableSpace.comap (fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t))
+      MeasurableSpace.pi), hY] with x h1 h2
+  simp only [h1, Pi.sub_apply, h2, hg, hint0, zero_sub]
+
+end YangMillsMassGap.GaussianCond

@@ -146,3 +146,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Massive.HT_row_le
 #print axioms YangMillsMassGap.Massive.one_sub_rho_pow_pos
 #print axioms YangMillsMassGap.Massive.massive_drift_torus
+#print axioms YangMillsMassGap.GaussianCond.cov_posDef
+#print axioms YangMillsMassGap.GaussianCond.block11_posDef
+#print axioms YangMillsMassGap.GaussianCond.block_identity
+#print axioms YangMillsMassGap.GaussianCond.isGaussianProcess_clm
+#print axioms YangMillsMassGap.GaussianCond.covBilin_e
+#print axioms YangMillsMassGap.GaussianCond.indep_residual
+#print axioms YangMillsMassGap.GaussianCond.condExp_interior
