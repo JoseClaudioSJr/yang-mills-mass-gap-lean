@@ -375,3 +375,16 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.sumBdry_doubled
 #print axioms YangMillsMassGap.G5C.exp_split_rp
 #print axioms YangMillsMassGap.G5C.reflection_positivity
+#print axioms YangMillsMassGap.G5C2.shuffle
+#print axioms YangMillsMassGap.G5C2.measurePreserving_shuffle
+#print axioms YangMillsMassGap.G5C2.tdouble
+#print axioms YangMillsMassGap.G5C2.continuous_tdouble
+#print axioms YangMillsMassGap.G5C2.tHaar_doubling
+#print axioms YangMillsMassGap.G5C2.slX
+#print axioms YangMillsMassGap.G5C2.tTerm_doubled
+#print axioms YangMillsMassGap.G5C2.tAction_doubled
+#print axioms YangMillsMassGap.G5C2.continuous_sAction
+#print axioms YangMillsMassGap.G5C2.qIntegrand
+#print axioms YangMillsMassGap.G5C2.continuous_tAction_joint
+#print axioms YangMillsMassGap.G5C2.exp_rearr
+#print axioms YangMillsMassGap.G5C2.kernel_form_nonneg
