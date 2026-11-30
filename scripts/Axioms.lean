@@ -104,3 +104,5 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.response_kills_boundaryGradient
 #print axioms YangMillsMassGap.Cube.response_factors
 #print axioms YangMillsMassGap.Cube.one_le_l1_of_response
+#print axioms YangMillsMassGap.Cube.exists_potential
+#print axioms YangMillsMassGap.Cube.closed_one_form_is_gradient
