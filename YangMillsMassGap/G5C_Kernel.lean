@@ -22,8 +22,9 @@ Proof (no representation theory):
    `xᵀ (exp(γ G_ij)) x` is a convergent series of non-negative terms
    `γ^k/k! · xᵀ (G_ij^k) x` (`expKernel_posSemidef`).
 4. Complex coefficients: for a real positive semidefinite `K` and `c ∈ ℂⁿ`,
-   `Re Σ_{ij} c̄_i c_j K_ij ≥ 0` (`complex_form_re_nonneg`), the form in which reflection
-   positivity is stated.
+   `Re Σ_{ij} c̄_i c_j K_ij ≥ 0` (`complex_form_re_nonneg`) and `Im Σ_{ij} c̄_i c_j K_ij = 0`
+   (`complex_form_im_eq_zero`, by symmetry of `K`): the form is a nonnegative real number,
+   which is how reflection positivity is stated.
 
 Not yet: the connection with the boundary plaquettes, and positivity of the Yang–Mills
 measure (C1-E).
@@ -140,5 +141,22 @@ theorem complex_form_re_nonneg {K : Matrix ι ι ℝ} (hK : K.PosSemidef) (c : �
     ring
   simp_rw [Complex.re_sum, key, Finset.sum_add_distrib]
   exact add_nonneg ha hb
+
+/-- **The form is real**: for a real symmetric `K` and `c ∈ ℂⁿ`, `Im Σ_{ij} c̄_i c_j K_ij = 0`.
+With `complex_form_re_nonneg`: `Σ_{ij} c̄_i c_j K_ij` is a nonnegative real number. -/
+theorem complex_form_im_eq_zero {K : Matrix ι ι ℝ} (hK : K.IsHermitian) (c : ι → ℂ) :
+    (∑ i, ∑ j, star (c i) * c j * (K i j : ℂ)).im = 0 := by
+  have key : ∀ i j, (star (c i) * c j * (K i j : ℂ)).im =
+      (c i).re * (c j).im * K i j - (c i).im * (c j).re * K i j := by
+    intro i j
+    simp [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+    ring
+  simp_rw [Complex.im_sum, key, Finset.sum_sub_distrib]
+  rw [sub_eq_zero, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  have h := hK.apply i j
+  simp only [star_trivial] at h
+  rw [h]
+  ring
 
 end YangMillsMassGap.G5C

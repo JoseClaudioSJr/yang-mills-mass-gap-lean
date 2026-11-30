@@ -303,3 +303,13 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.frobKernel_posSemidef
 #print axioms YangMillsMassGap.G5C.su2Kernel_posSemidef
 #print axioms YangMillsMassGap.G5C.complex_form_re_nonneg
+#print axioms YangMillsMassGap.G5C.complex_form_im_eq_zero
+#print axioms YangMillsMassGap.G5C.plaqTerm_local
+#print axioms YangMillsMassGap.G5C.sumPos_local
+#print axioms YangMillsMassGap.G5C.permConfig_eq
+#print axioms YangMillsMassGap.G5C.measurable_permConfig
+#print axioms YangMillsMassGap.G5C.measurable_flipLink
+#print axioms YangMillsMassGap.G5C.haarSU2_map_flipLink
+#print axioms YangMillsMassGap.G5C.reflConfig_eq_comp
+#print axioms YangMillsMassGap.G5C.measurable_reflConfig
+#print axioms YangMillsMassGap.G5C.haarConfig_reflConfig
