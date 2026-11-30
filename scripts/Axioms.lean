@@ -184,3 +184,17 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.GaussianCond.resid_adjoint
 #print axioms YangMillsMassGap.GaussianCond.law_residual
 #print axioms YangMillsMassGap.GaussianCond.hasLaw_residual
+#print axioms YangMillsMassGap.GaussianCond.measurable_bdry
+#print axioms YangMillsMassGap.GaussianCond.bdry_recon
+#print axioms YangMillsMassGap.GaussianCond.continuous_recon
+#print axioms YangMillsMassGap.GaussianCond.measurable_recon
+#print axioms YangMillsMassGap.GaussianCond.recon_resid
+#print axioms YangMillsMassGap.GaussianCond.condLaw_apply
+#print axioms YangMillsMassGap.GaussianCond.gibbsKernel_apply
+#print axioms YangMillsMassGap.GaussianCond.gibbsKernel_bdry
+#print axioms YangMillsMassGap.GaussianCond.resid_eq_comp
+#print axioms YangMillsMassGap.GaussianCond.indep_resid_bdry
+#print axioms YangMillsMassGap.GaussianCond.map_resid_bdry
+#print axioms YangMillsMassGap.GaussianCond.gibbsKernel_isGibbs
+#print axioms YangMillsMassGap.GaussianCond.gibbsKernel_condExp
+#print axioms YangMillsMassGap.GaussianCond.gibbsKernel_stationary
