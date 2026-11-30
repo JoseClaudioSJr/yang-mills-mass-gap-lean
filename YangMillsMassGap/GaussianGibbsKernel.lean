@@ -42,12 +42,13 @@ variable {I B : Type*} [Fintype I] [Fintype B] [DecidableEq I] [DecidableEq B]
 /-- Boundary values `X_B`. -/
 def bdry (x : EuclideanSpace ℝ (I ⊕ B)) : B → ℝ := fun t => x (Sum.inr t)
 
+omit [Fintype I] [Fintype B] [DecidableEq I] [DecidableEq B] in
 theorem measurable_bdry : Measurable (bdry (I := I) (B := B)) := by
   unfold bdry
   fun_prop
 
 /-- The boundary σ-algebra `σ(X_B)`. -/
-def outSigma : MeasurableSpace (EuclideanSpace ℝ (I ⊕ B)) :=
+abbrev outSigma : MeasurableSpace (EuclideanSpace ℝ (I ⊕ B)) :=
   MeasurableSpace.comap (bdry (I := I) (B := B)) MeasurableSpace.pi
 
 /-- Reconstruction from boundary values `b` and residual `y`: interior `y − K b`, boundary `b`. -/
@@ -55,13 +56,13 @@ def recon (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (b : B → ℝ) (y : EuclideanSpa
     EuclideanSpace ℝ (I ⊕ B) :=
   WithLp.toLp 2 (Sum.elim (fun i => y i - ∑ c, regMat Q i c * b c) b)
 
-omit [DecidableEq I] [DecidableEq B] in
+omit [DecidableEq B] in
 theorem bdry_recon (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (b : B → ℝ) (y : EuclideanSpace ℝ I) :
     bdry (recon Q b y) = b := by
   funext t
   simp [bdry, recon]
 
-omit [DecidableEq I] [DecidableEq B] in
+omit [DecidableEq B] in
 theorem continuous_recon (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) :
     Continuous fun p : (B → ℝ) × EuclideanSpace ℝ I => recon Q p.1 p.2 := by
   unfold recon
@@ -76,7 +77,7 @@ theorem continuous_recon (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) :
     simp only [Sum.elim_inr]
     exact (continuous_apply c).comp continuous_fst
 
-omit [DecidableEq I] [DecidableEq B] in
+omit [DecidableEq B] in
 theorem measurable_recon (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (b : B → ℝ) :
     Measurable (recon Q b) :=
   ((continuous_recon Q).comp (continuous_const.prodMk continuous_id)).measurable
@@ -109,8 +110,7 @@ def condLaw (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Kernel (B → ℝ) (Euclidean
         fun b => resLaw Q (Prod.mk b ⁻¹' {p : (B → ℝ) × EuclideanSpace ℝ I |
           recon Q p.1 p.2 ∈ s}) := by
       funext b
-      rw [Measure.map_apply (measurable_recon Q b) hs]
-      rfl
+      exact Measure.map_apply (measurable_recon Q b) hs
     rw [h]
     exact measurable_measure_prodMk_left hS
 
@@ -145,6 +145,7 @@ theorem gibbsKernel_bdry (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpac
     simp [bdry_recon]
   rw [this, measure_empty]
 
+omit [DecidableEq B] in
 /-- `resid Q` is the coordinate map `Y` of G4-A, viewed in `EuclideanSpace ℝ I`. -/
 theorem resid_eq_comp (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) :
     (resid Q : EuclideanSpace ℝ (I ⊕ B) → EuclideanSpace ℝ I) =
