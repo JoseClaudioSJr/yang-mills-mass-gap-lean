@@ -101,7 +101,7 @@ theorem Qmax_row_inl (P P' : Matrix (BLink m n) (BLink m n) ℝ) (a : FreeLink m
 /-- The D2 kernel depends on `Q` only through `Q_II` and `Q_IB`. (Instances are implicit
 binders so that the lemma unifies with whatever instances a goal carries.) -/
 theorem gibbsKernel_congr {I B : Type*} {_ : Fintype I} {_ : Fintype B} {_ : DecidableEq I}
-    {_ : DecidableEq B} {Q Q' : Matrix (I ⊕ B) (I ⊕ B) ℝ} (h11 : Q.toBlocks₁₁ = Q'.toBlocks₁₁)
+    {Q Q' : Matrix (I ⊕ B) (I ⊕ B) ℝ} (h11 : Q.toBlocks₁₁ = Q'.toBlocks₁₁)
     (h12 : Q.toBlocks₁₂ = Q'.toBlocks₁₂) :
     GaussianCond.gibbsKernel Q = GaussianCond.gibbsKernel Q' := by
   have hr : GaussianCond.recon Q = GaussianCond.recon Q' := by
