@@ -16,7 +16,8 @@ conditional mean of the plaquette fields given the boundary links is
    `x_last = 0`) vanishes on `T`, equals `∇φ` on `B`, and has zero curl, so
    `D_B ∇φ = −D_I g`; then `R ∇φ = 0` by invertibility of the Gram matrix.
 2. `BoundaryExact`: `ker D_∂ ⊆ im ∇_∂` (zero boundary flux ⇒ boundary gauge).
-   This is the discrete `H¹(S^{d−1}) = 0`, `d ≥ 3`; it is a **hypothesis** here.
+   This is the discrete `H¹(S^{d−1}) = 0`, `d ≥ 3`; a hypothesis here, proved in
+   `MaxwellBoundaryExact` (`boundaryExact`).
 3. `response_factors`: under `BoundaryExact`, `R = K D_∂` for a linear `K`
    (`exists_factor`, via `Submodule.liftQ` and `LinearMap.exists_extend`).
 4. `one_le_l1_of_response`: if some boundary data with fluxes bounded by `1`
