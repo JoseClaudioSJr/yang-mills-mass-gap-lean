@@ -161,8 +161,6 @@ theorem outside_eq (Λ : Finset V) :
     outside Λ = MeasurableSpace.comap (reidxM Λ) GaussianCond.outSigma := by
   rw [GaussianCond.outSigma, MeasurableSpace.comap_comp]
   congr 1
-  funext x t
-  simp [outF, GaussianCond.bdry, coe_reidxM, reidxL_apply, split]
 
 /-- **Kernel of the region `Λ`**: keep `x` outside `Λ`, draw `x_Λ` from the Gaussian
 conditional law (D2 kernel in the coordinates `Λ ⊕ Λᶜ`). -/
