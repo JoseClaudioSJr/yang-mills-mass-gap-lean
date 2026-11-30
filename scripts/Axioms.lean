@@ -115,3 +115,11 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.boundary_potential
 #print axioms YangMillsMassGap.Cube.boundaryExact
 #print axioms YangMillsMassGap.Cube.response_factors_of_dim
+#print axioms YangMillsMassGap.Cube.response_eq_of_normal
+#print axioms YangMillsMassGap.Cube.sum_plaq_eq_plaqSum
+#print axioms YangMillsMassGap.Cube.linPot_decompose
+#print axioms YangMillsMassGap.Cube.linPot_stationary_free
+#print axioms YangMillsMassGap.Cube.response_eq_uniform_field
+#print axioms YangMillsMassGap.Cube.linPot_boundary_flux_le_one
+#print axioms YangMillsMassGap.Cube.response_one_in_plane
+#print axioms YangMillsMassGap.Cube.maxwell_l1_obstruction
