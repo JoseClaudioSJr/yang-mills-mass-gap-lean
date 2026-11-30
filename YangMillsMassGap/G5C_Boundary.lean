@@ -118,7 +118,10 @@ theorem bdry_identity (a b v v' w w' : SU2) :
   rw [← star_eq_conjTranspose, ← coe_inv_SU2, ← Submonoid.coe_mul]
   have h1 : (v * w⁻¹) * b * (v' * w'⁻¹)⁻¹ * a⁻¹ = (v * w⁻¹ * b * w') * (v'⁻¹ * a⁻¹) := by group
   have h2 : (v'⁻¹ * a⁻¹ * v) * (w'⁻¹ * b⁻¹ * w)⁻¹ = (v'⁻¹ * a⁻¹) * (v * w⁻¹ * b * w') := by group
-  rw [h1, h2, Submonoid.coe_mul, Submonoid.coe_mul, Matrix.trace_mul_comm]
+  rw [h1, h2]
+  simp only [Submonoid.coe_mul]
+  congr 1
+  exact (Matrix.trace_mul_comm _ _).trans (by simp only [Matrix.mul_assoc])
 
 /-- The holonomy of the temporal plaquette at `x` in direction `k` is `c b c'⁻¹ a⁻¹`. -/
 theorem holonomy_crossing (U : GaugeConfig (Torus4D L)) (x : Torus4D L) {k : Fin 4}
