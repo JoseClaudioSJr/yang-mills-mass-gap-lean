@@ -38,7 +38,7 @@ def resid (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) :
 
 theorem resid_apply (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ (I ⊕ B)) (i : I) :
     resid Q x i = innerSL ℝ (yvec Q i) x := by
-  simp [resid, EuclideanSpace.basisFun_apply, Finset.sum_apply, EuclideanSpace.single_apply]
+  simp [resid, EuclideanSpace.basisFun_apply, Finset.sum_apply, Pi.single_apply]
 
 theorem inner_basis_resid (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ (I ⊕ B)) (i : I) :
     ⟪EuclideanSpace.basisFun I ℝ i, resid Q x⟫ = innerSL ℝ (yvec Q i) x := by
@@ -66,7 +66,7 @@ theorem law_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
     simp only [OrthonormalBasis.coe_toBasis]
     rw [covarianceBilin_map IsGaussian.memLp_two_id, resid_adjoint, resid_adjoint,
       cov_yvec hQ, covarianceBilin_multivariateGaussian hS]
-    simp [EuclideanSpace.basisFun_apply, Matrix.mulVec_single_one, dotProduct_single_one]
+    simp [EuclideanSpace.basisFun_apply]
 
 /-- The same statement as a `HasLaw`. -/
 theorem hasLaw_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
