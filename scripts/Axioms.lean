@@ -118,6 +118,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.response_eq_of_normal
 #print axioms YangMillsMassGap.Cube.sum_plaq_eq_plaqSum
 #print axioms YangMillsMassGap.Cube.linPot_decompose
+#print axioms YangMillsMassGap.Cube.DI_apply
+#print axioms YangMillsMassGap.Cube.DI_transpose_mulVec_apply
+#print axioms YangMillsMassGap.Cube.linPot_stationary_coord
 #print axioms YangMillsMassGap.Cube.linPot_stationary_free
 #print axioms YangMillsMassGap.Cube.response_eq_uniform_field
 #print axioms YangMillsMassGap.Cube.linPot_boundary_flux_le_one

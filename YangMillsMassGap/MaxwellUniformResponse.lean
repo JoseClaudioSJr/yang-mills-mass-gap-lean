@@ -133,19 +133,51 @@ theorem linPot_decompose {μ ν : Fin (m + 1)} (hν : ν ≠ Fin.last m) :
   rw [h2] at h1
   exact h1
 
-/-- **`D_Iᵀ F₀ = 0`:** the uniform field is stationary for every free-link variation. -/
+/-- Elementary free variation `1_e`. -/
+def unitFree (e : FreeLink m n) : FreeLink m n → ℝ := fun j => if j = e then 1 else 0
+
+/-- **Column `e` of `D_I` is the curl of `B_e = extendZero 1_e`.** -/
+theorem DI_apply (p : Plaq m n) (e : FreeLink m n) :
+    DI m n p e = curl (extendZero (unitFree e)) (toNat p.1.1) p.1.2.1 p.1.2.2 :=
+  LinearMap.toMatrix'_apply _ _ _
+
+/-- **`(D_Iᵀ F)(e) = ∑_{p ∈ Plaq} curl(B_e)(p) · F(p)`.** -/
+theorem DI_transpose_mulVec_apply (F : Plaq m n → ℝ) (e : FreeLink m n) :
+    ((DI m n)ᵀ *ᵥ F) e =
+      ∑ p : Plaq m n, curl (extendZero (unitFree e)) (toNat p.1.1) p.1.2.1 p.1.2.2 * F p := by
+  show ∑ p : Plaq m n, DI m n p e * F p = _
+  simp only [DI_apply]
+
+/-- **Stationarity, coordinate `e`:**
+`∑_{p ∈ Plaq} curl(B_e)(p) F₀(p)
+  = ∑_{v ∈ box n, v_μ < n, v_ν < n} curl(B_e)(v, μ, ν) = 0`. -/
+theorem linPot_stationary_coord {μ ν : Fin (m + 1)} (hμν : μ < ν) (e : FreeLink m n) :
+    ∑ p : Plaq m n, curl (extendZero (unitFree e)) (toNat p.1.1) p.1.2.1 p.1.2.2 * F0 μ ν p
+      = 0 := by
+  -- sum over `Plaq` = `plaqSum` over `box n`
+  have hbridge := sum_plaq_eq_plaqSum (n := n)
+    (fun v α β => curl (linPot μ ν) v α β * curl (extendZero (unitFree e)) v α β)
+  -- `F₀` selects the `(μ, ν)` plane: sum over `v ∈ box n` with `v_μ < n`, `v_ν < n`
+  rw [plaqSum_linPot_mul hμν] at hbridge
+  -- `B_e` vanishes on boundary links: `sum_curl_eq_zero`
+  have hzero : ∑ v ∈ box n, (if v μ < n ∧ v ν < n then
+      curl (extendZero (unitFree e)) v μ ν else 0) = 0 :=
+    sum_curl_eq_zero hμν _ fun v κ _ hb => extendZero_boundary _ hb
+  calc ∑ p : Plaq m n, curl (extendZero (unitFree e)) (toNat p.1.1) p.1.2.1 p.1.2.2 * F0 μ ν p
+      = ∑ p : Plaq m n, curl (linPot μ ν) (toNat p.1.1) p.1.2.1 p.1.2.2
+          * curl (extendZero (unitFree e)) (toNat p.1.1) p.1.2.1 p.1.2.2 :=
+        Finset.sum_congr rfl fun p _ => mul_comm _ _
+    _ = ∑ v ∈ box n, (if v μ < n ∧ v ν < n then
+          curl (extendZero (unitFree e)) v μ ν else 0) := hbridge
+    _ = 0 := hzero
+
+/-- **`D_Iᵀ F₀ = 0`:** the uniform field is stationary for every free-link
+variation, coordinate by coordinate. -/
 theorem linPot_stationary_free {μ ν : Fin (m + 1)} (hμν : μ < ν) :
     (DI m n)ᵀ *ᵥ F0 μ ν = 0 := by
-  have horth : ∀ a : FreeLink m n → ℝ, F0 μ ν ⬝ᵥ (DI m n *ᵥ a) = 0 := by
-    intro a
-    rw [DI_mulVec]
-    have h := sum_plaq_eq_plaqSum (n := n)
-      (fun v α β => curl (linPot μ ν) v α β * curl (extendZero a) v α β)
-    rw [plaqSum_linPot_mul hμν, sum_curl_eq_zero hμν _ fun v κ _ hb => extendZero_boundary a hb] at h
-    exact h
-  have h := horth ((DI m n)ᵀ *ᵥ F0 μ ν)
-  rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose] at h
-  exact dotProduct_self_eq_zero.1 h
+  funext e
+  rw [DI_transpose_mulVec_apply]
+  exact linPot_stationary_coord hμν e
 
 /-- **The matrix response reproduces the uniform field:** `R b₀ = F₀`. -/
 theorem response_eq_uniform_field (hm : 1 ≤ m) {μ ν : Fin (m + 1)} (hμν : μ < ν)
