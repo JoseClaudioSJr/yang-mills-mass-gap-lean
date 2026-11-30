@@ -34,16 +34,16 @@ open YangMillsMassGap.G5A
 def linkEquiv (Site : Type*) : Link Site ≃ Site × Fin 4 where
   toFun ℓ := (ℓ.site, ℓ.dir)
   invFun p := ⟨p.1, p.2⟩
-  left_inv ℓ := rfl
-  right_inv p := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
 
 /-- `Plaquette Site ≃ Site × {(μ, ν) // μ < ν}`. -/
 def plaqEquiv (Site : Type*) :
     Plaquette Site ≃ Site × {d : Fin 4 × Fin 4 // d.1 < d.2} where
   toFun p := (p.site, ⟨(p.dir1, p.dir2), p.h_lt⟩)
   invFun q := ⟨q.1, q.2.1.1, q.2.1.2, q.2.2⟩
-  left_inv p := rfl
-  right_inv q := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
 
 instance (Site : Type*) [Fintype Site] : Fintype (Link Site) :=
   Fintype.ofEquiv _ (linkEquiv Site).symm
