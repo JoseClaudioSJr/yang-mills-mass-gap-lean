@@ -179,3 +179,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.MaxwellGauss.R_eq_regMat
 #print axioms YangMillsMassGap.MaxwellGauss.field_algebra
 #print axioms YangMillsMassGap.MaxwellGauss.maxwell_condExp_field
+#print axioms YangMillsMassGap.G5A.gaugeAction_one
+#print axioms YangMillsMassGap.G5A.gaugeAction_comp
+#print axioms YangMillsMassGap.G5A.plaquette_gauge_covariant
+#print axioms YangMillsMassGap.G5A.trace_gauge_invariant
