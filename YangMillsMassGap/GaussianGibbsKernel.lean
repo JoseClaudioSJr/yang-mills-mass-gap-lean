@@ -114,6 +114,7 @@ def condLaw (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : Kernel (B → ℝ) (Euclidean
     rw [h]
     exact measurable_measure_prodMk_left hS
 
+omit [DecidableEq B] in
 theorem condLaw_apply (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (b : B → ℝ) {s : Set (EuclideanSpace ℝ (I ⊕ B))}
     (hs : MeasurableSet s) : condLaw Q b s = resLaw Q (recon Q b ⁻¹' s) :=
   Measure.map_apply (measurable_recon Q b) hs
@@ -126,6 +127,7 @@ def gibbsKernel (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) :
     Kernel (EuclideanSpace ℝ (I ⊕ B)) (EuclideanSpace ℝ (I ⊕ B)) :=
   (condLaw Q).comap bdry measurable_bdry
 
+omit [DecidableEq B] in
 theorem gibbsKernel_apply (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ (I ⊕ B)) :
     gibbsKernel Q x = (multivariateGaussian 0 (Q.toBlocks₁₁⁻¹)).map (recon Q (bdry x)) :=
   rfl
