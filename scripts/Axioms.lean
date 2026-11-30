@@ -198,3 +198,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.GaussianCond.gibbsKernel_isGibbs
 #print axioms YangMillsMassGap.GaussianCond.gibbsKernel_condExp
 #print axioms YangMillsMassGap.GaussianCond.gibbsKernel_stationary
+#print axioms YangMillsMassGap.Gibbs.range_genSeq
+#print axioms YangMillsMassGap.Gibbs.measurableSet_genSeq
+#print axioms YangMillsMassGap.Gibbs.measurableSet_piGen
+#print axioms YangMillsMassGap.Gibbs.isPiSystem_piGen
+#print axioms YangMillsMassGap.Gibbs.generateFrom_piGen
+#print axioms YangMillsMassGap.Gibbs.ae_kernel_eq_of_forall_measurableSet
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.setLIntegral_lintegral
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.measurable_lintegral
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.comp_apply_ae_eq
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.comp_ae_eq
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.compat_ae
