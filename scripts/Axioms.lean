@@ -220,3 +220,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.GaussianSpec.regionKernel_isGibbs
 #print axioms YangMillsMassGap.GaussianSpec.region_compat
 #print axioms YangMillsMassGap.GaussianSpec.region_compat_op
+#print axioms YangMillsMassGap.G5A.gaugeAction_one
+#print axioms YangMillsMassGap.G5A.gaugeAction_comp
+#print axioms YangMillsMassGap.G5A.plaquette_gauge_covariant
+#print axioms YangMillsMassGap.G5A.trace_gauge_invariant
