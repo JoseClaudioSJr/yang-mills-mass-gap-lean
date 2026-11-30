@@ -323,3 +323,5 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.haarSU2_doubling
 #print axioms YangMillsMassGap.G5C.bdry_identity
 #print axioms YangMillsMassGap.G5C.holonomy_crossing
+#print axioms YangMillsMassGap.G5C.sum_mul_pow_eq
+#print axioms YangMillsMassGap.G5C.integral_exp_inner_nonneg
