@@ -136,6 +136,7 @@ instance (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) : IsMarkovKernel (gibbsKernel Q) :
   unfold gibbsKernel
   infer_instance
 
+omit [DecidableEq B] in
 /-- The kernel does not move the boundary: `γ(x, {z | X_B z ≠ X_B x}) = 0`. -/
 theorem gibbsKernel_bdry (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ (I ⊕ B)) :
     gibbsKernel Q x {z | bdry z ≠ bdry x} = 0 := by
