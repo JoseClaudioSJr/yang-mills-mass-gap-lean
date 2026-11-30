@@ -106,3 +106,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.one_le_l1_of_response
 #print axioms YangMillsMassGap.Cube.exists_potential
 #print axioms YangMillsMassGap.Cube.closed_one_form_is_gradient
+#print axioms YangMillsMassGap.Cube.const_of_grad_zero
+#print axioms YangMillsMassGap.Cube.face_potential
+#print axioms YangMillsMassGap.Cube.agree_on_pair
+#print axioms YangMillsMassGap.Cube.boundary_link_face
+#print axioms YangMillsMassGap.Cube.glue_zero
+#print axioms YangMillsMassGap.Cube.glue_top
+#print axioms YangMillsMassGap.Cube.boundary_potential
+#print axioms YangMillsMassGap.Cube.boundaryExact
+#print axioms YangMillsMassGap.Cube.response_factors_of_dim
