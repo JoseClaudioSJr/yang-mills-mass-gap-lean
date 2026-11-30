@@ -64,6 +64,25 @@ theorem block_identity {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
           regMat, ← Matrix.mul_assoc]
     _ = 0 := by rw [h0, Matrix.mul_zero]
 
+/-- **`S_II + K S_BI = Q_II⁻¹`** (block `(I, I)` of `Q S = 1`). -/
+theorem block_identity_II {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
+    (Q⁻¹).toBlocks₁₁ + regMat Q * (Q⁻¹).toBlocks₂₁ = Q.toBlocks₁₁⁻¹ := by
+  have hdet : IsUnit Q.det := (Matrix.isUnit_iff_isUnit_det Q).1 hQ.isUnit
+  have hQS : Q * Q⁻¹ = 1 := Matrix.mul_nonsing_inv Q hdet
+  have h11 : IsUnit Q.toBlocks₁₁.det :=
+    (Matrix.isUnit_iff_isUnit_det _).1 (block11_posDef hQ).isUnit
+  have h0 : Q.toBlocks₁₁ * (Q⁻¹).toBlocks₁₁ + Q.toBlocks₁₂ * (Q⁻¹).toBlocks₂₁ = 1 := by
+    ext i j
+    have := congrFun (congrFun hQS (Sum.inl i)) (Sum.inl j)
+    rw [Matrix.mul_apply, Fintype.sum_sum_type] at this
+    simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₁, Matrix.toBlocks₁₂,
+      Matrix.toBlocks₂₁, Matrix.one_apply] using this
+  calc (Q⁻¹).toBlocks₁₁ + regMat Q * (Q⁻¹).toBlocks₂₁
+      = Q.toBlocks₁₁⁻¹ * (Q.toBlocks₁₁ * (Q⁻¹).toBlocks₁₁ + Q.toBlocks₁₂ * (Q⁻¹).toBlocks₂₁) := by
+        rw [Matrix.mul_add, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ h11, Matrix.one_mul,
+          regMat, ← Matrix.mul_assoc]
+    _ = Q.toBlocks₁₁⁻¹ := by rw [h0, Matrix.mul_one]
+
 /-! ## Joint Gaussianity -/
 
 omit [DecidableEq I] [DecidableEq B] in
@@ -101,6 +120,41 @@ theorem covBilin_e {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (j k : I
   rw [gaussPrec, covarianceBilin_multivariateGaussian hQ.inv.posSemidef]
   simp [e]
 
+/-- `Cov(Y_s, X_t) = 0` for boundary `t`. -/
+theorem cov_yvec_inr {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (s : I) (t : B) :
+    covarianceBilin (gaussPrec Q) (yvec Q s) (e (Sum.inr t)) = 0 := by
+  rw [yvec, kvec]
+  simp only [map_add, map_sum, map_smul, _root_.add_apply, FunLike.coe_sum,
+    Finset.sum_apply, _root_.smul_apply, smul_eq_mul, covBilin_e hQ]
+  have := congrFun (congrFun (block_identity hQ) s) t
+  simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂] using this
+
+/-- `Cov(Y_s, X_j) = (Q_II⁻¹)_{sj}` for interior `j`. -/
+theorem cov_yvec_inl {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (s j : I) :
+    covarianceBilin (gaussPrec Q) (yvec Q s) (e (Sum.inl j)) = Q.toBlocks₁₁⁻¹ s j := by
+  rw [yvec, kvec]
+  simp only [map_add, map_sum, map_smul, _root_.add_apply, FunLike.coe_sum,
+    Finset.sum_apply, _root_.smul_apply, smul_eq_mul, covBilin_e hQ]
+  have := congrFun (congrFun (block_identity_II hQ) s) j
+  simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₁, Matrix.toBlocks₂₁] using this
+
+/-- **`Cov(Y_s, Y_j) = (Q_II⁻¹)_{sj}`.** -/
+theorem cov_yvec {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (s j : I) :
+    covarianceBilin (gaussPrec Q) (yvec Q s) (yvec Q j) = Q.toBlocks₁₁⁻¹ s j := by
+  have hy : yvec Q j = e (Sum.inl j) + ∑ c, regMat Q j c • e (Sum.inr c) := rfl
+  rw [hy, map_add, map_sum]
+  simp only [map_smul, smul_eq_mul, cov_yvec_inl hQ, cov_yvec_inr hQ, mul_zero,
+    Finset.sum_const_zero, add_zero]
+
+/-- `𝔼[Y_i] = 0`. -/
+theorem integral_residual (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) :
+    ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
+  calc ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q)
+      = ∫ x, innerSL ℝ (yvec Q i) (id x) ∂(gaussPrec Q) := rfl
+    _ = innerSL ℝ (yvec Q i) (∫ x, id x ∂(gaussPrec Q)) :=
+        ContinuousLinearMap.integral_comp_comm _ IsGaussian.integrable_id
+    _ = 0 := by simp [gaussPrec]
+
 /-- **The residual `Y = X_I + K X_B` is independent of `X_B`.** -/
 theorem indep_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
     IndepFun (fun x (s : I) => innerSL ℝ (yvec Q s) x) (fun x (t : B) => x (Sum.inr t))
@@ -118,11 +172,8 @@ theorem indep_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
     (fun t => (innerSL ℝ (e (Sum.inr t))).continuous.measurable.aemeasurable)
     (fun s t => by
       simp only [innerSL_apply_apply]
-      rw [← covarianceBilin_apply_eq_cov IsGaussian.memLp_two_id, yvec, kvec]
-      simp only [map_add, map_sum, map_smul, _root_.add_apply, FunLike.coe_sum,
-        Finset.sum_apply, _root_.smul_apply, smul_eq_mul, covBilin_e hQ]
-      have := congrFun (congrFun (block_identity hQ) s) t
-      simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂] using this)
+      rw [← covarianceBilin_apply_eq_cov IsGaussian.memLp_two_id]
+      exact cov_yvec_inr hQ s t)
   have hB : (fun (ω : EuclideanSpace ℝ (I ⊕ B)) (t : B) => innerSL ℝ (e (Sum.inr t)) ω) =
       fun (ω : EuclideanSpace ℝ (I ⊕ B)) (t : B) => ω (Sum.inr t) := by
     funext ω t
@@ -152,12 +203,7 @@ theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i
       (fun x => innerSL ℝ (yvec Q i) x) :=
     ((continuous_apply i).measurable.comp hmY').stronglyMeasurable
   have hY := condExp_indep_eq hmY.comap_le hmB.comap_le hYsm hind
-  have hint0 : ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
-    calc ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q)
-        = ∫ x, innerSL ℝ (yvec Q i) (id x) ∂(gaussPrec Q) := rfl
-      _ = innerSL ℝ (yvec Q i) (∫ x, id x ∂(gaussPrec Q)) :=
-          ContinuousLinearMap.integral_comp_comm _ IsGaussian.integrable_id
-      _ = 0 := by simp [gaussPrec]
+  have hint0 := integral_residual Q i
   -- the boundary part `g = ∑_b K_{ib} X_b` is measurable for the conditioning σ-algebra
   have hg_eq : (fun x => innerSL ℝ (kvec Q i) x) =
       fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c) :=
@@ -188,5 +234,54 @@ theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i
     (MeasurableSpace.comap (fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t))
       MeasurableSpace.pi), hY] with x h1 h2
   simp only [h1, Pi.sub_apply, h2, hg, hint0, zero_sub]
+
+/-! ## The conditional covariance -/
+
+/-- **Conditional covariance `Cov(X_I | X_B) = Q_II⁻¹`:** with
+`X_i − 𝔼[X_i | X_B] = X_i + ∑_b K_{ib} X_b` (`condExp_interior`),
+`𝔼[(X_i + K X_B)_i (X_j + K X_B)_j | σ(X_B)] = (Q_II⁻¹)_{ij}` almost everywhere. -/
+theorem condCov_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i j : I) :
+    (gaussPrec Q)[fun x => (x (Sum.inl i) + ∑ c, regMat Q i c * x (Sum.inr c)) *
+        (x (Sum.inl j) + ∑ c, regMat Q j c * x (Sum.inr c)) |
+        MeasurableSpace.comap (fun x (t : B) => x (Sum.inr t)) MeasurableSpace.pi] =ᵐ[gaussPrec Q]
+      fun _ => Q.toBlocks₁₁⁻¹ i j := by
+  have hres : ∀ (k : I) (x : EuclideanSpace ℝ (I ⊕ B)),
+      innerSL ℝ (yvec Q k) x = x (Sum.inl k) + ∑ c, regMat Q k c * x (Sum.inr c) :=
+    fun k x => by rw [yvec, map_add, _root_.add_apply, he, hk]
+  have hfun : (fun x : EuclideanSpace ℝ (I ⊕ B) =>
+      (x (Sum.inl i) + ∑ c, regMat Q i c * x (Sum.inr c)) *
+        (x (Sum.inl j) + ∑ c, regMat Q j c * x (Sum.inr c))) =
+      fun x => innerSL ℝ (yvec Q i) x * innerSL ℝ (yvec Q j) x := by
+    funext x
+    rw [hres, hres]
+  rw [hfun]
+  have hmB : Measurable fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t) := by
+    fun_prop
+  have hmY : Measurable fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x :=
+    measurable_pi_lambda _ fun s => (innerSL ℝ (yvec Q s)).continuous.measurable
+  have hmY' : Measurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) :=
+    Measurable.of_comap_le le_rfl
+  have hind := (IndepFun_iff_Indep _ _ _).1 (indep_residual hQ)
+  have hsm : StronglyMeasurable[MeasurableSpace.comap
+      (fun x : EuclideanSpace ℝ (I ⊕ B) => fun s : I => innerSL ℝ (yvec Q s) x) MeasurableSpace.pi]
+      (fun x => innerSL ℝ (yvec Q i) x * innerSL ℝ (yvec Q j) x) :=
+    (((continuous_apply i).measurable.comp hmY').mul
+      ((continuous_apply j).measurable.comp hmY')).stronglyMeasurable
+  have h := condExp_indep_eq hmY.comap_le hmB.comap_le hsm hind
+  have hcov : cov[fun x => innerSL ℝ (yvec Q i) x, fun x => innerSL ℝ (yvec Q j) x;
+      gaussPrec Q] = ∫ x, innerSL ℝ (yvec Q i) x * innerSL ℝ (yvec Q j) x ∂(gaussPrec Q) := by
+    rw [covariance]
+    simp only [integral_residual, sub_zero]
+  have hcb : covarianceBilin (gaussPrec Q) (yvec Q i) (yvec Q j) =
+      cov[fun x => innerSL ℝ (yvec Q i) x, fun x => innerSL ℝ (yvec Q j) x; gaussPrec Q] := by
+    rw [covarianceBilin_apply_eq_cov IsGaussian.memLp_two_id]
+    simp only [innerSL_apply_apply]
+  have hval : ∫ x, innerSL ℝ (yvec Q i) x * innerSL ℝ (yvec Q j) x ∂(gaussPrec Q) =
+      Q.toBlocks₁₁⁻¹ i j := by
+    rw [← hcov, ← hcb, cov_yvec hQ]
+  rw [hval] at h
+  exact h
 
 end YangMillsMassGap.GaussianCond
