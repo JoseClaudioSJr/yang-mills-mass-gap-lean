@@ -96,3 +96,11 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.energy_linPot_le
 #print axioms YangMillsMassGap.Cube.curl_eq_of_energy_eq
 #print axioms YangMillsMassGap.Cube.minimizer_curl
+#print axioms YangMillsMassGap.Cube.exists_factor
+#print axioms YangMillsMassGap.Cube.response_zero_of
+#print axioms YangMillsMassGap.Cube.curl_grad
+#print axioms YangMillsMassGap.Cube.grad_flat_forest
+#print axioms YangMillsMassGap.Cube.curl_congr
+#print axioms YangMillsMassGap.Cube.response_kills_boundaryGradient
+#print axioms YangMillsMassGap.Cube.response_factors
+#print axioms YangMillsMassGap.Cube.one_le_l1_of_response
