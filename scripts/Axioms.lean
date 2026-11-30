@@ -228,3 +228,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.MaxwellGauss.gibbsKernel_congr
 #print axioms YangMillsMassGap.MaxwellGauss.maxwell_regionKernel_P_indep
 #print axioms YangMillsMassGap.MaxwellGauss.maxwell_block11_bdry
+#print axioms YangMillsMassGap.G5A.gaugeAction_one
+#print axioms YangMillsMassGap.G5A.gaugeAction_comp
+#print axioms YangMillsMassGap.G5A.plaquette_gauge_covariant
+#print axioms YangMillsMassGap.G5A.trace_gauge_invariant
