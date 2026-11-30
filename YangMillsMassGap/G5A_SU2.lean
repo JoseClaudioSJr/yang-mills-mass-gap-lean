@@ -37,23 +37,15 @@ abbrev Torus4D (L : ℕ) := Fin 4 → ZMod L
 
 /-- Unit shift in direction `μ` on the finite torus. -/
 def torusShift {L : ℕ} (x : Torus4D L) (μ : Fin 4) : Torus4D L :=
-  fun ν => if ν = μ then x ν + 1 else x ν
+  fun ν => x ν + if ν = μ then 1 else 0
 
 /-- The periodic four-dimensional torus is a lattice with commuting shifts. -/
 instance instLattice4DTorus (L : ℕ) [NeZero L] : Lattice4D (Torus4D L) where
   shift := torusShift
   shift_comm x μ ν := by
     funext α
-    by_cases hμν : μ = ν
-    · subst ν
-      simp [torusShift]
-    · by_cases hμ : α = μ
-      · by_cases hν : α = ν
-        · exact False.elim (hμν (Eq.trans (Eq.symm hμ) hν))
-        · simp [torusShift, hμ, hν]
-      · by_cases hν : α = ν
-        · simp [torusShift, hμ, hν]
-        · simp [torusShift, hμ, hν]
+    simp only [torusShift]
+    ac_rfl
 
 end ConcreteTorus
 
