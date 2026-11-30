@@ -314,3 +314,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.measurable_reflConfig
 #print axioms YangMillsMassGap.G5C.haarConfig_reflConfig
 #print axioms YangMillsMassGap.G5C.measurable_flipConfig
+#print axioms YangMillsMassGap.G5C.two_mul_succ_crossing
+#print axioms YangMillsMassGap.G5C.trefl_crossing
+#print axioms YangMillsMassGap.G5C.trefl_shift0_crossing
+#print axioms YangMillsMassGap.G5C.reflLink_crossing
+#print axioms YangMillsMassGap.G5C.reflConfig_crossing
+#print axioms YangMillsMassGap.G5C.reflConfig_spatial_crossing
+#print axioms YangMillsMassGap.G5C.haarSU2_doubling
+#print axioms YangMillsMassGap.G5C.bdry_identity
+#print axioms YangMillsMassGap.G5C.holonomy_crossing
