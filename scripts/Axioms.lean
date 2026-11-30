@@ -387,4 +387,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.qIntegrand
 #print axioms YangMillsMassGap.G5C2.continuous_tAction_joint
 #print axioms YangMillsMassGap.G5C2.exp_rearr
+#print axioms YangMillsMassGap.G5C2.integral_temporal_doubled
+#print axioms YangMillsMassGap.G5C2.kernel_mul_eq
+#print axioms YangMillsMassGap.G5C2.integrable_qIntegrand
+#print axioms YangMillsMassGap.G5C2.gWeight
+#print axioms YangMillsMassGap.G5C2.qIntegrand_shuffle
 #print axioms YangMillsMassGap.G5C2.kernel_form_nonneg

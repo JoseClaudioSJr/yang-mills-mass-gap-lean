@@ -48,7 +48,7 @@ theorem measurePreserving_shuffle {α β : Type*} [MeasurableSpace α] [Measurab
   have h1 := measurePreserving_prodAssoc μ ν (μ.prod ν)
   have h2 := (MeasurePreserving.id μ).prod (measurePreserving_prodAssoc ν μ ν).symm
   have h3 := (MeasurePreserving.id μ).prod
-    ((measurePreserving_swap (μ := ν) (ν := μ)).prod (MeasurePreserving.id ν))
+    ((Measure.measurePreserving_swap (μ := ν) (ν := μ)).prod (MeasurePreserving.id ν))
   have h4 := (MeasurePreserving.id μ).prod (measurePreserving_prodAssoc μ ν ν)
   have h5 := (measurePreserving_prodAssoc μ μ (ν.prod ν)).symm
   convert h5.comp (h4.comp (h3.comp (h2.comp h1))) using 1
@@ -146,30 +146,30 @@ theorem exp_rearr (β s₁ s₂ n X : ℝ) :
   congr 1
   ring
 
-/-- **Positivity of the transfer kernel**: for `β ≥ 0` and every bounded measurable real `f`,
-`∫∫ f(V) K_β(V, V') f(V') dV dV' ≥ 0`. -/
-theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
-    {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
-    0 ≤ ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) := by
-  -- the temporal integral through the doubling `W = a b⁻¹`
-  have hW : ∀ V V' : SConfig L, ∫ W, Real.exp (-β * tAction V V' W) ∂(tHaar (L := L)) =
+/-- The temporal integral of the kernel, through the doubling `W = a b⁻¹`. -/
+theorem integral_temporal_doubled (β : ℝ) (V V' : SConfig L) :
+    ∫ W, Real.exp (-β * tAction V V' W) ∂(tHaar (L := L)) =
       ∫ ab, Real.exp (-β * tAction V V' (tdouble ab)) ∂((tHaar (L := L)).prod tHaar) := by
-    intro V V'
-    have hc : Continuous fun W : TConfig L => Real.exp (-β * tAction V V' W) :=
-      Real.continuous_exp.comp (continuous_const.mul (continuous_tAction V V'))
-    have h := integral_map (μ := (tHaar (L := L)).prod tHaar) continuous_tdouble.measurable.aemeasurable
-      hc.aestronglyMeasurable
-    rw [tHaar_doubling] at h
-    exact h
-  have hK : ∀ p : SConfig L × SConfig L, f p.1 * kernel β p.1 p.2 * f p.2 =
+  have hc : Continuous fun W : TConfig L => Real.exp (-β * tAction V V' W) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_tAction V V'))
+  have h := integral_map (μ := (tHaar (L := L)).prod tHaar)
+    continuous_tdouble.measurable.aemeasurable hc.aestronglyMeasurable
+  rw [tHaar_doubling] at h
+  exact h
+
+/-- `f(V) K_β(V, V') f(V') = ∫ (doubled integrand) d(a, b)`. -/
+theorem kernel_mul_eq (β : ℝ) (f : SConfig L → ℝ) (p : SConfig L × SConfig L) :
+    f p.1 * kernel β p.1 p.2 * f p.2 =
       ∫ ab, qIntegrand β f (p, ab) ∂((tHaar (L := L)).prod tHaar) := by
-    intro p
-    rw [kernel, hW p.1 p.2]
-    simp only [qIntegrand, Real.exp_add]
-    rw [integral_const_mul, integral_const_mul]
-    ring
-  -- integrability of the doubled integrand
-  have hC0 : ∀ V, 0 ≤ C := fun V => (abs_nonneg _).trans (hC V)
+  rw [kernel, integral_temporal_doubled]
+  simp only [qIntegrand, Real.exp_add]
+  rw [integral_const_mul, integral_const_mul]
+  ring
+
+theorem integrable_qIntegrand {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
+    {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
+    Integrable (qIntegrand (L := L) β f)
+      (((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) := by
   have hmeas : Measurable (qIntegrand (L := L) β f) := by
     unfold qIntegrand
     refine ((hf.comp measurable_fst.fst).mul (hf.comp measurable_fst.snd)).mul ?_
@@ -177,73 +177,80 @@ theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (
       (((continuous_const.mul (continuous_sAction.comp continuous_fst.fst)).add
         (continuous_const.mul (continuous_sAction.comp continuous_fst.snd))).add
           (continuous_const.mul continuous_tAction_joint))).measurable
-  have hbd : ∀ q, ‖qIntegrand (L := L) β f q‖ ≤ C * C := by
-    intro q
-    have he : Real.exp (-(β / 2) * sAction q.1.1 + -(β / 2) * sAction q.1.2 +
-        -β * tAction q.1.1 q.1.2 (tdouble q.2)) ≤ 1 :=
-      Real.exp_le_one_iff.2 (by
-        nlinarith [sAction_nonneg q.1.1, sAction_nonneg q.1.2,
-          tAction_nonneg q.1.1 q.1.2 (tdouble q.2)])
-    unfold qIntegrand
-    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
-    calc |f q.1.1| * |f q.1.2| * Real.exp _ ≤ C * C * 1 :=
-          mul_le_mul (mul_le_mul (hC _) (hC _) (abs_nonneg _) (hC0 q.1.1)) he
-            (Real.exp_pos _).le (mul_nonneg (hC0 q.1.1) (hC0 q.1.1))
-      _ = C * C := mul_one _
-  have hint : Integrable (qIntegrand (L := L) β f)
-      (((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) :=
-    Integrable.of_bound hmeas.aestronglyMeasurable (C * C) (Filter.Eventually.of_forall hbd)
-  -- the doubled integrand as a kernel of the form of C1-E
-  set G : SConfig L × TConfig L → ℝ := fun p => f p.1 * Real.exp (-(β / 2) * sAction p.1)
-    with hG_def
-  have hpt : ∀ z : (SConfig L × TConfig L) × (SConfig L × TConfig L),
-      qIntegrand β f (shuffle z) =
-        Real.exp (-(β * Fintype.card (SLink L))) *
-          (G z.1 * G z.2 * Real.exp (β / 2 * ∑ e : SLink L,
-            frob (slX e z.1.1 z.1.2 : Matrix (Fin 2) (Fin 2) ℂ) (slX e z.2.1 z.2.2))) := by
-    intro z
-    simp only [qIntegrand, shuffle, hG_def]
-    rw [tAction_doubled z.1 z.2, exp_rearr]
-    ring
+  refine Integrable.of_bound hmeas.aestronglyMeasurable (C * C)
+    (Filter.Eventually.of_forall fun q => ?_)
+  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC q.1.1)
+  have he : Real.exp (-(β / 2) * sAction q.1.1 + -(β / 2) * sAction q.1.2 +
+      -β * tAction q.1.1 q.1.2 (tdouble q.2)) ≤ 1 :=
+    Real.exp_le_one_iff.2 (by
+      nlinarith [sAction_nonneg q.1.1, sAction_nonneg q.1.2,
+        tAction_nonneg q.1.1 q.1.2 (tdouble q.2)])
+  unfold qIntegrand
+  rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
+  calc |f q.1.1| * |f q.1.2| * Real.exp _ ≤ C * C * 1 :=
+        mul_le_mul (mul_le_mul (hC _) (hC _) (abs_nonneg _) hC0) he
+          (Real.exp_pos _).le (mul_nonneg hC0 hC0)
+    _ = C * C := mul_one _
+
+/-- `G(V, a) = f(V) e^{−β/2 · S_s(V)}`. -/
+def gWeight (β : ℝ) (f : SConfig L → ℝ) (p : SConfig L × TConfig L) : ℝ :=
+  f p.1 * Real.exp (-(β / 2) * sAction p.1)
+
+/-- The doubled integrand, rearranged, is a kernel of the form of C1-E. -/
+theorem qIntegrand_shuffle (β : ℝ) (f : SConfig L → ℝ)
+    (z : (SConfig L × TConfig L) × (SConfig L × TConfig L)) :
+    qIntegrand β f (shuffle z) =
+      Real.exp (-(β * Fintype.card (SLink L))) *
+        (gWeight β f z.1 * gWeight β f z.2 * Real.exp (β / 2 * ∑ e : SLink L,
+          frob (slX e z.1.1 z.1.2 : Matrix (Fin 2) (Fin 2) ℂ) (slX e z.2.1 z.2.2))) := by
+  simp only [qIntegrand, shuffle, gWeight]
+  rw [tAction_doubled z.1 z.2, exp_rearr]
+  ring
+
+/-- **Positivity of the transfer kernel**: for `β ≥ 0` and every bounded measurable real `f`,
+`∫∫ f(V) K_β(V, V') f(V') dV dV' ≥ 0`. -/
+theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
+    {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
+    0 ≤ ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) := by
+  have hint := integrable_qIntegrand hβ f hf hC
   have hsh := measurePreserving_shuffle (sHaar (L := L)) (tHaar (L := L))
-  calc (0 : ℝ) ≤ Real.exp (-(β * Fintype.card (SLink L))) *
-        ∫ z, G z.1 * G z.2 * Real.exp (β / 2 * ∑ e : SLink L,
-          frob (slX e z.1.1 z.1.2 : Matrix (Fin 2) (Fin 2) ℂ) (slX e z.2.1 z.2.2))
-          ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
-        refine mul_nonneg (Real.exp_pos _).le ?_
-        have hGm : Measurable G :=
-          (hf.comp measurable_fst).mul (Real.continuous_exp.comp
-            (continuous_const.mul (continuous_sAction.comp continuous_fst))).measurable
-        have hGC : ∀ p, |G p| ≤ C := by
-          intro p
-          have he : Real.exp (-(β / 2) * sAction p.1) ≤ 1 :=
-            Real.exp_le_one_iff.2 (by nlinarith [sAction_nonneg p.1])
-          simp only [hG_def]
-          rw [abs_mul, abs_of_pos (Real.exp_pos _)]
-          calc |f p.1| * Real.exp (-(β / 2) * sAction p.1) ≤ |f p.1| * 1 :=
-                mul_le_mul_of_nonneg_left he (abs_nonneg _)
-            _ = |f p.1| := mul_one _
-            _ ≤ C := hC _
-        have hX : ∀ e : SLink L, Measurable fun p : SConfig L × TConfig L => slX e p.1 p.2 := by
-          intro e
-          have h : Continuous fun p : SConfig L × TConfig L => slX e p.1 p.2 := by
-            unfold slX
-            fun_prop
-          exact h.measurable
-        exact integral_exp_frob_nonneg _ Finset.univ (fun e p => slX e p.1 p.2) hX
-          (div_nonneg hβ zero_le_two) G hGm hGC
-    _ = ∫ z, qIntegrand β f (shuffle z)
-          ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
-        rw [← integral_const_mul]
-        exact (integral_congr_ae (Filter.Eventually.of_forall hpt)).symm
-    _ = ∫ q, qIntegrand β f q
-          ∂(((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) := by
-        rw [← hsh.map_eq, integral_map hsh.measurable.aemeasurable]
-        rw [hsh.map_eq]
-        exact hmeas.aestronglyMeasurable
-    _ = ∫ p, ∫ ab, qIntegrand β f (p, ab) ∂((tHaar (L := L)).prod tHaar)
-          ∂((sHaar (L := L)).prod sHaar) := integral_prod _ hint
-    _ = ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) :=
-        integral_congr_ae (Filter.Eventually.of_forall fun p => (hK p).symm)
+  have h1 : ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) =
+      ∫ q, qIntegrand β f q
+        ∂(((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) := by
+    rw [integral_prod _ hint]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun p => kernel_mul_eq β f p)
+  have h2 : ∫ q, qIntegrand β f q
+        ∂(((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) =
+      ∫ z, qIntegrand β f (shuffle z)
+        ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
+    have hm : AEStronglyMeasurable (qIntegrand (L := L) β f)
+        ((((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)).map shuffle) := by
+      rw [hsh.map_eq]
+      exact hint.aestronglyMeasurable
+    rw [← integral_map hsh.measurable.aemeasurable hm, hsh.map_eq]
+  rw [h1, h2, integral_congr_ae (Filter.Eventually.of_forall (qIntegrand_shuffle β f)),
+    integral_const_mul]
+  refine mul_nonneg (Real.exp_pos _).le ?_
+  have hGm : Measurable (gWeight (L := L) β f) :=
+    (hf.comp measurable_fst).mul (Real.continuous_exp.comp
+      (continuous_const.mul (continuous_sAction.comp continuous_fst))).measurable
+  have hGC : ∀ p, |gWeight (L := L) β f p| ≤ C := by
+    intro p
+    have he : Real.exp (-(β / 2) * sAction p.1) ≤ 1 :=
+      Real.exp_le_one_iff.2 (by nlinarith [sAction_nonneg p.1])
+    unfold gWeight
+    rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+    calc |f p.1| * Real.exp (-(β / 2) * sAction p.1) ≤ |f p.1| * 1 :=
+          mul_le_mul_of_nonneg_left he (abs_nonneg _)
+      _ = |f p.1| := mul_one _
+      _ ≤ C := hC _
+  have hX : ∀ e : SLink L, Measurable fun p : SConfig L × TConfig L => slX e p.1 p.2 := by
+    intro e
+    have h : Continuous fun p : SConfig L × TConfig L => slX e p.1 p.2 := by
+      unfold slX
+      fun_prop
+    exact h.measurable
+  exact integral_exp_frob_nonneg _ Finset.univ (fun e p => slX e p.1 p.2) hX
+    (div_nonneg hβ zero_le_two) (gWeight β f) hGm hGC
 
 end YangMillsMassGap.G5C2
