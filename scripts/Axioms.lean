@@ -89,3 +89,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.curl_linPot
 #print axioms YangMillsMassGap.Cube.abs_curl_linPot_le_one
 #print axioms YangMillsMassGap.Cube.curl_linPot_self
+#print axioms YangMillsMassGap.Cube.telescope
+#print axioms YangMillsMassGap.Cube.sum_curl_eq_zero
+#print axioms YangMillsMassGap.Cube.plaqSum_linPot_mul
+#print axioms YangMillsMassGap.Cube.energy_eq
+#print axioms YangMillsMassGap.Cube.energy_linPot_le
+#print axioms YangMillsMassGap.Cube.curl_eq_of_energy_eq
+#print axioms YangMillsMassGap.Cube.minimizer_curl

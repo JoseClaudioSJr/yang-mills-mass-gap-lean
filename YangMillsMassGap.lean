@@ -20,3 +20,4 @@ import YangMillsMassGap.MaxwellIncidence
 import YangMillsMassGap.GaussianScalarBenchmark
 import YangMillsMassGap.SignedKernelObstruction
 import YangMillsMassGap.MaxwellUniformField
+import YangMillsMassGap.MaxwellEulerLagrange
