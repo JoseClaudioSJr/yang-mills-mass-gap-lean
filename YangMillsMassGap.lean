@@ -32,3 +32,4 @@ import YangMillsMassGap.MaxwellGaussian
 import YangMillsMassGap.GaussianResidualLaw
 import YangMillsMassGap.GaussianGibbsKernel
 import YangMillsMassGap.GibbsCompatibility
+import YangMillsMassGap.GaussianSpecification

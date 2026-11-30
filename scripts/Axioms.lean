@@ -209,3 +209,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.comp_apply_ae_eq
 #print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.comp_ae_eq
 #print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.compat_ae
+#print axioms YangMillsMassGap.Gibbs.IsGibbsKernel.transport
+#print axioms YangMillsMassGap.GaussianSpec.Qreg_posDef
+#print axioms YangMillsMassGap.GaussianSpec.reidxL_apply
+#print axioms YangMillsMassGap.GaussianSpec.map_reidx
+#print axioms YangMillsMassGap.GaussianSpec.coe_reidxM
+#print axioms YangMillsMassGap.GaussianSpec.outside_anti
+#print axioms YangMillsMassGap.GaussianSpec.outside_eq
+#print axioms YangMillsMassGap.GaussianSpec.regionKernel_apply
+#print axioms YangMillsMassGap.GaussianSpec.regionKernel_isGibbs
+#print axioms YangMillsMassGap.GaussianSpec.region_compat
+#print axioms YangMillsMassGap.GaussianSpec.region_compat_op
