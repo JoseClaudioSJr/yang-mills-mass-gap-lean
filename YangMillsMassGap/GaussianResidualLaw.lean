@@ -36,6 +36,7 @@ def resid (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) :
     EuclideanSpace ℝ (I ⊕ B) →L[ℝ] EuclideanSpace ℝ I :=
   ∑ i, (innerSL ℝ (yvec Q i)).smulRight (EuclideanSpace.basisFun I ℝ i)
 
+omit [DecidableEq B] in
 theorem resid_apply (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (x : EuclideanSpace ℝ (I ⊕ B)) (i : I) :
     resid Q x i = innerSL ℝ (yvec Q i) x := by
   simp [resid, EuclideanSpace.basisFun_apply, Finset.sum_apply, Pi.single_apply]
