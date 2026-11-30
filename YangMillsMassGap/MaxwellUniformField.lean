@@ -16,10 +16,9 @@ gauge-invariant plaquette influences cannot satisfy the weighted column
 contraction with `ω > 0` (`d ≥ 3`, where the boundary fluxes are inputs).
 
 Proved here: the curl computation and the bound. `MaxwellEulerLagrange` proves
-that every energy minimizer with these boundary links has exactly this field.
-Not proved (checked numerically in `scripts/maxwell/uniform_field.py`): that the
-response, written through the gauge-invariant boundary fluxes, is well defined
-(`d ≥ 3`).
+that every energy minimizer with these boundary links has exactly this field;
+`MaxwellBoundaryExact` and `MaxwellUniformResponse` prove that the matrix
+response factors through the boundary fluxes (`d ≥ 3`) and reproduces it.
 -/
 
 set_option autoImplicit false
