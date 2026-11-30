@@ -348,7 +348,7 @@ theorem response_solves {massSq : ℝ} (hmass : 0 < massSq) (η : BV m n → ℝ
 
 theorem Hmat_apply (massSq : ℝ) (x : IV m n) (z : BV m n) :
     Hmat m n massSq x z = (Hmat m n massSq *ᵥ Pi.single z 1) x := by
-  exact (congrFun (Matrix.mulVec_single_one _ z) x).symm
+  exact (congrFun (Matrix.mulVec_single_one (Hmat m n massSq) z) x).symm
 
 /-- **`H_m ≥ 0`** (minimum principle). -/
 theorem Hmat_nonneg {massSq : ℝ} (hmass : 0 < massSq) (x : IV m n) (z : BV m n) :
@@ -399,6 +399,7 @@ variable {Site : Type*} [AddCommGroup Site] [Fintype Site] [DecidableEq Site]
 /-- Translated block `x + I`. -/
 def block (I : Finset Site) (x : Site) : Finset Site := I.image fun y => x + y
 
+omit [Fintype Site] in
 theorem mem_block (I : Finset Site) (x e : Site) : e ∈ block I x ↔ e - x ∈ I := by
   simp only [block, Finset.mem_image]
   constructor
