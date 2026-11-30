@@ -35,3 +35,4 @@ import YangMillsMassGap.GibbsCompatibility
 import YangMillsMassGap.GaussianSpecification
 import YangMillsMassGap.GaussianInstances
 import YangMillsMassGap.G5A_SU2
+import YangMillsMassGap.FieldDecay

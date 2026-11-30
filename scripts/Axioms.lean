@@ -232,3 +232,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5A.gaugeAction_comp
 #print axioms YangMillsMassGap.G5A.plaquette_gauge_covariant
 #print axioms YangMillsMassGap.G5A.trace_gauge_invariant
+#print axioms YangMillsMassGap.centerCLM_apply
+#print axioms YangMillsMassGap.dense_centeredWords
+#print axioms YangMillsMassGap.energyGap_of_centered_field_decay
+#print axioms YangMillsMassGap.massGap_of_centered_field_decay
