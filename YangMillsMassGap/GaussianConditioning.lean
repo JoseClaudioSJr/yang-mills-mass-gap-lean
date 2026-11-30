@@ -66,8 +66,8 @@ theorem block_identity {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
 
 /-! ## Joint Gaussianity -/
 
-/-- **Continuous linear functionals of a Gaussian vector form a Gaussian process.** -/
 omit [DecidableEq I] [DecidableEq B] in
+/-- **Continuous linear functionals of a Gaussian vector form a Gaussian process.** -/
 theorem isGaussianProcess_clm {T : Type*} (P : Measure (EuclideanSpace ℝ (I ⊕ B)))
     [IsGaussian P] (L : T → EuclideanSpace ℝ (I ⊕ B) →L[ℝ] ℝ) :
     IsGaussianProcess (fun t x => L t x) P :=
@@ -88,7 +88,7 @@ def yvec (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) : EuclideanSpace ℝ (I �
 
 theorem he (j : I ⊕ B) (x : EuclideanSpace ℝ (I ⊕ B)) : innerSL ℝ (e j) x = x j := by
   rw [innerSL_apply_apply]
-  simp [e]
+  simp [e, EuclideanSpace.inner_single_left]
 
 theorem hk (Q : Matrix (I ⊕ B) (I ⊕ B) ℝ) (i : I) (x : EuclideanSpace ℝ (I ⊕ B)) :
     innerSL ℝ (kvec Q i) x = ∑ c, regMat Q i c * x (Sum.inr c) := by
@@ -123,7 +123,8 @@ theorem indep_residual {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) :
         Finset.sum_apply, _root_.smul_apply, smul_eq_mul, covBilin_e hQ]
       have := congrFun (congrFun (block_identity hQ) s) t
       simpa [Matrix.add_apply, Matrix.mul_apply, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂] using this)
-  have hB : (fun ω (t : B) => innerSL ℝ (e (Sum.inr t)) ω) = fun ω t => ω (Sum.inr t) := by
+  have hB : (fun (ω : EuclideanSpace ℝ (I ⊕ B)) (t : B) => innerSL ℝ (e (Sum.inr t)) ω) =
+      fun (ω : EuclideanSpace ℝ (I ⊕ B)) (t : B) => ω (Sum.inr t) := by
     funext ω t
     exact he _ _
   rw [hB] at h
@@ -152,14 +153,17 @@ theorem condExp_interior {Q : Matrix (I ⊕ B) (I ⊕ B) ℝ} (hQ : Q.PosDef) (i
     ((continuous_apply i).measurable.comp hmY').stronglyMeasurable
   have hY := condExp_indep_eq hmY.comap_le hmB.comap_le hYsm hind
   have hint0 : ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q) = 0 := by
-    rw [ContinuousLinearMap.integral_comp_comm _ IsGaussian.integrable_id]
-    simp [gaussPrec]
+    calc ∫ x, innerSL ℝ (yvec Q i) x ∂(gaussPrec Q)
+        = ∫ x, innerSL ℝ (yvec Q i) (id x) ∂(gaussPrec Q) := rfl
+      _ = innerSL ℝ (yvec Q i) (∫ x, id x ∂(gaussPrec Q)) :=
+          ContinuousLinearMap.integral_comp_comm _ IsGaussian.integrable_id
+      _ = 0 := by simp [gaussPrec]
   -- the boundary part `g = ∑_b K_{ib} X_b` is measurable for the conditioning σ-algebra
   have hg_eq : (fun x => innerSL ℝ (kvec Q i) x) =
       fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c) :=
     funext fun x => hk Q i x
   have hcont : Continuous fun v : B → ℝ => ∑ c, regMat Q i c * v c :=
-    continuous_finset_sum _ fun c _ => continuous_const.mul (continuous_apply c)
+    continuous_finsetSum _ fun c _ => continuous_const.mul (continuous_apply c)
   have hgsm : StronglyMeasurable[MeasurableSpace.comap
       (fun x : EuclideanSpace ℝ (I ⊕ B) => fun t : B => x (Sum.inr t)) MeasurableSpace.pi]
       (fun x : EuclideanSpace ℝ (I ⊕ B) => ∑ c, regMat Q i c * x (Sum.inr c)) :=
