@@ -351,6 +351,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.doubled_crossN
 #print axioms YangMillsMassGap.G5C.doubled_crossL
 #print axioms YangMillsMassGap.G5C.reflConfig_spatial_up
+#print axioms YangMillsMassGap.G5C.continuous_triple
 #print axioms YangMillsMassGap.G5C.continuous_bdryVar
 #print axioms YangMillsMassGap.G5C.bdryVar_N
 #print axioms YangMillsMassGap.G5C.bdryVar_L

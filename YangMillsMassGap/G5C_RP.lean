@@ -140,7 +140,7 @@ theorem doubled_crossN (z : GaugeConfig (Torus4D L) × GaugeConfig (Torus4D L))
   rw [if_neg h1, if_pos h2]
 
 omit [NeZero L] in
-theorem doubled_crossL (hLN : L = 2 * N) (hN : 1 ≤ N)
+theorem doubled_crossL (hLN : L = 2 * N)
     (z : GaugeConfig (Torus4D L) × GaugeConfig (Torus4D L))
     (x : Torus4D L) (h : (x 0).val + 1 = L) :
     doubled N z ⟨x, 0⟩ = (z.1 ⟨x, 0⟩ * reflConfig z.2 ⟨x, 0⟩)⁻¹ := by
@@ -174,11 +174,16 @@ def bdryVar (p : Plaquette (Torus4D L)) : GaugeConfig (Torus4D L) → SU2 :=
       z ⟨p.site, 0⟩
 
 omit [NeZero L] in
+theorem continuous_triple (a b c : Link (Torus4D L)) :
+    Continuous fun z : GaugeConfig (Torus4D L) => (z a)⁻¹ * (z b)⁻¹ * z c := by
+  fun_prop
+
+omit [NeZero L] in
 theorem continuous_bdryVar (p : Plaquette (Torus4D L)) : Continuous (bdryVar N p) := by
   unfold bdryVar
   split_ifs
-  · exact ((continuous_apply _).inv.mul (continuous_apply _).inv).mul (continuous_apply _)
-  · exact ((continuous_apply _).inv.mul (continuous_apply _).inv).mul (continuous_apply _)
+  · exact continuous_triple _ _ _
+  · exact continuous_triple _ _ _
 
 omit [NeZero L] in
 theorem bdryVar_N {s : Torus4D L} {k : Fin 4} (h : (0 : Fin 4) < k) (z : GaugeConfig (Torus4D L))
@@ -231,10 +236,10 @@ theorem plaqTerm_doubled_bdry (hLN : L = 2 * N) (hN : 1 ≤ N)
     rw [eC, eB, eC', eA, bdryVar_N hμk z.1 hcN, bdryVar_N hμk z.2 hcN, bdry_identity]
   · have hne : (s 0).val + 1 ≠ N := by omega
     have eC : doubled N z ⟨s, 0⟩ = (z.1 ⟨s, 0⟩ * (z.2 ⟨s, 0⟩)⁻¹)⁻¹ := by
-      rw [doubled_crossL hLN hN z s hcL, reflConfig_crossing hLN z.2 s (Or.inr hcL)]
+      rw [doubled_crossL hLN z s hcL, reflConfig_crossing hLN z.2 s (Or.inr hcL)]
     have eC' : doubled N z ⟨torusShift s k, 0⟩ =
         (z.1 ⟨torusShift s k, 0⟩ * (z.2 ⟨torusShift s k, 0⟩)⁻¹)⁻¹ := by
-      rw [doubled_crossL hLN hN z (torusShift s k) (by rw [hsk]; exact hcL),
+      rw [doubled_crossL hLN z (torusShift s k) (by rw [hsk]; exact hcL),
         reflConfig_crossing hLN z.2 (torusShift s k) hck]
     have eA : doubled N z ⟨s, k⟩ = z.2 ⟨torusShift s 0, k⟩ := by
       rw [doubled_spatial_neg z s hk (by omega),
@@ -320,7 +325,7 @@ theorem reflection_positivity (hLN : L = 2 * N) (hN : 1 ≤ N) {β : ℝ} (hβ :
   refine mul_nonneg (Real.exp_pos _).le ?_
   have hSc : Continuous fun U : GaugeConfig (Torus4D L) => sPos N U := by
     show Continuous fun U => ∑ p ∈ Finset.univ.filter (IsPos N), plaqTerm U p
-    exact continuous_finset_sum _ fun p _ => continuous_plaqTerm p
+    exact continuous_finsetSum _ fun p _ => continuous_plaqTerm p
   have hG : Measurable fun U : GaugeConfig (Torus4D L) => F U * Real.exp (-(β * sPos N U)) :=
     hF.mul (Real.continuous_exp.comp (continuous_const.mul hSc).neg).measurable
   have hGC : ∀ U : GaugeConfig (Torus4D L), |F U * Real.exp (-(β * sPos N U))| ≤ C := by
