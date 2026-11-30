@@ -187,6 +187,7 @@ theorem plaqSum_linPot_mul {μ ν : Fin (m + 1)} (hμν : μ < ν) (B : Vert m �
     plaqSum n (fun v α β => curl (linPot μ ν) v α β * curl B v α β) =
       ∑ v ∈ box n, (if v μ < n ∧ v ν < n then curl B v μ ν else 0) := by
   unfold plaqSum
+  beta_reduce
   refine Finset.sum_congr rfl fun v _ => ?_
   rw [Fintype.sum_eq_single μ]
   · rw [Fintype.sum_eq_single ν]
