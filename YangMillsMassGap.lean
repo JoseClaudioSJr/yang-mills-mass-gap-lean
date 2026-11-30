@@ -25,3 +25,4 @@ import YangMillsMassGap.MaxwellBoundaryFlux
 import YangMillsMassGap.CubePoincare
 import YangMillsMassGap.MaxwellBoundaryExact
 import YangMillsMassGap.MaxwellUniformResponse
+import YangMillsMassGap.MassiveScalarBenchmark

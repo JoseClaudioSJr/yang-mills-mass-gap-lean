@@ -126,3 +126,16 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Cube.linPot_boundary_flux_le_one
 #print axioms YangMillsMassGap.Cube.response_one_in_plane
 #print axioms YangMillsMassGap.Cube.maxwell_l1_obstruction
+#print axioms YangMillsMassGap.Massive.max_principle
+#print axioms YangMillsMassGap.Massive.min_principle
+#print axioms YangMillsMassGap.Massive.Amat_injective
+#print axioms YangMillsMassGap.Massive.Amat_isUnit
+#print axioms YangMillsMassGap.Massive.Hmat_nonneg
+#print axioms YangMillsMassGap.Massive.Hmat_row_sum_le
+#print axioms YangMillsMassGap.Massive.rho_eq_one_sub_omega
+#print axioms YangMillsMassGap.Massive.massOmega_pos
+#print axioms YangMillsMassGap.Massive.massOmega_lt_one
+#print axioms YangMillsMassGap.Massive.rho_lt_one
+#print axioms YangMillsMassGap.Massive.mult_block
+#print axioms YangMillsMassGap.Massive.massive_column_le
+#print axioms YangMillsMassGap.Massive.massive_drift
