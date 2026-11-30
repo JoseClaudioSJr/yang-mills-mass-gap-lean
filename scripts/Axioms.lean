@@ -246,3 +246,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5B.shift_bijective
 #print axioms YangMillsMassGap.G5B.torusShift_ne_self
 #print axioms YangMillsMassGap.G5B.plaquette_links_pairwise_ne
+#print axioms YangMillsMassGap.G5B.haarSU2_map_mul_mul
+#print axioms YangMillsMassGap.G5B.measurable_gaugeAction
+#print axioms YangMillsMassGap.G5B.haarConfig_gauge_invariant
+#print axioms YangMillsMassGap.G5B.integral_gaugeAction
