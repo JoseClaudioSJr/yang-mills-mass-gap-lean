@@ -31,8 +31,9 @@ an interior point for the step).
 (`massive_column_le`, the `≤` version of the G1 change of variables), hence the
 hypothesis of `Block.drift_le_uniform` with `ω = 1 − ρ` (`massive_drift`).
 
-Not done here: transporting the cube kernel `H` to a torus `Site` (the
-instantiation of G3-B with the concrete kernel). This is a deterministic
+**G3-D (torus).** `HT_row_le`, `massive_drift_torus`: the cube kernel transported
+to `(ZMod N)^d` (`N ≥ n + 1`), core = depth `≥ R`, gives the uniform drift with
+rate `(1 − q^R) · |core|`. This is a deterministic
 response kernel; no Gaussian conditional expectation is constructed, and nothing
 is claimed about Yang–Mills.
 -/
@@ -568,5 +569,119 @@ theorem massive_drift (I B : Finset Site) (H : Site → Site → ℝ) {ω : ℝ}
       exact massive_column_le I B H hrow e')
 
 end Blocks
+
+/-! ## G3-D: the concrete kernel on the torus `(ZMod N)^d` -/
+
+section Torus
+
+variable {N : ℕ} [NeZero N]
+
+variable (m N) in
+/-- The torus `(ZMod N)^d`. -/
+abbrev Torus := Fin (m + 1) → ZMod N
+
+/-- Natural coordinates `0, …, N − 1` of a torus point. -/
+def coords (y : Torus m N) : Vert m := fun i => (y i).val
+
+/-- Image of a lattice point in the torus. -/
+def embed (v : Vert m) : Torus m N := fun i => (v i : ZMod N)
+
+theorem coords_embed (hN : n + 1 ≤ N) {v : Vert m} (hv : InCube n v) :
+    coords (embed v : Torus m N) = v :=
+  funext fun i => ZMod.val_natCast_of_lt (by have := hv i; omega)
+
+theorem embed_coords (y : Torus m N) : embed (coords y) = y :=
+  funext fun i => ZMod.natCast_zmod_val (y i)
+
+/-- The cube point with the coordinates of a torus point. -/
+def cubePt (y : Torus m N) (h : InCube n (coords y)) : FVert m n :=
+  fun i => ⟨(y i).val, Nat.lt_succ_of_le (h i)⟩
+
+variable (m n N) in
+/-- Central core of the reference box: depth `≥ R`. -/
+def coreT (R : ℕ) : Finset (Torus m N) :=
+  Finset.univ.filter fun y => InCube n (coords y) ∧ ∀ i, R ≤ coords y i ∧ coords y i + R ≤ n
+
+variable (m n N) in
+/-- Boundary of the reference box. -/
+def bdryT : Finset (Torus m N) :=
+  Finset.univ.filter fun y => InCube n (coords y) ∧ ¬ Interior n (coords y)
+
+variable (m n N) in
+/-- The massive kernel `H_m` transported to the torus (zero off interior × boundary). -/
+def HT (massSq : ℝ) (y z : Torus m N) : ℝ :=
+  if h : (InCube n (coords y) ∧ Interior n (coords y)) ∧
+      (InCube n (coords z) ∧ ¬ Interior n (coords z)) then
+    Hmat m n massSq ⟨cubePt y h.1.1, h.1.2⟩ ⟨cubePt z h.2.1, h.2.2⟩
+  else 0
+
+/-- **Rows of the transported kernel on the core are `≤ q^R`.** -/
+theorem HT_row_le {massSq : ℝ} (hmass : 0 < massSq) (hN : n + 1 ≤ N) {R : ℕ} (hR : 1 ≤ R)
+    (y : Torus m N) (hy : y ∈ coreT m n N R) :
+    ∑ z ∈ bdryT m n N, HT m n N massSq y z ≤ rho m massSq ^ R := by
+  obtain ⟨hyc, hyR⟩ := (Finset.mem_filter.1 hy).2
+  have hyint : Interior n (coords y) := fun i => by
+    have := hyR i
+    omega
+  have hsum : ∑ z ∈ bdryT m n N, HT m n N massSq y z =
+      ∑ z' : BV m n, Hmat m n massSq (⟨cubePt y hyc, hyint⟩ : IV m n) z' := by
+    symm
+    refine Finset.sum_bij' (fun z' _ => (embed (toNat z'.1) : Torus m N))
+      (fun z hz => (⟨cubePt z (Finset.mem_filter.1 hz).2.1, (Finset.mem_filter.1 hz).2.2⟩ : BV m n))
+      ?_ ?_ ?_ ?_ ?_
+    · intro z' _
+      rw [bdryT, Finset.mem_filter, coords_embed hN (toNat_inCube _)]
+      exact ⟨Finset.mem_univ _, toNat_inCube _, z'.2⟩
+    · intro _ _
+      exact Finset.mem_univ _
+    · intro z' _
+      apply Subtype.ext
+      funext i
+      apply Fin.ext
+      show ((z'.1 i : ℕ) : ZMod N).val = z'.1 i
+      exact ZMod.val_natCast_of_lt (by have := (z'.1 i).isLt; omega)
+    · intro z _
+      exact embed_coords z
+    · intro z' _
+      have hc : coords (embed (toNat z'.1) : Torus m N) = toNat z'.1 :=
+        coords_embed hN (toNat_inCube _)
+      have hcond : (InCube n (coords y) ∧ Interior n (coords y)) ∧
+          (InCube n (coords (embed (toNat z'.1) : Torus m N)) ∧
+            ¬ Interior n (coords (embed (toNat z'.1) : Torus m N))) := by
+        refine ⟨⟨hyc, hyint⟩, ?_⟩
+        rw [hc]
+        exact ⟨toNat_inCube _, z'.2⟩
+      unfold HT
+      rw [dif_pos hcond]
+      exact congrArg (Hmat m n massSq (⟨cubePt y hyc, hyint⟩ : IV m n))
+        (Subtype.ext (funext fun i => Fin.ext
+          (ZMod.val_natCast_of_lt (by have := (z'.1 i).isLt; omega)).symm))
+  rw [hsum]
+  exact Hmat_row_sum_le_pow hmass ⟨cubePt y hyc, hyint⟩ R hyR
+
+theorem rho_nonneg {massSq : ℝ} (hmass : 0 < massSq) : 0 ≤ rho m massSq := by
+  unfold rho
+  exact div_nonneg (by positivity) (kappa_pos hmass).le
+
+/-- `ω = 1 − q^R > 0` for `R ≥ 1`. -/
+theorem one_sub_rho_pow_pos {massSq : ℝ} (hmass : 0 < massSq) {R : ℕ} (hR : 1 ≤ R) :
+    0 < 1 - rho m massSq ^ R := by
+  have := pow_lt_one₀ (rho_nonneg (m := m) hmass) (rho_lt_one hmass) (n := R) (by omega)
+  linarith
+
+/-- **G3-D on the torus:** all translates of the core of the box, with the concrete
+massive kernel as influence, satisfy the uniform drift of `Block.drift_le_uniform`
+with rate `(1 − q^R) · |core|`, `q = 2d / (2d + m²)`. -/
+theorem massive_drift_torus {massSq : ℝ} (hmass : 0 < massSq) (hN : n + 1 ≤ N) {R : ℕ}
+    (hR : 1 ≤ R) (d : Torus m N → ℝ) (hd : ∀ e, 0 ≤ d e) :
+    ∑ x, ∑ e ∈ block (coreT m n N R) x,
+        (1 : ℝ) * (∑ e', infl (coreT m n N R) (bdryT m n N) (HT m n N massSq) x e e' * d e'
+          - d e) ≤
+      -((1 - rho m massSq ^ R) * ((coreT m n N R).card : ℝ)) * ∑ e, (1 : ℝ) * d e :=
+  massive_drift (coreT m n N R) (bdryT m n N) (HT m n N massSq)
+    (one_sub_rho_pow_pos hmass hR).le
+    (fun y hy => (HT_row_le hmass hN hR y hy).trans_eq (by ring)) d hd
+
+end Torus
 
 end YangMillsMassGap.Massive

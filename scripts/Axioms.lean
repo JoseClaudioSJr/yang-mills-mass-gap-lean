@@ -141,3 +141,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Massive.massive_drift
 #print axioms YangMillsMassGap.Massive.response_decay
 #print axioms YangMillsMassGap.Massive.Hmat_row_sum_le_pow
+#print axioms YangMillsMassGap.Massive.coords_embed
+#print axioms YangMillsMassGap.Massive.embed_coords
+#print axioms YangMillsMassGap.Massive.HT_row_le
+#print axioms YangMillsMassGap.Massive.one_sub_rho_pow_pos
+#print axioms YangMillsMassGap.Massive.massive_drift_torus
