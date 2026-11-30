@@ -15,9 +15,11 @@ the uniform field (`|mode| ≤ 1` by `abs_curl_linPot_le_one`). Hence
 gauge-invariant plaquette influences cannot satisfy the weighted column
 contraction with `ω > 0` (`d ≥ 3`, where the boundary fluxes are inputs).
 
-Proved here: the curl computation and the bound. Not proved (checked
-numerically in `scripts/maxwell/uniform_field.py`): that the Gaussian conditional
-mean, written through the boundary fluxes, reproduces the uniform field.
+Proved here: the curl computation and the bound. `MaxwellEulerLagrange` proves
+that every energy minimizer with these boundary links has exactly this field.
+Not proved (checked numerically in `scripts/maxwell/uniform_field.py`): that the
+response, written through the gauge-invariant boundary fluxes, is well defined
+(`d ≥ 3`).
 -/
 
 set_option autoImplicit false
