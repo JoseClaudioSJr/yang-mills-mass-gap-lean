@@ -89,6 +89,7 @@ def Qreg (Q : Matrix V V ℝ) (Λ : Finset V) :
     Matrix ({v // v ∈ Λ} ⊕ {v // v ∉ Λ}) ({v // v ∈ Λ} ⊕ {v // v ∉ Λ}) ℝ :=
   Q.submatrix (split Λ) (split Λ)
 
+omit [Fintype V] in
 theorem Qreg_posDef {Q : Matrix V V ℝ} (hQ : Q.PosDef) (Λ : Finset V) : (Qreg Q Λ).PosDef :=
   hQ.submatrix (split Λ).injective
 
@@ -102,7 +103,6 @@ def reidxL (Λ : Finset V) :
     EuclideanSpace ℝ V →L[ℝ] EuclideanSpace ℝ ({v // v ∈ Λ} ⊕ {v // v ∉ Λ}) :=
   (reidx Λ).toContinuousLinearEquiv
 
-omit [DecidableEq V] in
 theorem reidxL_apply (Λ : Finset V) (x : EuclideanSpace ℝ V) (j : {v // v ∈ Λ} ⊕ {v // v ∉ Λ}) :
     reidxL Λ x j = x (split Λ j) := by
   simp [reidxL, reidx, Equiv.piCongrLeft'_apply]
@@ -124,7 +124,7 @@ theorem map_reidx {Q : Matrix V V ℝ} (hQ : Q.PosDef) (Λ : Finset V) :
           (fun u => ⟪(EuclideanSpace.basisFun ({v // v ∈ Λ} ⊕ {v // v ∉ Λ}) ℝ).toBasis k, u⟫) ∘
             reidxL Λ = fun x : EuclideanSpace ℝ V => x (split Λ k) := by
         funext x
-        simp [EuclideanSpace.basisFun_inner, reidxL_apply]
+        simp [EuclideanSpace.inner_single_left, reidxL_apply]
       simp_rw [h, covariance_eval_multivariateGaussian hQ.inv.posSemidef,
         covarianceBilin_multivariateGaussian hS]
       simp [EuclideanSpace.basisFun_apply, Qreg, Matrix.inv_submatrix_equiv]
@@ -136,7 +136,6 @@ def reidxM (Λ : Finset V) :
     EuclideanSpace ℝ V ≃ᵐ EuclideanSpace ℝ ({v // v ∈ Λ} ⊕ {v // v ∉ Λ}) :=
   (reidx Λ).toHomeomorph.toMeasurableEquiv
 
-omit [DecidableEq V] in
 theorem coe_reidxM (Λ : Finset V) :
     (reidxM Λ : EuclideanSpace ℝ V → EuclideanSpace ℝ ({v // v ∈ Λ} ⊕ {v // v ∉ Λ})) =
       reidxL Λ :=
@@ -158,7 +157,6 @@ theorem outside_anti {Λ Δ : Finset V} (h : Λ ⊆ Δ) : outside Δ ≤ outside
   have hΛ : Measurable[outside Λ] (outF Λ) := Measurable.of_comap_le le_rfl
   exact (hr.comp hΛ).comap_le
 
-omit [DecidableEq V] in
 theorem outside_eq (Λ : Finset V) :
     outside Λ = MeasurableSpace.comap (reidxM Λ) GaussianCond.outSigma := by
   rw [GaussianCond.outSigma, MeasurableSpace.comap_comp]
