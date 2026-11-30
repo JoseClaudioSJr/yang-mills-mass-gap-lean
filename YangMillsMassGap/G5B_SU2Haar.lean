@@ -19,7 +19,8 @@ import YangMillsMassGap.G5A_SU2
   invariance are proved here from uniqueness of Haar measures on a compact group
   (`isMulInvariant_eq_smul_of_compactSpace`) and the normalization, not assumed.
 
-No lattice, no Wilson action and no Yang–Mills measure yet: only the single-link measure.
+**Scope: the Haar measure of one link.** No product measure over the lattice, no Wilson
+action and no Yang–Mills measure yet.
 -/
 
 set_option autoImplicit false
@@ -28,9 +29,9 @@ open MeasureTheory Measure Topology
 
 noncomputable section
 
-namespace YangMillsMassGap.G5A
+namespace YangMillsMassGap.G5B
 
-open Matrix
+open Matrix YangMillsMassGap.G5A
 
 /-- Coercion to matrices. -/
 theorem continuous_coe_SU2 : Continuous fun U : SU2 => (U : Matrix (Fin 2) (Fin 2) ℂ) :=
@@ -119,4 +120,4 @@ theorem haarSU2_inv : haarSU2.inv = haarSU2 := by
 
 instance : IsInvInvariant haarSU2 := ⟨haarSU2_inv⟩
 
-end YangMillsMassGap.G5A
+end YangMillsMassGap.G5B
