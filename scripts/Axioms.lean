@@ -294,3 +294,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C.isBdry_refl
 #print axioms YangMillsMassGap.G5C.plaqSum_decomp
 #print axioms YangMillsMassGap.G5C.sumNeg_eq_sumPos_refl
+#print axioms YangMillsMassGap.G5C.half_swap
+#print axioms YangMillsMassGap.G5C.site_half_swap
+#print axioms YangMillsMassGap.G5C.frob_eq
+#print axioms YangMillsMassGap.G5C.frob_gram_posSemidef
+#print axioms YangMillsMassGap.G5C.hpow_posSemidef
+#print axioms YangMillsMassGap.G5C.expKernel_posSemidef
+#print axioms YangMillsMassGap.G5C.frobKernel_posSemidef
+#print axioms YangMillsMassGap.G5C.su2Kernel_posSemidef
+#print axioms YangMillsMassGap.G5C.complex_form_re_nonneg

@@ -23,6 +23,9 @@ On times, `val (−1 − t) = L − 1 − val t` (`val_neg_one_sub`), so it exch
   In both cases `plaqTerm (ΘU) (θp) = plaqTerm U p` (`plaqTerm_refl`), using
   `Re tr V⁻¹ = Re tr V` on SU(2).
 
+`half_swap`, `site_half_swap`: `t < N ↔ θt ≥ N`, i.e. `θ` exchanges the half-lattices of
+sites.
+
 **C1-C, decomposition.** Every plaquette is in exactly one class (`plaq_classes`):
 * `IsPos`: all four vertices in `Λ₊` (spatial at time `< N`; temporal with times
   `t, t+1 < N`);
@@ -259,6 +262,18 @@ theorem time_reflPlaq_temporal (hL : 2 ≤ L) (p : Plaquette (Torus4D L)) (h0 : 
       L - 1 - (if (p.site 0).val + 1 < L then (p.site 0).val + 1 else 0) := by
   have h : (reflPlaq p).site 0 = -1 - (p.site 0 + 1) := by simp [reflPlaq, h0, trefl, torusShift]
   rw [h, val_neg_one_sub, val_add_one _ hL]
+
+/-- **Exchange of the half-lattices** (`L = 2N`): `t < N ↔ θt ≥ N`. -/
+theorem half_swap (hLN : L = 2 * N) (t : ZMod L) : t.val < N ↔ N ≤ (-1 - t).val := by
+  have := ZMod.val_lt t
+  rw [val_neg_one_sub]
+  omega
+
+/-- On sites: `x ∈ Λ₊ ↔ θx ∈ Λ₋`. -/
+theorem site_half_swap (hLN : L = 2 * N) (x : Torus4D L) :
+    (x 0).val < N ↔ N ≤ (trefl x 0).val := by
+  rw [trefl_time]
+  exact half_swap hLN (x 0)
 
 /-- `θ` exchanges `Λ₋` and `Λ₊` plaquettes. -/
 theorem isNeg_iff_isPos_refl (hLN : L = 2 * N) (hN : 1 ≤ N) (p : Plaquette (Torus4D L)) :
