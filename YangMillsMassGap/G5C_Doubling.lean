@@ -92,6 +92,7 @@ theorem refl_of_pos (hLN : L = 2 * N) (hN : 1 ≤ N) {ℓ : Link (Torus4D L)} (h
   · subst h0
     unfold IsPosLink at h
     rw [if_pos rfl] at h
+    replace h : (x 0).val + 1 < N := h
     have hd : (reflLink (⟨x, 0⟩ : Link (Torus4D L))).dir = 0 := reflLink_dir _
     have ht : ((reflLink (⟨x, 0⟩ : Link (Torus4D L))).site 0).val =
         L - 1 - ((x 0).val + 1) := by
@@ -112,6 +113,7 @@ theorem refl_of_pos (hLN : L = 2 * N) (hN : 1 ≤ N) {ℓ : Link (Torus4D L)} (h
       omega
   · unfold IsPosLink at h
     rw [if_neg h0] at h
+    replace h : (x 0).val < N := h
     have hd : (reflLink (⟨x, μ⟩ : Link (Torus4D L))).dir = μ := reflLink_dir _
     have ht : ((reflLink (⟨x, μ⟩ : Link (Torus4D L))).site 0).val = L - 1 - (x 0).val := by
       have e : (reflLink (⟨x, μ⟩ : Link (Torus4D L))).site 0 = -1 - x 0 := by
