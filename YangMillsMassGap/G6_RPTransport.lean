@@ -101,7 +101,11 @@ omit [NeZero L] in
 theorem permLink_swap_swap (μ : Fin 4) (ℓ : Link (Torus4D L)) :
     permLink (Equiv.swap 0 μ) (permLink (Equiv.swap 0 μ) ℓ) = ℓ := by
   obtain ⟨x, κ⟩ := ℓ
-  simp only [permLink, permSite, Equiv.symm_swap, Equiv.swap_apply_self]
+  have hs : permSite (Equiv.swap 0 μ) (permSite (Equiv.swap 0 μ) x) = x := by
+    funext ν
+    show x ((Equiv.swap 0 μ).symm ((Equiv.swap 0 μ).symm ν)) = x ν
+    rw [Equiv.symm_swap, Equiv.swap_apply_self]
+  simp only [permLink, Equiv.swap_apply_self, hs]
 
 omit [NeZero L] in
 theorem dirPermConfig_swap_swap (μ : Fin 4) (V : GaugeConfig (Torus4D L)) :
