@@ -97,7 +97,7 @@ theorem card_slice_le {L N : ℕ} [NeZero L] [NeZero N] (t : ZMod N) :
     _ ≤ (Finset.univ : Finset (SLink L)).card := Finset.card_image_le
     _ = 3 * L ^ 3 := by
         rw [Finset.card_univ]
-        simp [Fintype.card_fun, ZMod.card, mul_comm]
+        simp [ZMod.card, mul_comm]
 
 /-! ## The weighted sums for slice observables -/
 
