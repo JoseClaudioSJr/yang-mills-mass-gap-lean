@@ -853,3 +853,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.shift_update_pred
 #print axioms YangMillsMassGap.G6.link_dev_le
 #print axioms YangMillsMassGap.G6.box_link_dev_le
+#print axioms YangMillsMassGap.G6.vsum_shift
+#print axioms YangMillsMassGap.G6.topIdx_shift
+#print axioms YangMillsMassGap.G6.update_shift_pred
+#print axioms YangMillsMassGap.G6.pathHol_shift
+#print axioms YangMillsMassGap.G6.exists_completeAxial
+#print axioms YangMillsMassGap.G6.gauge_fixed_link_dev_le

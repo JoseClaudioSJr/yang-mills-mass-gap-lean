@@ -249,4 +249,79 @@ theorem box_link_dev_le {n : ℕ} (U : BoxConfig m) (hU : CompleteAxial U) {ε :
     exact_mod_cast this
   exact h.trans (mul_le_mul_of_nonneg_right hs hε0)
 
+/-! ## Part A: every configuration is gauge equivalent to one in the complete axial gauge -/
+
+/-- The largest direction with a positive coordinate. -/
+def topIdx (v : Vert m) (h : ∃ i, v i ≠ 0) : Fin (m + 1) :=
+  (Finset.univ.filter fun j => v j ≠ 0).max' (by
+    obtain ⟨i, hi⟩ := h
+    exact ⟨i, Finset.mem_filter.2 ⟨Finset.mem_univ i, hi⟩⟩)
+
+/-- Holonomy along the tree path from the origin (by recursion on `Σ_i v_i`): the last step
+enters `v` through the tree link `(v − e_μ, μ)`, `μ = topIdx v`. -/
+def pathHolN (U : BoxConfig m) : ℕ → Vert m → SU2
+  | 0, _ => 1
+  | N + 1, v =>
+    if h : ∃ i, v i ≠ 0 then
+      pathHolN U N (Function.update v (topIdx v h) (v (topIdx v h) - 1)) *
+        U (Function.update v (topIdx v h) (v (topIdx v h) - 1)) (topIdx v h)
+    else 1
+
+/-- Tree-path holonomy from the origin to `v`. -/
+def pathHol (U : BoxConfig m) (v : Vert m) : SU2 := pathHolN U (vsum v) v
+
+theorem vsum_shift (w : Vert m) (μ : Fin (m + 1)) : vsum (shift w μ) = vsum w + 1 := by
+  simp [vsum, shift_apply, Finset.sum_add_distrib]
+
+theorem topIdx_shift {w : Vert m} {μ : Fin (m + 1)} (hw : ∀ j, μ < j → w j = 0)
+    (h : ∃ i, shift w μ i ≠ 0) : topIdx (shift w μ) h = μ := by
+  have hμS : μ ∈ (Finset.univ.filter fun j => shift w μ j ≠ 0) := by
+    rw [Finset.mem_filter, shift_apply, if_pos rfl]
+    exact ⟨Finset.mem_univ _, by omega⟩
+  have hall : ∀ j ∈ (Finset.univ.filter fun j => shift w μ j ≠ 0), j ≤ μ := by
+    intro j hj
+    rw [Finset.mem_filter] at hj
+    by_contra hlt
+    rw [not_le] at hlt
+    apply hj.2
+    rw [shift_apply, if_neg (ne_of_gt hlt), add_zero, hw j hlt]
+  exact le_antisymm (hall _ (Finset.max'_mem _ _)) (Finset.le_max' _ μ hμS)
+
+theorem update_shift_pred (w : Vert m) (μ : Fin (m + 1)) :
+    Function.update (shift w μ) μ (shift w μ μ - 1) = w := by
+  funext j
+  by_cases hj : j = μ
+  · subst hj
+    rw [Function.update_self, shift_apply, if_pos rfl]
+    omega
+  · rw [Function.update_of_ne hj, shift_apply, if_neg hj, add_zero]
+
+/-- Along a tree link `(w, μ)`: `P(w + e_μ) = P(w) U(w, μ)`. -/
+theorem pathHol_shift (U : BoxConfig m) {w : Vert m} {μ : Fin (m + 1)}
+    (hw : ∀ j, μ < j → w j = 0) : pathHol U (shift w μ) = pathHol U w * U w μ := by
+  have h : ∃ i, shift w μ i ≠ 0 := ⟨μ, by rw [shift_apply, if_pos rfl]; omega⟩
+  unfold pathHol
+  rw [vsum_shift, pathHolN, dif_pos h, topIdx_shift hw h, update_shift_pred]
+
+/-- **Part A: gauge fixing.** Every configuration on the box is gauge equivalent (with
+`g = P`, the tree-path holonomy) to one in the complete axial gauge. -/
+theorem exists_completeAxial (U : BoxConfig m) : ∃ g : Vert m → SU2,
+    CompleteAxial (boxGauge g U) :=
+  ⟨pathHol U, fun v μ hv => by
+    show pathHol U v * U v μ * (pathHol U (shift v μ))⁻¹ = 1
+    rw [pathHol_shift U hv]
+    group⟩
+
+/-- **G6.1c on the box**: if every plaquette of the box has `‖U_p − 1‖_F ≤ ε`, there is a gauge
+transformation `g` such that `U^g` is in the complete axial gauge and every link of the box has
+`‖U^g(v,μ) − 1‖_F ≤ (m+1) n ε`. -/
+theorem gauge_fixed_link_dev_le {n : ℕ} (U : BoxConfig m) {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε : ∀ w μ ν, IsPlaq n w μ ν → ‖((boxHol U w μ ν : SU2) : M2) - 1‖ ≤ ε) :
+    ∃ g : Vert m → SU2, CompleteAxial (boxGauge g U) ∧
+      ∀ v μ, IsLink n v μ → ‖((boxGauge g U v μ : SU2) : M2) - 1‖ ≤ (m + 1) * n * ε := by
+  obtain ⟨g, hg⟩ := exists_completeAxial U
+  refine ⟨g, hg, fun v μ hl => box_link_dev_le (boxGauge g U) hg hε0 (fun w μ ν hp => ?_) hl⟩
+  rw [norm_boxHol_gauge]
+  exact hε w μ ν hp
+
 end YangMillsMassGap.G6
