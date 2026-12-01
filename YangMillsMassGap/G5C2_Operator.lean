@@ -256,8 +256,10 @@ def applyFun (β : ℝ) (f : SliceHilbert L) (V : SConfig L) : ℂ :=
 
 theorem integrable_kernel_mul {β : ℝ} (hβ : 0 ≤ β) (V : SConfig L) (f : SliceHilbert L) :
     Integrable (fun V' => (kernel β V V' : ℂ) * f V') (sHaar (L := L)) := by
-  have hK : Measurable fun V' : SConfig L => kernel β V V' :=
-    (measurable_kernel β).comp measurable_prodMk_left
+  have hK : Measurable fun V' : SConfig L => kernel β V V' := by
+    have h := (measurable_kernel (L := L) β).comp
+      (measurable_prodMk_left : Measurable (Prod.mk V : SConfig L → SConfig L × SConfig L))
+    exact h
   have hm : AEStronglyMeasurable (fun V' => (kernel β V V' : ℂ) * f V') (sHaar (L := L)) :=
     ((Complex.measurable_ofReal.comp hK).stronglyMeasurable.mul
       (Lp.stronglyMeasurable f)).aestronglyMeasurable
