@@ -209,4 +209,215 @@ theorem kernel_form_nonneg_of_integrable {β : ℝ} (hβ : 0 ≤ β) (f : SConfi
   rw [kernel_form_eq f (integrable_qIntegrand_of_integrable hβ f hf hfi)]
   exact mul_nonneg (Real.exp_pos _).le (doubled_form_nonneg_of_integrable hβ f hf hfi)
 
+/-! ## The transfer operator on `L²` -/
+
+theorem continuous_tAction_full :
+    Continuous fun q : (SConfig L × SConfig L) × TConfig L => tAction q.1.1 q.1.2 q.2 := by
+  unfold tAction
+  refine continuous_finsetSum _ fun e _ => ?_
+  have h : Continuous fun q : (SConfig L × SConfig L) × TConfig L =>
+      q.2 e.1 * q.1.2 e * (q.2 (sshift e.1 e.2))⁻¹ * (q.1.1 e)⁻¹ := by
+    fun_prop
+  exact continuous_const.sub ((continuous_reTr.comp h).div_const 2)
+
+/-- The transfer kernel is jointly measurable. -/
+theorem measurable_kernel (β : ℝ) :
+    Measurable fun p : SConfig L × SConfig L => kernel β p.1 p.2 := by
+  have hT : Continuous fun q : (SConfig L × SConfig L) × TConfig L =>
+      Real.exp (-β * tAction q.1.1 q.1.2 q.2) :=
+    Real.continuous_exp.comp (continuous_const.mul continuous_tAction_full)
+  have hI : StronglyMeasurable fun p : SConfig L × SConfig L =>
+      ∫ W, Real.exp (-β * tAction p.1 p.2 W) ∂(tHaar (L := L)) :=
+    hT.stronglyMeasurable.integral_prod_right'
+  have h1 : Continuous fun p : SConfig L × SConfig L => Real.exp (-(β / 2) * sAction p.1) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_sAction.comp continuous_fst))
+  have h2 : Continuous fun p : SConfig L × SConfig L => Real.exp (-(β / 2) * sAction p.2) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_sAction.comp continuous_snd))
+  show Measurable fun p : SConfig L × SConfig L => Real.exp (-(β / 2) * sAction p.1) *
+    Real.exp (-(β / 2) * sAction p.2) * ∫ W, Real.exp (-β * tAction p.1 p.2 W) ∂(tHaar (L := L))
+  exact (h1.measurable.mul h2.measurable).mul hI.measurable
+
+theorem abs_kernel_le {β : ℝ} (hβ : 0 ≤ β) (V V' : SConfig L) : |kernel β V V'| ≤ 1 :=
+  abs_le.2 ⟨by linarith [kernel_pos hβ V V'], kernel_le_one hβ V V'⟩
+
+/-- On a probability space, `∫ |f| ≤ ‖f‖₂`. -/
+theorem integral_norm_le_norm (f : SliceHilbert L) : ∫ V, ‖f V‖ ∂(sHaar (L := L)) ≤ ‖f‖ := by
+  rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable f),
+    ← eLpNorm_one_eq_lintegral_enorm, Lp.norm_def]
+  exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f)
+    (eLpNorm_le_eLpNorm_of_exponent_le one_le_two (Lp.aestronglyMeasurable f))
+
+theorem integrable_slice (f : SliceHilbert L) : Integrable (fun V => f V) (sHaar (L := L)) :=
+  (Lp.memLp f).integrable one_le_two
+
+/-- `(T f)(V) = ∫ K_β(V, V') f(V') dV'`, as a function. -/
+def applyFun (β : ℝ) (f : SliceHilbert L) (V : SConfig L) : ℂ :=
+  ∫ V', (kernel β V V' : ℂ) * f V' ∂(sHaar (L := L))
+
+theorem integrable_kernel_mul {β : ℝ} (hβ : 0 ≤ β) (V : SConfig L) (f : SliceHilbert L) :
+    Integrable (fun V' => (kernel β V V' : ℂ) * f V') (sHaar (L := L)) := by
+  have hK : Measurable fun V' : SConfig L => kernel β V V' :=
+    (measurable_kernel β).comp measurable_prodMk_left
+  refine Integrable.mono' (integrable_slice f).norm
+    ((Complex.measurable_ofReal.comp hK).aestronglyMeasurable.mul (Lp.aestronglyMeasurable f))
+    (Filter.Eventually.of_forall fun V' => ?_)
+  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+  exact mul_le_of_le_one_left (norm_nonneg _) (abs_kernel_le hβ V V')
+
+theorem stronglyMeasurable_applyFun (β : ℝ) (f : SliceHilbert L) :
+    StronglyMeasurable (applyFun (L := L) β f) := by
+  have hF : StronglyMeasurable fun p : SConfig L × SConfig L => (kernel β p.1 p.2 : ℂ) * f p.2 :=
+    (Complex.measurable_ofReal.comp (measurable_kernel β)).stronglyMeasurable.mul
+      ((Lp.stronglyMeasurable f).comp_measurable measurable_snd)
+  exact hF.integral_prod_right'
+
+theorem norm_applyFun_le {β : ℝ} (hβ : 0 ≤ β) (f : SliceHilbert L) (V : SConfig L) :
+    ‖applyFun β f V‖ ≤ ‖f‖ := by
+  show ‖∫ V', (kernel β V V' : ℂ) * f V' ∂(sHaar (L := L))‖ ≤ ‖f‖
+  refine (norm_integral_le_integral_norm _).trans ((integral_mono
+    (integrable_kernel_mul hβ V f).norm (integrable_slice f).norm fun V' => ?_).trans
+      (integral_norm_le_norm f))
+  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+  exact mul_le_of_le_one_left (norm_nonneg _) (abs_kernel_le hβ V V')
+
+theorem memLp_applyFun {β : ℝ} (hβ : 0 ≤ β) (f : SliceHilbert L) :
+    MemLp (applyFun β f) 2 (sHaar (L := L)) :=
+  MemLp.of_bound (stronglyMeasurable_applyFun β f).aestronglyMeasurable ‖f‖
+    (Filter.Eventually.of_forall (norm_applyFun_le hβ f))
+
+theorem applyFun_add {β : ℝ} (hβ : 0 ≤ β) (f g : SliceHilbert L) :
+    applyFun β (f + g) = applyFun β f + applyFun β g := by
+  funext V
+  show ∫ V', (kernel β V V' : ℂ) * (f + g) V' ∂(sHaar (L := L)) =
+    (∫ V', (kernel β V V' : ℂ) * f V' ∂(sHaar (L := L))) +
+      ∫ V', (kernel β V V' : ℂ) * g V' ∂(sHaar (L := L))
+  rw [← integral_add (integrable_kernel_mul hβ V f) (integrable_kernel_mul hβ V g)]
+  refine integral_congr_ae ((Lp.coeFn_add f g).mono fun V' h => ?_)
+  rw [h, Pi.add_apply, mul_add]
+
+theorem applyFun_smul (β : ℝ) (c : ℂ) (f : SliceHilbert L) :
+    applyFun β (c • f) = c • applyFun β f := by
+  funext V
+  show ∫ V', (kernel β V V' : ℂ) * (c • f) V' ∂(sHaar (L := L)) =
+    c • ∫ V', (kernel β V V' : ℂ) * f V' ∂(sHaar (L := L))
+  rw [smul_eq_mul, ← integral_const_mul]
+  refine integral_congr_ae ((Lp.coeFn_smul c f).mono fun V' h => ?_)
+  rw [h, Pi.smul_apply, smul_eq_mul]
+  ring
+
+/-- The transfer operator as a linear map on `L²(sHaar)`. -/
+def transferLin {β : ℝ} (hβ : 0 ≤ β) : SliceHilbert L →ₗ[ℂ] SliceHilbert L where
+  toFun f := (memLp_applyFun hβ f).toLp (applyFun β f)
+  map_add' f g := by
+    rw [← MemLp.toLp_add]
+    exact MemLp.toLp_congr _ _ (Filter.Eventually.of_forall fun V => by rw [applyFun_add hβ f g])
+  map_smul' c f := by
+    rw [RingHom.id_apply, ← MemLp.toLp_const_smul]
+    exact MemLp.toLp_congr _ _ (Filter.Eventually.of_forall fun V => by rw [applyFun_smul β c f])
+
+/-- **The transfer operator** `T : L²(sHaar) →L[ℂ] L²(sHaar)`, with `‖T‖ ≤ 1`. -/
+def transferOp {β : ℝ} (hβ : 0 ≤ β) : SliceHilbert L →L[ℂ] SliceHilbert L :=
+  (transferLin hβ).mkContinuous 1 fun f => by
+    show ‖(memLp_applyFun hβ f).toLp (applyFun β f)‖ ≤ 1 * ‖f‖
+    have hb : ∀ᵐ V ∂(sHaar (L := L)), ‖(memLp_applyFun hβ f).toLp (applyFun β f) V‖ ≤ ‖f‖ :=
+      (memLp_applyFun hβ f).coeFn_toLp.mono fun V hV => by
+        rw [hV]
+        exact norm_applyFun_le hβ f V
+    have h := Lp.norm_le_of_ae_bound (norm_nonneg f) hb
+    have hu : measureUnivNNReal (sHaar (L := L)) = 1 := by simp [measureUnivNNReal]
+    rw [hu] at h
+    simpa using h
+
+/-- **`‖T‖ ≤ 1`.** -/
+theorem transferOp_norm_le {β : ℝ} (hβ : 0 ≤ β) : ‖transferOp (L := L) hβ‖ ≤ 1 :=
+  LinearMap.mkContinuous_norm_le _ zero_le_one _
+
+theorem coeFn_transferOp {β : ℝ} (hβ : 0 ≤ β) (f : SliceHilbert L) :
+    ⇑(transferOp hβ f) =ᵐ[sHaar (L := L)] applyFun β f :=
+  (memLp_applyFun hβ f).coeFn_toLp
+
+/-! ## Self-adjointness and positivity -/
+
+theorem integrable_dbl {β : ℝ} (hβ : 0 ≤ β) (f g : SliceHilbert L) :
+    Integrable (fun p : SConfig L × SConfig L => (kernel β p.1 p.2 : ℂ) * (conj (f p.2) * g p.1))
+      ((sHaar (L := L)).prod sHaar) := by
+  have hm : AEStronglyMeasurable
+      (fun p : SConfig L × SConfig L => (kernel β p.1 p.2 : ℂ) * (conj (f p.2) * g p.1))
+      ((sHaar (L := L)).prod sHaar) :=
+    ((Complex.measurable_ofReal.comp (measurable_kernel β)).stronglyMeasurable.mul
+      ((Complex.continuous_conj.comp_stronglyMeasurable
+        ((Lp.stronglyMeasurable f).comp_measurable measurable_snd)).mul
+          ((Lp.stronglyMeasurable g).comp_measurable measurable_fst))).aestronglyMeasurable
+  refine Integrable.mono' ((integrable_slice g).norm.mul_prod (integrable_slice f).norm) hm
+    (Filter.Eventually.of_forall fun p => ?_)
+  rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, RCLike.norm_conj]
+  calc |kernel β p.1 p.2| * (‖f p.2‖ * ‖g p.1‖) ≤ 1 * (‖f p.2‖ * ‖g p.1‖) :=
+        mul_le_mul_of_nonneg_right (abs_kernel_le hβ _ _)
+          (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    _ = ‖g p.1‖ * ‖f p.2‖ := by ring
+
+/-- `⟪T f, g⟫ = ∫∫ K_β(V, V') conj(f(V')) g(V) dV dV'`. -/
+theorem inner_transferOp {β : ℝ} (hβ : 0 ≤ β) (f g : SliceHilbert L) :
+    inner ℂ (transferOp hβ f) g =
+      ∫ p, (kernel β p.1 p.2 : ℂ) * (conj (f p.2) * g p.1) ∂((sHaar (L := L)).prod sHaar) := by
+  rw [MeasureTheory.L2.inner_def, integral_prod _ (integrable_dbl hβ f g)]
+  refine integral_congr_ae ((coeFn_transferOp hβ f).mono fun V hV => ?_)
+  rw [hV, RCLike.inner_apply', applyFun, ← integral_conj, ← integral_mul_const]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun V' => ?_)
+  simp only [map_mul, Complex.conj_ofReal]
+  ring
+
+/-- **`T` is symmetric (self-adjoint).** -/
+theorem transferOp_isSymmetric {β : ℝ} (hβ : 0 ≤ β) : (transferOp (L := L) hβ).IsSymmetric := by
+  intro f g
+  show inner ℂ (transferOp hβ f) g = inner ℂ f (transferOp hβ g)
+  rw [inner_transferOp, ← inner_conj_symm, inner_transferOp, ← integral_conj,
+    ← integral_prod_swap]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun p => ?_)
+  simp only [Prod.fst_swap, Prod.snd_swap, map_mul, Complex.conj_ofReal, Complex.conj_conj]
+  rw [kernel_symm]
+  ring
+
+theorem integrable_quad {β : ℝ} (hβ : 0 ≤ β) (u : SConfig L → ℝ) (hu : Measurable u)
+    (hui : Integrable u (sHaar (L := L))) :
+    Integrable (fun p : SConfig L × SConfig L => u p.1 * kernel β p.1 p.2 * u p.2)
+      ((sHaar (L := L)).prod sHaar) := by
+  refine Integrable.mono' (hui.abs.mul_prod hui.abs)
+    (((hu.comp measurable_fst).mul (measurable_kernel β)).mul
+      (hu.comp measurable_snd)).aestronglyMeasurable (Filter.Eventually.of_forall fun p => ?_)
+  rw [Real.norm_eq_abs, abs_mul, abs_mul]
+  calc |u p.1| * |kernel β p.1 p.2| * |u p.2| ≤ |u p.1| * 1 * |u p.2| :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left (abs_kernel_le hβ _ _) (abs_nonneg _)) (abs_nonneg _)
+    _ = |u p.1| * |u p.2| := by ring
+
+/-- `Re ⟪T f, f⟫ = Q(Re f) + Q(Im f) ≥ 0`. -/
+theorem re_inner_transferOp_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SliceHilbert L) :
+    0 ≤ RCLike.re (inner ℂ (transferOp hβ f) f) := by
+  set u : SConfig L → ℝ := fun V => (f V).re with hu_def
+  set v : SConfig L → ℝ := fun V => (f V).im with hv_def
+  have hum : Measurable u := Complex.measurable_re.comp (Lp.stronglyMeasurable f).measurable
+  have hvm : Measurable v := Complex.measurable_im.comp (Lp.stronglyMeasurable f).measurable
+  have hui : Integrable u (sHaar (L := L)) := (integrable_slice f).re
+  have hvi : Integrable v (sHaar (L := L)) := (integrable_slice f).im
+  rw [inner_transferOp, ← integral_re (integrable_dbl hβ f f)]
+  have hpt : ∀ p : SConfig L × SConfig L,
+      RCLike.re ((kernel β p.1 p.2 : ℂ) * (conj (f p.2) * f p.1)) =
+        u p.1 * kernel β p.1 p.2 * u p.2 + v p.1 * kernel β p.1 p.2 * v p.2 := by
+    intro p
+    simp only [hu_def, hv_def, RCLike.re_to_complex, Complex.mul_re, Complex.mul_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im]
+    ring
+  rw [integral_congr_ae (Filter.Eventually.of_forall hpt),
+    integral_add (integrable_quad hβ u hum hui) (integrable_quad hβ v hvm hvi)]
+  exact add_nonneg (kernel_form_nonneg_of_integrable hβ u hum hui)
+    (kernel_form_nonneg_of_integrable hβ v hvm hvi)
+
+/-- **The transfer operator is positive**: `T` is symmetric and `Re ⟪T f, f⟫ ≥ 0` for every
+`f ∈ L²(sHaar)` (Mathlib's `ContinuousLinearMap.IsPositive`). -/
+theorem transferOp_isPositive {β : ℝ} (hβ : 0 ≤ β) : (transferOp (L := L) hβ).IsPositive :=
+  ⟨transferOp_isSymmetric hβ, fun f => by
+    rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+    exact re_inner_transferOp_nonneg hβ f⟩
+
 end YangMillsMassGap.G5C2
