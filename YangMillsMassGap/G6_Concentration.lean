@@ -127,8 +127,8 @@ omit [Lattice4D Site] in
 theorem measurableSet_goodSet (ρ : ℝ) : MeasurableSet (goodSet (Site := Site) ρ) :=
   MeasurableSet.univ_pi fun _ => (isOpen_linkBall ρ).measurableSet
 
-/-- `ν(goodSet ρ) = ν₁(linkBall ρ)^{|E|}`. -/
 omit [Lattice4D Site] in
+/-- `ν(goodSet ρ) = ν₁(linkBall ρ)^{|E|}`. -/
 theorem haarConfig_goodSet (ρ : ℝ) :
     haarConfig (goodSet (Site := Site) ρ) = haarSU2 (linkBall ρ) ^ Fintype.card (Link Site) := by
   rw [goodSet, haarConfig, Measure.pi_pi, Finset.prod_const, Finset.card_univ]
@@ -197,7 +197,7 @@ theorem ym_bad_le {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 : 0 < ρ)
         (Filter.Eventually.of_forall fun U => by
           rw [Real.norm_eq_abs, abs_mul]
           have hb : |boltz β U| ≤ 1 := by
-            rw [abs_of_pos (Real.exp_pos _)]
+            rw [abs_of_pos (show (0 : ℝ) < boltz β U from Real.exp_pos _)]
             exact boltz_le_one hβ U
           have hi : |(badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U| ≤ 1 := by
             by_cases h : U ∈ badSet ε <;> simp [h]
@@ -228,7 +228,7 @@ theorem ym_bad_le {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 : 0 < ρ)
     exact G5C5.integral_ymMeasure_eq hβ _
   rw [hμ, le_div_iff₀ hνA]
   have he80 : 0 < e8 := Real.exp_pos _
-  calc Z⁻¹ * ∫ U, (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂(haarConfig (Site := Site)) *
+  calc Z⁻¹ * (∫ U, (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂(haarConfig (Site := Site))) *
         (haarConfig (Site := Site)).real (goodSet ρ)
       ≤ Z⁻¹ * (e8 * e8) * (haarConfig (Site := Site)).real (goodSet ρ) := by
         rw [← he4]
