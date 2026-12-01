@@ -242,9 +242,7 @@ theorem continuous_sliceWeight (β : ℝ) : Continuous (sliceWeight (L := L) β)
       (continuous_apply t).comp continuous_snd
     have hS : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => sAction (z.1 t) :=
       continuous_sAction.comp hV
-    have hT : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
-        tAction (z.1 t) (z.1 (t + 1)) (z.2 t) :=
-      continuous_tAction_full.comp ((hV.prodMk hV').prodMk hW)
+    have hT := continuous_tAction_full.comp ((hV.prodMk hV').prodMk hW)
     exact hS.add hT
   have hsum : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
       ∑ t, (sAction (z.1 t) + tAction (z.1 t) (z.1 (t + 1)) (z.2 t)) :=
