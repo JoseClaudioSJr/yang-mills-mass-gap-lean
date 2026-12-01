@@ -258,9 +258,10 @@ theorem integrable_kernel_mul {β : ℝ} (hβ : 0 ≤ β) (V : SConfig L) (f : S
     Integrable (fun V' => (kernel β V V' : ℂ) * f V') (sHaar (L := L)) := by
   have hK : Measurable fun V' : SConfig L => kernel β V V' :=
     (measurable_kernel β).comp measurable_prodMk_left
-  refine Integrable.mono' (integrable_slice f).norm
-    ((Complex.measurable_ofReal.comp hK).aestronglyMeasurable.mul (Lp.aestronglyMeasurable f))
-    (Filter.Eventually.of_forall fun V' => ?_)
+  have hm : AEStronglyMeasurable (fun V' => (kernel β V V' : ℂ) * f V') (sHaar (L := L)) :=
+    ((Complex.measurable_ofReal.comp hK).stronglyMeasurable.mul
+      (Lp.stronglyMeasurable f)).aestronglyMeasurable
+  refine Integrable.mono' (integrable_slice f).norm hm (Filter.Eventually.of_forall fun V' => ?_)
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
   exact mul_le_of_le_one_left (norm_nonneg _) (abs_kernel_le hβ V V')
 
@@ -293,6 +294,7 @@ theorem applyFun_add {β : ℝ} (hβ : 0 ≤ β) (f g : SliceHilbert L) :
       ∫ V', (kernel β V V' : ℂ) * g V' ∂(sHaar (L := L))
   rw [← integral_add (integrable_kernel_mul hβ V f) (integrable_kernel_mul hβ V g)]
   refine integral_congr_ae ((Lp.coeFn_add f g).mono fun V' h => ?_)
+  dsimp only
   rw [h, Pi.add_apply, mul_add]
 
 theorem applyFun_smul (β : ℝ) (c : ℂ) (f : SliceHilbert L) :
@@ -302,6 +304,7 @@ theorem applyFun_smul (β : ℝ) (c : ℂ) (f : SliceHilbert L) :
     c • ∫ V', (kernel β V V' : ℂ) * f V' ∂(sHaar (L := L))
   rw [smul_eq_mul, ← integral_const_mul]
   refine integral_congr_ae ((Lp.coeFn_smul c f).mono fun V' h => ?_)
+  dsimp only
   rw [h, Pi.smul_apply, smul_eq_mul]
   ring
 
@@ -362,6 +365,7 @@ theorem inner_transferOp {β : ℝ} (hβ : 0 ≤ β) (f g : SliceHilbert L) :
       ∫ p, (kernel β p.1 p.2 : ℂ) * (conj (f p.2) * g p.1) ∂((sHaar (L := L)).prod sHaar) := by
   rw [MeasureTheory.L2.inner_def, integral_prod _ (integrable_dbl hβ f g)]
   refine integral_congr_ae ((coeFn_transferOp hβ f).mono fun V hV => ?_)
+  dsimp only
   rw [hV, RCLike.inner_apply', applyFun, ← integral_conj, ← integral_mul_const]
   refine integral_congr_ae (Filter.Eventually.of_forall fun V' => ?_)
   simp only [map_mul, Complex.conj_ofReal]
