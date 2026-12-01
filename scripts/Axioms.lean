@@ -813,3 +813,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C5.cov_step
 #print axioms YangMillsMassGap.G5C5.cov_bound
 #print axioms YangMillsMassGap.G5C5.cyl_cov_bound
+#print axioms YangMillsMassGap.G5C5.sliceOsc_nonneg
+#print axioms YangMillsMassGap.G5C5.measurable_slice
+#print axioms YangMillsMassGap.G5C5.osc_slice
+#print axioms YangMillsMassGap.G5C5.card_slice_le
+#print axioms YangMillsMassGap.G5C5.sum_cw_sliceOsc_zero
+#print axioms YangMillsMassGap.G5C5.sliceOsc_le_cw
+#print axioms YangMillsMassGap.G5C5.cyl_slice_cov_bound
+#print axioms YangMillsMassGap.G5C5.tdist_cast_ge
+#print axioms YangMillsMassGap.G5C5.cylConn_abs_le
+#print axioms YangMillsMassGap.G5C5.strong_coupling_clustering
+#print axioms YangMillsMassGap.G5C5.strong_coupling_uniform_gap

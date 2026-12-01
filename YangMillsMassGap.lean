@@ -71,3 +71,4 @@ import YangMillsMassGap.G5C5_Influence
 import YangMillsMassGap.G5C5_Oscillation
 import YangMillsMassGap.G5C5_Contraction
 import YangMillsMassGap.G5C5_Covariance
+import YangMillsMassGap.G5C5_SliceDecay
