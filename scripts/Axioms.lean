@@ -532,3 +532,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.integral_insert_cyclic
 #print axioms YangMillsMassGap.G5C2.ym_integral_slices
 #print axioms YangMillsMassGap.G5C2.ym_integral_prod_slices
+#print axioms YangMillsMassGap.G5C2.kcomp
+#print axioms YangMillsMassGap.G5C2.measurable_kcomp
+#print axioms YangMillsMassGap.G5C2.abs_kcomp_le
+#print axioms YangMillsMassGap.G5C2.applyK_kOp
+#print axioms YangMillsMassGap.G5C2.kOp_comp
+#print axioms YangMillsMassGap.G5C2.kOp_congr
+#print axioms YangMillsMassGap.G5C2.kpow
+#print axioms YangMillsMassGap.G5C2.measurable_kpow
+#print axioms YangMillsMassGap.G5C2.abs_kpow_le
+#print axioms YangMillsMassGap.G5C2.transferOp_pow
+#print axioms YangMillsMassGap.G5C2.coeFn_transferOp_pow
