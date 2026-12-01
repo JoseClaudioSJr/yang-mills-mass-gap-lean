@@ -1,4 +1,4 @@
-import YangMillsMassGap.G5C2_Orth
+import YangMillsMassGap.G5C3_Ground
 import YangMillsMassGap.ClusteringToGap
 
 /-!
@@ -34,59 +34,9 @@ noncomputable section
 
 namespace YangMillsMassGap.G5C4
 
+open YangMillsMassGap.G5C3
+
 variable {L : ℕ} [NeZero L]
-
-/-! ## The orthogonal complement of `e` (self-contained; `main` does not yet contain G5-C3) -/
-
-/-- `f^⊥ = f − ⟪e, f⟫ e`. -/
-def perp (e f : SliceHilbert L) : SliceHilbert L := f - inner ℂ e f • e
-
-theorem inner_perp {e : SliceHilbert L} (he1 : ‖e‖ = 1) (f : SliceHilbert L) :
-    inner ℂ e (perp e f) = 0 := by
-  rw [perp, inner_sub_right, inner_smul_right, inner_self_one he1, mul_one, sub_self]
-
-theorem norm_perp_le {e : SliceHilbert L} (he1 : ‖e‖ = 1) (f : SliceHilbert L) :
-    ‖perp e f‖ ≤ ‖f‖ := by
-  have h0 : inner ℂ (inner ℂ e f • e) (perp e f) = 0 := by
-    rw [inner_smul_left, inner_perp he1, mul_zero]
-  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h0
-  have hf : inner ℂ e f • e + perp e f = f := by
-    unfold perp
-    abel
-  rw [hf] at hp
-  refine (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg f)).2 ?_
-  rw [hp]
-  exact le_add_of_nonneg_left (mul_self_nonneg _)
-
-theorem inner_transferOp_eq_zero {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert L}
-    (he : transferOp hβ e = (‖transferOp (L := L) hβ‖ : ℂ) • e) {f : SliceHilbert L}
-    (hf : inner ℂ e f = 0) : inner ℂ e (transferOp hβ f) = 0 := by
-  have hs : inner ℂ (transferOp hβ e) f = inner ℂ e (transferOp hβ f) :=
-    transferOp_isSymmetric hβ e f
-  rw [← hs, he, inner_smul_left, hf, mul_zero]
-
-/-- On `e^⊥`, `T^m` stays in `e^⊥` and contracts by `λ₁^m`. -/
-theorem pow_orth_bound {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert L}
-    (he : transferOp hβ e = (‖transferOp (L := L) hβ‖ : ℂ) • e) {f : SliceHilbert L}
-    (hf : inner ℂ e f = 0) :
-    ∀ m : ℕ, inner ℂ e (((transferOp hβ) ^ m) f) = 0 ∧
-      ‖((transferOp hβ) ^ m) f‖ ≤ ‖deflate hβ e‖ ^ m * ‖f‖
-  | 0 => by simp [hf]
-  | m + 1 => by
-    obtain ⟨h1, h2⟩ := pow_orth_bound hβ he hf m
-    have hT : ((transferOp hβ) ^ (m + 1)) f = transferOp hβ (((transferOp hβ) ^ m) f) := by
-      rw [pow_succ']
-      rfl
-    rw [hT]
-    refine ⟨inner_transferOp_eq_zero hβ he h1, ?_⟩
-    have hd : deflate hβ e (((transferOp hβ) ^ m) f) = transferOp hβ (((transferOp hβ) ^ m) f) := by
-      rw [deflate_apply, h1, mul_zero, zero_smul, sub_zero]
-    rw [← hd]
-    calc ‖deflate hβ e (((transferOp hβ) ^ m) f)‖
-        ≤ ‖deflate hβ e‖ * ‖((transferOp hβ) ^ m) f‖ := (deflate hβ e).le_opNorm _
-      _ ≤ ‖deflate hβ e‖ * (‖deflate hβ e‖ ^ m * ‖f‖) :=
-          mul_le_mul_of_nonneg_left h2 (norm_nonneg _)
-      _ = ‖deflate hβ e‖ ^ (m + 1) * ‖f‖ := by ring
 
 /-! ## The criterion -/
 

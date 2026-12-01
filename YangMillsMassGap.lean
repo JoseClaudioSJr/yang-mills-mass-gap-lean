@@ -60,3 +60,5 @@ import YangMillsMassGap.G5C_RPCore
 import YangMillsMassGap.G5C_Doubling
 import YangMillsMassGap.G5C_RP
 import YangMillsMassGap.G5C4_GapCriterion
+import YangMillsMassGap.G5C3_Ground
+import YangMillsMassGap.G5C3_TwoPoint
