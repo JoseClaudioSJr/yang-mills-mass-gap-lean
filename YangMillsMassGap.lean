@@ -69,3 +69,4 @@ import YangMillsMassGap.G5C4_Bridge
 import YangMillsMassGap.G5C5_SingleLink
 import YangMillsMassGap.G5C5_Influence
 import YangMillsMassGap.G5C5_Oscillation
+import YangMillsMassGap.G5C5_Contraction
