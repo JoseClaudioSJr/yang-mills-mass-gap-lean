@@ -824,3 +824,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C5.cylConn_abs_le
 #print axioms YangMillsMassGap.G5C5.strong_coupling_clustering
 #print axioms YangMillsMassGap.G5C5.strong_coupling_uniform_gap
+#print axioms YangMillsMassGap.G6.fro2_nonneg
+#print axioms YangMillsMassGap.G6.fro2_sub_one_of_unitary
+#print axioms YangMillsMassGap.G6.plaqTerm_eq_fro2
+#print axioms YangMillsMassGap.G6.wilsonAction_eq_fro2
