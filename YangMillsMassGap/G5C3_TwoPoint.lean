@@ -233,7 +233,7 @@ theorem integrable_mul_norm_sq {F : SConfig L → ℝ} (hF : Measurable F) {C : 
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg ‖f a‖)]
   exact mul_le_mul_of_nonneg_right (hC a) (sq_nonneg _)
 
-theorem abs_integral_mul_norm_sq_le {F : SConfig L → ℝ} (hF : Measurable F) {C : ℝ}
+theorem abs_integral_mul_norm_sq_le {F : SConfig L → ℝ} {C : ℝ}
     (hC : ∀ V, |F V| ≤ C) {f : SliceHilbert L} (hf1 : ‖f‖ = 1) :
     |∫ a, F a * ‖f a‖ ^ 2 ∂(sHaar (L := L))| ≤ C := by
   calc |∫ a, F a * ‖f a‖ ^ 2 ∂(sHaar (L := L))|
@@ -334,6 +334,7 @@ omit [NeZero L] in
 theorem val_natCast_lt {t : ℕ} (htL : t < L) : ((t : ZMod L)).val = t := by
   rw [ZMod.val_natCast, Nat.mod_eq_of_lt htL]
 
+omit [NeZero L] in
 theorem twoW_t (F G : SConfig L → ℝ) {t : ℕ} (ht0 : t ≠ 0) (htL : t < L) :
     twoW F G t (t : ZMod L) = G := by
   unfold twoW
@@ -560,8 +561,8 @@ theorem two_point_bound (p q : ℕ) {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilber
   have hlam0 : 0 < lam := by rw [hlam]; exact norm_pos_iff.2 (transferOp_ne_zero hβ)
   have hmu0 : 0 ≤ mu := by rw [hmu]; exact norm_nonneg _
   -- |⟨F⟩| ≤ C_F, |⟨G⟩| ≤ C_G
-  have hgFb : |gF| ≤ CF := by rw [hgF]; exact abs_integral_mul_norm_sq_le hF hCF he1
-  have hgGb : |gG| ≤ CG := by rw [hgG]; exact abs_integral_mul_norm_sq_le hG hCG he1
+  have hgFb : |gF| ≤ CF := by rw [hgF]; exact abs_integral_mul_norm_sq_le hCF he1
+  have hgGb : |gG| ≤ CG := by rw [hgG]; exact abs_integral_mul_norm_sq_le hCG he1
   have hen : ∫ a, ‖e a‖ ∂(sHaar (L := p + q + 1 + 1)) ≤ 1 := by
     have := integral_norm_le_norm e
     rwa [he1] at this
