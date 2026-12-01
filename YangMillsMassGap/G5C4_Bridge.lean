@@ -209,7 +209,7 @@ theorem mem_closure_span_mulVecs {e : SliceHilbert L}
   exact Submodule.mem_top
 
 /-- **The vectors `v_F` are total in `e^⊥`.** -/
-theorem total_vF {e : SliceHilbert L} (he1 : ‖e‖ = 1)
+theorem total_vF {e : SliceHilbert L}
     (hepos : ∀ᵐ V ∂(sHaar (L := L)), 0 < (e V).re ∧ (e V).im = 0) (w : SliceHilbert L)
     (hw : inner ℂ e w = 0) :
     w ∈ closure (Submodule.span ℂ (vecsF e) : Set (SliceHilbert L)) := by
@@ -243,7 +243,7 @@ theorem gap_of_cylinder_clustering {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert
           ‖transferOp (L := L) hβ‖ ^ (p + 1) ≤ K * q ^ (p + 1)) :
     ‖deflate hβ e‖ ≤ q * ‖transferOp (L := L) hβ‖ := by
   have hlam0 : 0 < ‖transferOp (L := L) hβ‖ := norm_pos_iff.2 (transferOp_ne_zero hβ)
-  refine deflate_le_of_inner_decay hβ he1 he hq (vecsF e) (fun w hw => total_vF he1 hepos w hw)
+  refine deflate_le_of_inner_decay hβ he1 he hq (vecsF e) (fun w hw => total_vF hepos w hw)
     fun v hv => ?_
   obtain ⟨F, hF, C, hC, rfl⟩ := hv
   obtain ⟨K, hK⟩ := hclust F hF C hC

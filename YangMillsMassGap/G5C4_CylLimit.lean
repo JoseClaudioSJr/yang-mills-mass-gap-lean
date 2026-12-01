@@ -13,7 +13,7 @@ put `F` on slice `0` and `G` on slice `p + 1` of the torus `(ℤ/L)^3 × (ℤ/(p
 
 with the explicit rate `|E − limit| ≤ K ρ^r` (`cyl_two_point_bound`).
 
-**Theorem** (`cyl_connected_tendsto`). The connected correlation
+**Connected version** (`cyl_connected_tendsto`, in `G5C4_Bridge.lean`). The connected correlation
 `E[F(V₀) G(V_{p+1})] − E[F(V₀)] E[G(V_{p+1})]` tends to `Re ⟪v_F, T^{p+1} v_G⟫ / λ₀^{p+1}` with
 `v_F = M_F e − ⟨F⟩ e`, `⟨F⟩ = ⟪e, M_F e⟫ = ∫ F |e|²`: the correlation of the infinite time cylinder.
 
