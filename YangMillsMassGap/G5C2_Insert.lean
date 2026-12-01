@@ -63,6 +63,7 @@ theorem integral_insert_cyclic {β : ℝ} (hβ : 0 ≤ β) (G : (ZMod L → SCon
   calc ∫ U, G (sliceV U) * boltz β U ∂(haarConfig (Site := Torus4D L))
       = ∫ U, G (slices U).1 * sliceWeight β (slices U) ∂(haarConfig (Site := Torus4D L)) :=
         integral_congr_ae (Filter.Eventually.of_forall fun U => by
+          show G (sliceV U) * boltz β U = G (slices U).1 * sliceWeight β (slices U)
           rw [boltz_eq_sliceWeight]
           rfl)
     _ = ∫ z, G z.1 * sliceWeight β z ∂((Measure.pi fun _ : ZMod L => sHaar (L := L)).prod
