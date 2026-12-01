@@ -70,7 +70,9 @@ theorem holonomy_congr {p : Plaquette Site} {U V : GaugeConfig Site}
 theorem holonomy_update_of_not_mem {ℓ : Link Site} {p : Plaquette Site}
     (h : ℓ ∉ plaqLinkSet p) (U : GaugeConfig Site) (g : SU2) :
     plaquetteHolonomy (Function.update U ℓ g) p = plaquetteHolonomy U p :=
-  holonomy_congr fun ℓ' hℓ' => Function.update_of_ne (fun he => h (he ▸ hℓ')) g U
+  holonomy_congr fun ℓ' hℓ' => by
+    have hne : ℓ' ≠ ℓ := fun he => h (he ▸ hℓ')
+    exact Function.update_of_ne hne g U
 
 theorem plaqTerm_update_of_not_mem {ℓ : Link Site} {p : Plaquette Site}
     (h : ℓ ∉ plaqLinkSet p) (U : GaugeConfig Site) (g : SU2) :
@@ -111,8 +113,8 @@ theorem localEnergy_update (β : ℝ) (ℓ : Link Site) (U : GaugeConfig Site) (
 theorem restAction_update (β : ℝ) (ℓ : Link Site) (U : GaugeConfig Site) (g : SU2) :
     restAction β ℓ (Function.update U ℓ g) = restAction β ℓ U := by
   unfold restAction
-  congr 1
-  exact Finset.sum_congr rfl fun p hp => plaqTerm_update_of_not_mem (Finset.mem_filter.1 hp).2 U g
+  exact congrArg (β * ·)
+    (Finset.sum_congr rfl fun p hp => plaqTerm_update_of_not_mem (Finset.mem_filter.1 hp).2 U g)
 
 /-- **Locality of `H_ℓ`**: it only depends on the links, other than `ℓ`, of the plaquettes
 containing `ℓ`. -/
@@ -120,11 +122,9 @@ theorem localEnergy_congr (β : ℝ) (ℓ : Link Site) {U V : GaugeConfig Site}
     (h : ∀ p ∈ plaqsAt ℓ, ∀ ℓ' ∈ plaqLinkSet p, ℓ' ≠ ℓ → U ℓ' = V ℓ') (g : SU2) :
     localEnergy β ℓ U g = localEnergy β ℓ V g := by
   unfold localEnergy
-  congr 1
-  refine Finset.sum_congr rfl fun p hp => plaqTerm_congr fun ℓ' hℓ' => ?_
+  refine congrArg (β * ·) (Finset.sum_congr rfl fun p hp => plaqTerm_congr fun ℓ' hℓ' => ?_)
   by_cases he : ℓ' = ℓ
-  · subst he
-    rw [Function.update_self, Function.update_self]
+  · rw [he, Function.update_self, Function.update_self]
   · rw [Function.update_of_ne he, Function.update_of_ne he]
     exact h p hp ℓ' hℓ' he
 
@@ -177,8 +177,12 @@ theorem measurable_localEnergy (β : ℝ) (ℓ : Link Site) :
     (continuous_plaqTerm p).measurable.comp (measurable_update_link ℓ)) β
 
 theorem measurable_localEnergy_left (β : ℝ) (ℓ : Link Site) (U : GaugeConfig Site) :
-    Measurable (localEnergy β ℓ U) :=
-  (measurable_localEnergy β ℓ).comp (measurable_prodMk_left (x := U))
+    Measurable (localEnergy β ℓ U) := by
+  have hU : localEnergy β ℓ U =
+      fun g => β * ∑ p ∈ plaqsAt ℓ, plaqTerm (Function.update U ℓ g) p := rfl
+  rw [hU]
+  exact Measurable.const_mul (Finset.measurable_sum (plaqsAt ℓ) fun p _ =>
+    (continuous_plaqTerm p).measurable.comp (measurable_update U)) β
 
 theorem measurable_linkIntegrand (β : ℝ) (ℓ : Link Site) {F : GaugeConfig Site → ℝ}
     (hF : Measurable F) :
@@ -315,14 +319,13 @@ theorem linkNum_linkExp {β : ℝ} (hβ : 0 ≤ β) (ℓ : Link Site) (F : Gauge
   calc linkNum β ℓ (linkExp β ℓ F) U
       = ∫ g, Real.exp (-localEnergy β ℓ U g) * linkExp β ℓ F U ∂haarSU2 := by
         unfold linkNum
-        congr 1
-        funext g
-        rw [linkExp_update]
+        simp only [linkExp_update]
     _ = Zloc β ℓ U * linkExp β ℓ F U := integral_mul_const _ _
     _ = linkNum β ℓ F U := by rw [linkExp, mul_comm, div_mul_cancel₀ _ hZ]
 
 /-! ## Resampling one link under the product Haar measure -/
 
+omit [Lattice4D Site] in
 /-- **Resampling**: `(U, g) ↦ (U with ℓ ↦ g)` pushes `haarConfig ⊗ haarSU2` to `haarConfig`. -/
 theorem haarConfig_resample (ℓ : Link Site) :
     ((haarConfig (Site := Site)).prod haarSU2).map
@@ -359,6 +362,7 @@ theorem haarConfig_resample (ℓ : Link Site) :
     Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (Finset.mem_univ ℓ) (fun i => haarSU2 (s i)),
     mul_comm]
 
+omit [Lattice4D Site] in
 /-- **Resampling, integral form**: `∫ f = ∫∫ f(U with ℓ ↦ g) dg dU` under the product Haar
 measure. -/
 theorem integral_resample (ℓ : Link Site) {f : GaugeConfig Site → ℝ}
@@ -398,9 +402,8 @@ theorem integral_mul_boltz_eq {β : ℝ} (hβ : 0 ≤ β) (ℓ : Link Site) {Φ 
   show ∫ g, Φ (Function.update U ℓ g) * boltz β (Function.update U ℓ g) ∂haarSU2 =
     Real.exp (-restAction β ℓ U) * linkNum β ℓ Φ U
   rw [linkNum, ← integral_const_mul]
-  congr 1
-  funext g
-  rw [boltz_update]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
+  simp only [boltz_update]
   ring
 
 /-- **DLR identity against the Boltzmann weight**. -/
@@ -411,6 +414,7 @@ theorem dlr_boltz {β : ℝ} (hβ : 0 ≤ β) (ℓ : Link Site) {F : GaugeConfig
     integral_mul_boltz_eq hβ ℓ hF hC]
   simp_rw [linkNum_linkExp hβ ℓ F]
 
+omit [DecidableEq Site] in
 /-- Expectations under the Wilson measure, for a general finite lattice. -/
 theorem integral_ymMeasure_eq {β : ℝ} (hβ : 0 ≤ β) (F : GaugeConfig Site → ℝ) :
     ∫ U, F U ∂(ymMeasure (Site := Site) β) =
@@ -441,9 +445,8 @@ theorem linkExp_mul_of_invariant (β : ℝ) (ℓ : Link Site) (F : GaugeConfig S
   have hN : linkNum β ℓ (fun V => F V * Φ V) U = linkNum β ℓ F U * Φ U := by
     unfold linkNum
     rw [← integral_mul_const]
-    congr 1
-    funext g
-    rw [hΦ]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
+    simp only [hΦ]
     ring
   rw [linkExp, linkExp, hN, mul_div_right_comm]
 
@@ -507,8 +510,9 @@ theorem integral_condLaw (β : ℝ) (ℓ : Link Site) (U : GaugeConfig Site) (φ
     ENNReal.measurable_ofReal.comp (measurable_condDensity β ℓ U)
   rw [condLaw, integral_withDensity_eq_integral_toReal_smul hw
       (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top), ← integral_div]
-  congr 1
-  funext g
+  refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
+  show (ENNReal.ofReal (condDensity β ℓ U g)).toReal • φ g =
+    Real.exp (-localEnergy β ℓ U g) * φ g / Zloc β ℓ U
   rw [ENNReal.toReal_ofReal (condDensity_nonneg β ℓ U g), smul_eq_mul, condDensity]
   ring
 
