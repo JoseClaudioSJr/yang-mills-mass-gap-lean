@@ -253,7 +253,7 @@ theorem influence_bound {β : ℝ} (hβ : 0 ≤ β) {ℓ ℓ' : Link Site} {U V 
     (hφ0 : ∀ g, 0 ≤ φ g) (hφ1 : ∀ g, φ g ≤ 1) :
     |∫ g, φ g ∂condLaw β ℓ U - ∫ g, φ g ∂condLaw β ℓ V| ≤
       (Real.exp (4 * β * (sharedPlaqs ℓ ℓ').card) - 1) / 2 := by
-  have h := abs_integral_condLaw_sub_le_half hβ (abs_localEnergy_sub_le hβ hUV) hφ hφ0 hφ1
+  have h := abs_integral_condLaw_sub_le_half hβ (abs_localEnergy_sub_le hβ (ℓ := ℓ) hUV) hφ hφ0 hφ1
   have h4 : 2 * (2 * β * ((sharedPlaqs ℓ ℓ').card : ℝ)) =
       4 * β * (sharedPlaqs ℓ ℓ').card := by ring
   rwa [h4] at h
@@ -356,13 +356,13 @@ theorem card_plaqsAt_le (ℓ : Link Site) : (plaqsAt ℓ).card ≤ 6 := by
     obtain ⟨x, μ, ν, hμν⟩ := p
     simp only [plaqLinkSet, Finset.mem_insert, Finset.mem_singleton, Link.mk.injEq] at hp
     rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · refine ⟨(ν, true), by simp [hμν.ne, hμν.ne'], ?_⟩
+    · refine ⟨(ν, true), by simp [hμν.ne'], ?_⟩
       simp [candPlaq, hμν]
-    · refine ⟨(μ, false), by simp [hμν.ne, hμν.ne'], ?_⟩
+    · refine ⟨(μ, false), by simp [hμν.ne], ?_⟩
       simp [candPlaq, hμν, not_lt.2 hμν.le, Lattice4DInv.unshift_shift]
-    · refine ⟨(ν, false), by simp [hμν.ne, hμν.ne'], ?_⟩
+    · refine ⟨(ν, false), by simp [hμν.ne'], ?_⟩
       simp [candPlaq, hμν, Lattice4DInv.unshift_shift]
-    · refine ⟨(μ, true), by simp [hμν.ne, hμν.ne'], ?_⟩
+    · refine ⟨(μ, true), by simp [hμν.ne], ?_⟩
       simp [candPlaq, hμν, not_lt.2 hμν.le]
   calc (plaqsAt (⟨y, α⟩ : Link Site)).card
       ≤ (((Finset.univ.erase α) ×ˢ (Finset.univ : Finset Bool)).image (candPlaq y α)).card :=
