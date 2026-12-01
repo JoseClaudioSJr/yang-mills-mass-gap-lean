@@ -469,6 +469,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.mul_mem_span_sepSet
 #print axioms YangMillsMassGap.G5C2.sepAlg
 #print axioms YangMillsMassGap.G5C2.sepAlg_separatesPoints
+#print axioms YangMillsMassGap.G5C2.norm_kOp_le
 #print axioms YangMillsMassGap.G5C2.norm_kOpC_le
 #print axioms YangMillsMassGap.G5C2.kOpC_zero
 #print axioms YangMillsMassGap.G5C2.kOpC_add

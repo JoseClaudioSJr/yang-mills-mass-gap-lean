@@ -148,7 +148,7 @@ theorem norm_kOp_sub_le {k₁ k₂ : SConfig L × SConfig L → ℝ} (hk₁ : Me
     {ε : ℝ} (h : ∀ p, |k₁ p - k₂ p| ≤ ε) : ‖kOp hk₁ hC₁ - kOp hk₂ hC₂‖ ≤ ε := by
   have hε : 0 ≤ ε := const_nonneg_of_bound h
   refine ContinuousLinearMap.opNorm_le_bound _ hε fun f => ?_
-  rw [ContinuousLinearMap.sub_apply]
+  change ‖kOp hk₁ hC₁ f - kOp hk₂ hC₂ f‖ ≤ ε * ‖f‖
   refine norm_slice_le_of_ae_bound _ (mul_nonneg hε (norm_nonneg f)) ?_
   filter_upwards [Lp.coeFn_sub (kOp hk₁ hC₁ f) (kOp hk₂ hC₂ f), coeFn_kOp hk₁ hC₁ f,
     coeFn_kOp hk₂ hC₂ f] with V hs h1 h2
@@ -170,7 +170,9 @@ theorem transferOp_eq_kOp {β : ℝ} (hβ : 0 ≤ β) :
     transferOp (L := L) hβ =
       kOp (measurable_kernel β) (fun p : SConfig L × SConfig L => abs_kernel_le hβ p.1 p.2) := by
   ext f : 1
-  exact MemLp.toLp_congr _ _ (Filter.Eventually.of_forall fun V => rfl)
+  exact MemLp.toLp_congr (memLp_applyFun hβ f)
+    (memLp_applyK (measurable_kernel β) (fun p : SConfig L × SConfig L => abs_kernel_le hβ p.1 p.2) f)
+    (Filter.Eventually.of_forall fun V => rfl)
 
 /-! ## Separable kernels give compact operators -/
 
@@ -178,7 +180,7 @@ theorem transferOp_eq_kOp {β : ℝ} (hβ : 0 ≤ β) :
 def toL2 (a : C(SConfig L, ℝ)) : SliceHilbert L :=
   (MemLp.of_bound (Complex.continuous_ofReal.comp a.continuous).aestronglyMeasurable ‖a‖
     (Filter.Eventually.of_forall fun V => by
-      rw [Function.comp_apply, Complex.norm_real]
+      rw [Complex.norm_real]
       exact a.norm_coe_le_norm V) : MemLp (fun V => (a V : ℂ)) 2 (sHaar (L := L))).toLp _
 
 theorem coeFn_toL2 (a : C(SConfig L, ℝ)) :
@@ -210,7 +212,7 @@ theorem kOpC_sepKer (a b : C(SConfig L, ℝ)) :
   filter_upwards [coeFn_kOp (sepKer a b).continuous.measurable hb f,
     Lp.coeFn_smul (inner ℂ (toL2 b) f) (toL2 a), coeFn_toL2 a] with V h1 h2 h3
   have h1' : (kOpC (sepKer a b) f) V = applyK (⇑(sepKer a b)) f V := h1
-  rw [h1', ContinuousLinearMap.smulRight_apply]
+  rw [h1']
   change _ = (inner ℂ (toL2 b) f • toL2 a) V
   rw [h2, Pi.smul_apply, h3, hinner]
   show ∫ V', ((a V * b V' : ℝ) : ℂ) * f V' ∂(sHaar (L := L)) = _
@@ -232,12 +234,14 @@ theorem isCompactOperator_kOpC_sepKer (a b : C(SConfig L, ℝ)) :
 /-- Separable continuous kernels. -/
 def sepSet : Set C(SConfig L × SConfig L, ℝ) := {k | ∃ a b : C(SConfig L, ℝ), k = sepKer a b}
 
+omit [NeZero L] in
 theorem one_mem_sepSet : (1 : C(SConfig L × SConfig L, ℝ)) ∈ sepSet (L := L) :=
   ⟨1, 1, by
     ext p
     show (1 : ℝ) = 1 * 1
     ring⟩
 
+omit [NeZero L] in
 theorem mul_mem_sepSet {x y : C(SConfig L × SConfig L, ℝ)} (hx : x ∈ sepSet (L := L))
     (hy : y ∈ sepSet (L := L)) : x * y ∈ sepSet (L := L) := by
   obtain ⟨a, b, rfl⟩ := hx
@@ -301,8 +305,13 @@ theorem sepAlg_separatesPoints : (sepAlg (L := L)).SeparatesPoints := by
     rw [e0, e1]
     norm_num
 
+theorem norm_kOp_le {k : SConfig L × SConfig L → ℝ} (hk : Measurable k) {C : ℝ}
+    (hC : ∀ p, |k p| ≤ C) : ‖kOp hk hC‖ ≤ C := by
+  unfold kOp
+  exact LinearMap.mkContinuous_norm_le _ (const_nonneg_of_bound hC) _
+
 theorem norm_kOpC_le (k : C(SConfig L × SConfig L, ℝ)) : ‖kOpC k‖ ≤ ‖k‖ :=
-  LinearMap.mkContinuous_norm_le _ (norm_nonneg _) _
+  norm_kOp_le _ _
 
 theorem kOpC_zero : kOpC (0 : C(SConfig L × SConfig L, ℝ)) = 0 :=
   norm_le_zero_iff.1 ((norm_kOpC_le 0).trans_eq norm_zero)
@@ -310,7 +319,7 @@ theorem kOpC_zero : kOpC (0 : C(SConfig L × SConfig L, ℝ)) = 0 :=
 theorem kOpC_add (k₁ k₂ : C(SConfig L × SConfig L, ℝ)) :
     kOpC (k₁ + k₂) = kOpC k₁ + kOpC k₂ := by
   ext f : 1
-  rw [ContinuousLinearMap.add_apply]
+  change kOpC (k₁ + k₂) f = kOpC k₁ f + kOpC k₂ f
   refine Lp.ext ?_
   have hb : ∀ k : C(SConfig L × SConfig L, ℝ), ∀ p, |k p| ≤ ‖k‖ := fun k p => by
     rw [← Real.norm_eq_abs]
@@ -335,7 +344,7 @@ theorem kOpC_add (k₁ k₂ : C(SConfig L × SConfig L, ℝ)) :
 theorem kOpC_smul (c : ℝ) (k : C(SConfig L × SConfig L, ℝ)) :
     kOpC (c • k) = (c : ℂ) • kOpC k := by
   ext f : 1
-  rw [ContinuousLinearMap.smul_apply]
+  change kOpC (c • k) f = (c : ℂ) • kOpC k f
   refine Lp.ext ?_
   have hb : ∀ k : C(SConfig L × SConfig L, ℝ), ∀ p, |k p| ≤ ‖k‖ := fun k p => by
     rw [← Real.norm_eq_abs]
@@ -365,10 +374,10 @@ theorem isCompactOperator_kOpC_of_mem {k : C(SConfig L × SConfig L, ℝ)}
     rw [kOpC_zero]
     exact isCompactOperator_zero
   | add x y _ _ hx hy =>
-    rw [kOpC_add, ContinuousLinearMap.coe_add]
+    rw [kOpC_add, ContinuousLinearMap.coe_add']
     exact hx.add hy
   | smul c x _ hx =>
-    rw [kOpC_smul, ContinuousLinearMap.coe_smul]
+    rw [kOpC_smul, ContinuousLinearMap.coe_smul']
     exact hx.smul (c : ℂ)
 
 /-! ## Continuity of the transfer kernel and compactness of `T` -/
@@ -406,7 +415,8 @@ theorem transferOp_isCompactOperator {β : ℝ} (hβ : 0 ≤ β) :
       sepAlg_separatesPoints _ (continuous_kernel hβ) _ (by positivity)
   choose g hg using happrox
   rw [transferOp_eq_kOp hβ]
-  refine isCompactOperator_of_tendsto (F := fun n => kOpC (g n : C(SConfig L × SConfig L, ℝ)))
+  refine isCompactOperator_of_tendsto (l := Filter.atTop)
+    (F := fun n => kOpC (g n : C(SConfig L × SConfig L, ℝ)))
     ?_ (Filter.Eventually.of_forall fun n => isCompactOperator_kOpC_of_mem (g n).2)
   rw [Metric.tendsto_atTop]
   intro ε hε
