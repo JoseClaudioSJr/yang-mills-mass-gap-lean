@@ -155,8 +155,13 @@ theorem measurable_blockEnergy (β : ℝ) (B : Finset (Link Site)) :
     (continuous_plaqTerm p).measurable.comp (measurable_splice B)) β
 
 theorem measurable_blockEnergy_left (β : ℝ) (B : Finset (Link Site)) (U : GaugeConfig Site) :
-    Measurable (blockEnergy β B U) :=
-  (measurable_blockEnergy β B).comp (measurable_prodMk_left (x := U))
+    Measurable (blockEnergy β B U) := by
+  have hs : Measurable fun W : GaugeConfig Site => B.piecewise W U :=
+    (measurable_splice B).comp (measurable_prodMk_left (x := U))
+  have hU : blockEnergy β B U = fun W => β * ∑ p ∈ plaqsMeet B, plaqTerm (B.piecewise W U) p := rfl
+  rw [hU]
+  exact Measurable.const_mul (Finset.measurable_sum (plaqsMeet B) fun p _ =>
+    (continuous_plaqTerm p).measurable.comp hs) β
 
 theorem measurable_blockIntegrand (β : ℝ) (B : Finset (Link Site)) {F : GaugeConfig Site → ℝ}
     (hF : Measurable F) :
