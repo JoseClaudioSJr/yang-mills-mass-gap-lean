@@ -36,6 +36,7 @@ noncomputable section
 namespace YangMillsMassGap.G6
 
 open YangMillsMassGap.G5A YangMillsMassGap.G5B
+open scoped Matrix
 
 attribute [local instance] Matrix.frobeniusSeminormedAddCommGroup
 
