@@ -78,3 +78,4 @@ import YangMillsMassGap.G6_GaugeFix
 import YangMillsMassGap.G6_BoxAction
 import YangMillsMassGap.G6_Concentration
 import YangMillsMassGap.G6_BlockDLR
+import YangMillsMassGap.G6_BlockConcentration

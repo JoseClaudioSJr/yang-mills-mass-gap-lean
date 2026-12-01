@@ -891,3 +891,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.isProbabilityMeasure_blockLaw
 #print axioms YangMillsMassGap.G6.blockExp_eq_integral_blockLaw
 #print axioms YangMillsMassGap.G6.blockLaw_congr
+#print axioms YangMillsMassGap.G6.haarSU2_ballAt
+#print axioms YangMillsMassGap.G6.norm_prod4_sub_prod4_le
+#print axioms YangMillsMassGap.G6.norm_hol_sub_hol_le
+#print axioms YangMillsMassGap.G6.haarConfig_blockGood
+#print axioms YangMillsMassGap.G6.blockEnergy_ge_of_bad
+#print axioms YangMillsMassGap.G6.blockEnergy_le_of_good
+#print axioms YangMillsMassGap.G6.Zblock_ge
+#print axioms YangMillsMassGap.G6.block_bad_le
+#print axioms YangMillsMassGap.G6.block_bad_le'
