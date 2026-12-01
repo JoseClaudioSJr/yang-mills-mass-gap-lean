@@ -21,8 +21,9 @@ integrable real functions (`kernel_form_nonneg_of_integrable`): in the series ar
 C1-E part 3 the dominating function becomes `|G(x)| |G(y)| (γB)^k/k!`, integrable on the
 product because `G` is integrable.
 
-Not yet: compactness of `T`, the spectral gap `λ₀ > λ₁` in finite volume, the identity
-`Z_β = tr T^L` (as an iterated kernel integral). Nothing here concerns the infinite-volume or
+Later parts: compactness of `T` (`G5C2_Compact.lean`), the spectral gap `λ₀ > λ₁` in finite
+volume (`G5C2_Gap.lean`), and `Z_β` as a cyclic kernel integral (`G5C2_Partition.lean`). Not
+formalized: `T^L` and its trace as operators. Nothing here concerns the infinite-volume or
 continuum limits.
 -/
 

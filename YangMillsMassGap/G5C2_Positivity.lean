@@ -23,8 +23,9 @@ Proof (the C1-E argument at the level of one time step):
   `G(V, a) = f(V) e^{−β/2 · S_s(V)}`, which is `≥ 0` by `integral_exp_frob_nonneg` with
   `ν = sHaar ⊗ tHaar`.
 
-Not yet: `T` as a bounded operator on `L²(sHaar)` (here only the quadratic form on bounded
-measurable `f`); complex-valued `f`; the kernel form of `Z_β`; the spectral gap of `T`.
+Here only the quadratic form on bounded measurable real `f`. Later parts: `T` as a bounded
+positive operator on complex `L²(sHaar)` (`G5C2_Operator.lean`), the kernel form of `Z_β`
+(`G5C2_Partition.lean`), and the finite-volume spectral gap (`G5C2_Gap.lean`).
 -/
 
 set_option autoImplicit false

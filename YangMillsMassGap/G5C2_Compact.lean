@@ -18,7 +18,8 @@ Proof:
   so by **Stone–Weierstrass** it is a uniform limit of kernels in `sepAlg`; the corresponding
   operators converge to `T` in operator norm, and limits of compact operators are compact.
 
-Not yet: the spectral gap `λ₀ > λ₁` (part 5b).
+The finite-volume spectral gap `λ₀ > λ₁` built on this is in `G5C2_Gap.lean` (part 5b). Still open
+here: any bound on the gap uniform in `L`, and the infinite-volume and continuum limits.
 -/
 
 set_option autoImplicit false

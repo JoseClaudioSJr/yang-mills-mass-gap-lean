@@ -30,10 +30,11 @@ Proved here, **independently of reflection positivity**:
 * `kernel_pos`, `kernel_le_one`: `0 < K_β ≤ 1` for `β ≥ 0` (all plaquette terms lie in
   `[0, 2]`); hence `K_β` is a bounded symmetric kernel on a probability space.
 
-Not yet: the transfer operator `(Tf)(V) = ∫ K_β(V, V') f(V') dV'` as a bounded self-adjoint
-operator on `L²(sHaar)`; the identity `Z_β = ∫ Π_t K_β(V_t, V_{t+1}) Π_t dV_t` (the kernel form
-of `Z = tr T^L`); and **positivity `T ≥ 0`, which depends on reflection positivity (C1-E)**
-and is not assumed anywhere.
+Later parts (not assumed here): positivity `T ≥ 0`, which uses the reflection-positivity
+argument of C1-E (`G5C2_Positivity.lean`); `T` as a bounded self-adjoint operator on
+`L²(sHaar)` (`G5C2_Operator.lean`); the identity `Z_β = ∫ Π_t K_β(V_t, V_{t+1}) Π_t dV_t`
+(`G5C2_Partition.lean`); compactness and the finite-volume gap (`G5C2_Compact.lean`,
+`G5C2_Gap.lean`).
 -/
 
 set_option autoImplicit false
