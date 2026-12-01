@@ -866,3 +866,17 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.abs_boxPlaq_quad_le
 #print axioms YangMillsMassGap.G6.isLink_shift
 #print axioms YangMillsMassGap.G6.box_action_quad_le
+#print axioms YangMillsMassGap.G6.norm_unitary_mul
+#print axioms YangMillsMassGap.G6.norm_prod4_sub_one_le
+#print axioms YangMillsMassGap.G6.plaqTerm_le_of_links
+#print axioms YangMillsMassGap.G6.continuous_fro2
+#print axioms YangMillsMassGap.G6.isOpen_linkBall
+#print axioms YangMillsMassGap.G6.one_mem_linkBall
+#print axioms YangMillsMassGap.G6.haarSU2_linkBall_pos
+#print axioms YangMillsMassGap.G6.measurableSet_badSet
+#print axioms YangMillsMassGap.G6.measurableSet_goodSet
+#print axioms YangMillsMassGap.G6.haarConfig_goodSet
+#print axioms YangMillsMassGap.G6.haarConfig_goodSet_pos
+#print axioms YangMillsMassGap.G6.wilsonAction_ge_of_bad
+#print axioms YangMillsMassGap.G6.wilsonAction_le_of_good
+#print axioms YangMillsMassGap.G6.ym_bad_le
