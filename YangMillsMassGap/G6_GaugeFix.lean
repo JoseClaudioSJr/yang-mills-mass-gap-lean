@@ -2,7 +2,7 @@ import YangMillsMassGap.G6_Linearize
 import YangMillsMassGap.CubeGeometry
 
 /-!
-# G6.1c (part B): in the complete axial gauge on a box, links are controlled by plaquettes
+# G6.1c: gauge fixing on a box, and links controlled by plaquettes
 
 Setting: the box `{0, …, n}^(m+1)` of `CubeGeometry.lean` (vertices with natural coordinates,
 links `(v, μ)` from `v` to `v + e_μ`, **open boundary**: no periodic identification, so the box
@@ -25,10 +25,15 @@ next-to-last direction on the face `x_last = 0`, …).
   `i`-links in the tree, so `U(v,μ) = U_p⁻¹ U(v − e_i, μ)`, and
   `‖U(v,μ) − 1‖ ≤ ‖U_p − 1‖ + ‖U(v−e_i,μ) − 1‖` (unitary invariance); induct on `Σ_i v_i`.
 
-Scope: deterministic and conditional on the gauge condition. The existence of a gauge
-transformation bringing any configuration to the complete axial gauge (part A) is not proved
-here. Nothing about the torus (where flat configurations can have nontrivial Polyakov loops) and
-nothing probabilistic.
+* **Gauge fixing** (part A, `exists_completeAxial`): every configuration is gauge equivalent to
+  one in the complete axial gauge, with `g = P` the holonomy along the tree path from the origin
+  (`pathHol`, `pathHol_shift`: `P(w + e_μ) = P(w) U(w,μ)` on tree links).
+* **Combined** (`gauge_fixed_link_dev_le`): plaquette deviations `≤ ε` on the box give a gauge in
+  which every link of the box has deviation `≤ (m+1) n ε`.
+
+Scope: deterministic. Box with open boundary only — nothing about the torus (where flat
+configurations can have nontrivial Polyakov loops) — and nothing probabilistic (no statement that
+the plaquettes are small under the Wilson measure).
 -/
 
 set_option autoImplicit false
