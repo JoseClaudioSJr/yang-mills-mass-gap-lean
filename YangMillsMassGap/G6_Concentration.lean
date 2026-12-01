@@ -89,7 +89,7 @@ theorem plaqTerm_le_of_links {Site : Type*} [Lattice4D Site] (U : GaugeConfig Si
 
 theorem continuous_fro2 : Continuous (fro2 : M2 → ℝ) := by
   unfold fro2
-  exact continuous_finset_sum _ fun i _ => continuous_finset_sum _ fun j _ =>
+  exact continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
     Complex.continuous_normSq.comp (continuous_id.matrix_elem i j)
 
 /-- Haar-ball around `1` in SU(2): `‖V − 1‖²_F < ρ²`. -/
@@ -123,14 +123,17 @@ theorem measurableSet_badSet (ε : ℝ) :
     (continuous_fro2.comp ((continuous_subtype_val.comp (continuous_holonomy p)).sub
       continuous_const)).measurable
 
+omit [Lattice4D Site] in
 theorem measurableSet_goodSet (ρ : ℝ) : MeasurableSet (goodSet (Site := Site) ρ) :=
   MeasurableSet.univ_pi fun _ => (isOpen_linkBall ρ).measurableSet
 
 /-- `ν(goodSet ρ) = ν₁(linkBall ρ)^{|E|}`. -/
+omit [Lattice4D Site] in
 theorem haarConfig_goodSet (ρ : ℝ) :
     haarConfig (goodSet (Site := Site) ρ) = haarSU2 (linkBall ρ) ^ Fintype.card (Link Site) := by
   rw [goodSet, haarConfig, Measure.pi_pi, Finset.prod_const, Finset.card_univ]
 
+omit [Lattice4D Site] in
 theorem haarConfig_goodSet_pos {ρ : ℝ} (hρ : 0 < ρ) :
     0 < (haarConfig (Site := Site)).real (goodSet ρ) := by
   rw [measureReal_def, haarConfig_goodSet, ENNReal.toReal_pow]
@@ -172,7 +175,7 @@ theorem wilsonAction_le_of_good {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 
 `4 |P| ρ² ≤ ε²/8`. -/
 theorem ym_bad_le {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 : 0 < ρ)
     (hρ : 4 * Fintype.card (Plaquette Site) * ρ ^ 2 ≤ ε ^ 2 / 8) :
-    (ymMeasure (Site := Site) β).real (badSet ε) ≤
+    (ymMeasure (Site := Site) β).real (badSet (Site := Site) ε) ≤
       Real.exp (-(β * (ε ^ 2 / 8))) / (haarConfig (Site := Site)).real (goodSet ρ) := by
   haveI := isProbabilityMeasure_ymMeasure (Site := Site) hβ
   have hBm := measurableSet_badSet (Site := Site) ε
@@ -186,9 +189,9 @@ theorem ym_bad_le {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 : 0 < ρ)
     ring_nf
   have hmw : Measurable fun U : GaugeConfig Site => boltz β U := (continuous_boltz β).measurable
   -- numerator: on the bad set the weight is at most `e^{−βε²/4}`
-  have hX : ∫ U, (badSet ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂haarConfig ≤
+  have hX : ∫ U, (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂(haarConfig (Site := Site)) ≤
       Real.exp (-(β * (ε ^ 2 / 4))) := by
-    have hint : Integrable (fun U => (badSet ε).indicator (fun _ => (1 : ℝ)) U * boltz β U)
+    have hint : Integrable (fun U => (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U)
         (haarConfig (Site := Site)) :=
       Integrable.of_bound ((measurable_const.indicator hBm).mul hmw).aestronglyMeasurable 1
         (Filter.Eventually.of_forall fun U => by
@@ -196,11 +199,11 @@ theorem ym_bad_le {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 : 0 < ρ)
           have hb : |boltz β U| ≤ 1 := by
             rw [abs_of_pos (Real.exp_pos _)]
             exact boltz_le_one hβ U
-          have hi : |(badSet ε).indicator (fun _ => (1 : ℝ)) U| ≤ 1 := by
+          have hi : |(badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U| ≤ 1 := by
             by_cases h : U ∈ badSet ε <;> simp [h]
-          nlinarith [abs_nonneg ((badSet ε).indicator (fun _ => (1 : ℝ)) U),
+          nlinarith [abs_nonneg ((badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U),
             abs_nonneg (boltz β U)])
-    calc ∫ U, (badSet ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂haarConfig
+    calc ∫ U, (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂(haarConfig (Site := Site))
         ≤ ∫ _U, Real.exp (-(β * (ε ^ 2 / 4))) ∂(haarConfig (Site := Site)) :=
           integral_mono hint (integrable_const _) fun U => by
             by_cases h : U ∈ badSet ε
@@ -219,13 +222,13 @@ theorem ym_bad_le {β : ℝ} (hβ : 0 ≤ β) {ε ρ : ℝ} (hρ0 : 0 < ρ)
       · rw [Set.indicator_of_notMem h]
         exact (Real.exp_pos _).le
   -- assemble
-  have hμ : (ymMeasure (Site := Site) β).real (badSet ε) =
-      Z⁻¹ * ∫ U, (badSet ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂haarConfig := by
+  have hμ : (ymMeasure (Site := Site) β).real (badSet (Site := Site) ε) =
+      Z⁻¹ * ∫ U, (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂(haarConfig (Site := Site)) := by
     rw [← integral_indicator_one hBm, hZdef]
     exact G5C5.integral_ymMeasure_eq hβ _
   rw [hμ, le_div_iff₀ hνA]
   have he80 : 0 < e8 := Real.exp_pos _
-  calc Z⁻¹ * ∫ U, (badSet ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂haarConfig *
+  calc Z⁻¹ * ∫ U, (badSet (Site := Site) ε).indicator (fun _ => (1 : ℝ)) U * boltz β U ∂(haarConfig (Site := Site)) *
         (haarConfig (Site := Site)).real (goodSet ρ)
       ≤ Z⁻¹ * (e8 * e8) * (haarConfig (Site := Site)).real (goodSet ρ) := by
         rw [← he4]
