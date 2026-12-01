@@ -859,3 +859,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.pathHol_shift
 #print axioms YangMillsMassGap.G6.exists_completeAxial
 #print axioms YangMillsMassGap.G6.gauge_fixed_link_dev_le
+#print axioms YangMillsMassGap.G6.abs_sq_prod4_sub_le
+#print axioms YangMillsMassGap.G6.boxPlaqTerm_eq
+#print axioms YangMillsMassGap.G6.boxPlaqTerm_gauge
+#print axioms YangMillsMassGap.G6.boxAction_gauge
+#print axioms YangMillsMassGap.G6.abs_boxPlaq_quad_le
+#print axioms YangMillsMassGap.G6.isLink_shift
+#print axioms YangMillsMassGap.G6.box_action_quad_le
