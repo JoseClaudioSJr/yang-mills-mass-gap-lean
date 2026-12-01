@@ -628,3 +628,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.slice_exists_two_orthogonal
 #print axioms YangMillsMassGap.G5C2.exists_orth_ne_zero
 #print axioms YangMillsMassGap.G5C2.transferOp_spectral_gap_nonvacuous
+#print axioms YangMillsMassGap.G5C4.norm_perp_le
+#print axioms YangMillsMassGap.G5C4.pow_orth_bound
+#print axioms YangMillsMassGap.G5C4.deflate_le_of_inner_decay
+#print axioms YangMillsMassGap.G5C4.re_inner_pow_le_of_orth
+#print axioms YangMillsMassGap.G5C4.deflate_le_iff_inner_decay
+#print axioms YangMillsMassGap.G5C4.uniform_ratio_of_uniform_inner_decay
