@@ -42,6 +42,8 @@ variable {L : ℕ} [NeZero L]
 /-- The index set of a Hilbert basis of the (separable) slice Hilbert space is countable. -/
 theorem countable_of_hilbertBasis {ι : Type*} (b : HilbertBasis ι ℂ (SliceHilbert L)) :
     Countable ι := by
+  haveI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨ENNReal.two_ne_top⟩
+  haveI : TopologicalSpace.SeparableSpace (SliceHilbert L) := inferInstance
   refine Pairwise.countable_of_isOpen_disjoint (s := fun i => Metric.ball (b i) (1 / 2)) ?_
     (fun _ => Metric.isOpen_ball) (fun i => ⟨b i, Metric.mem_ball_self (by norm_num)⟩)
   intro i j hij
@@ -49,7 +51,6 @@ theorem countable_of_hilbertBasis {ι : Type*} (b : HilbertBasis ι ℂ (SliceHi
   refine Set.disjoint_left.2 fun x hxi hxj => ?_
   have h2 : ‖b i - b j‖ ^ 2 = 2 := by
     rw [norm_sub_sq (𝕜 := ℂ), b.orthonormal.1 i, b.orthonormal.1 j, b.orthonormal.2 hij]
-    norm_num
   have hd : 1 ≤ dist (b i) (b j) := by
     rw [dist_eq_norm]
     nlinarith [norm_nonneg (b i - b j)]
@@ -198,9 +199,11 @@ theorem hasSum_inner_kOp {ι : Type*} (b : HilbertBasis ι ℂ (SliceHilbert L))
   have hlim : ∀ x, HasSum (fun i => applyK s (b i) x * conj (applyK k (b i) x))
       (inner ℂ (krow hs hD x) (krow hk hC x)) := fun x => by
     have h := b.hasSum_inner_mul_inner (krow hs hD x) (krow hk hC x)
-    convert h using 1
-    funext i
-    rw [applyK_eq_inner hs hD, applyK_eq_inner hk hC, inner_conj_symm]
+    have e : (fun i => applyK s (b i) x * conj (applyK k (b i) x)) =
+        fun i => inner ℂ (krow hs hD x) (b i) * inner ℂ (b i) (krow hk hC x) := funext fun i => by
+      rw [applyK_eq_inner hs hD, applyK_eq_inner hk hC, inner_conj_symm]
+    rw [e]
+    exact h
   have hmain := hasSum_integral_of_dominated_convergence
     (F := fun i x => applyK s (b i) x * conj (applyK k (b i) x))
     (f := fun x => inner ℂ (krow hs hD x) (krow hk hC x))
@@ -229,11 +232,13 @@ theorem transferOp_hilbertSchmidt {β : ℝ} (hβ : 0 ≤ β) {ι : Type*}
     (fun p : SConfig L × SConfig L => abs_kernel_le hβ p.1 p.2)
     (fun p : SConfig L × SConfig L => abs_kernel_le hβ p.1 p.2))
   rw [← transferOp_eq_kOp hβ] at h
-  convert h using 1
-  · funext i
+  have e1 : ∀ i, Complex.reCLM (inner ℂ (transferOp hβ (b i)) (transferOp hβ (b i))) =
+      ‖transferOp hβ (b i)‖ ^ 2 := fun i => by
     rw [Complex.reCLM_apply, ← RCLike.re_to_complex, inner_self_eq_norm_sq]
-  · rw [Complex.reCLM_apply, Complex.ofReal_re]
-    simp only [sq]
+  have e2 : ∀ r : ℝ, Complex.reCLM (r : ℂ) = r := fun r => by
+    rw [Complex.reCLM_apply, Complex.ofReal_re]
+  simp only [e1, e2] at h
+  simpa only [sq] using h
 
 theorem integral_kernel_sq_le_one {β : ℝ} (hβ : 0 ≤ β) :
     ∫ x, ∫ y, kernel β x y ^ 2 ∂(sHaar (L := L)) ∂(sHaar (L := L)) ≤ 1 := by
@@ -290,14 +295,17 @@ theorem hasSum_trace_transferOp_pow {β : ℝ} (hβ : 0 ≤ β) {ι : Type*}
       ((∫ a, kpow β (m + 1) (a, a) ∂(sHaar (L := L)) : ℝ) : ℂ) := by
     rw [← integral_kernel_mul_kpow hβ m]
     exact hs
-  convert hs' using 1
-  funext i
-  rw [← transferOp_eq_kOp hβ, ← transferOp_pow hβ m]
   have e : (transferOp (L := L) hβ) ^ (m + 2) = transferOp hβ * (transferOp hβ) ^ (m + 1) :=
     pow_succ' _ _
-  rw [e]
-  show inner ℂ (b i) (transferOp hβ (((transferOp hβ) ^ (m + 1)) (b i))) = _
-  exact (transferOp_isSymmetric hβ (b i) _).symm
+  have hf : (fun i => inner ℂ (b i) (((transferOp hβ) ^ (m + 2)) (b i))) =
+      fun i => inner ℂ (kOp (measurable_kernel β)
+        (fun p : SConfig L × SConfig L => abs_kernel_le hβ p.1 p.2) (b i))
+        (kOp (measurable_kpow β m) (abs_kpow_le hβ m) (b i)) := funext fun i => by
+    rw [← transferOp_eq_kOp hβ, ← transferOp_pow hβ m, e]
+    show inner ℂ (b i) (transferOp hβ (((transferOp hβ) ^ (m + 1)) (b i))) = _
+    exact (transferOp_isSymmetric hβ (b i) _).symm
+  rw [hf]
+  exact hs'
 
 /-- The trace sum of `T^{m+2}` converges absolutely, in any Hilbert basis. -/
 theorem summable_norm_trace_transferOp_pow {β : ℝ} (hβ : 0 ≤ β) {ι : Type*}
