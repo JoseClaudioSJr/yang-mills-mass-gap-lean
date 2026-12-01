@@ -192,11 +192,14 @@ theorem cyclic_prod_eq (β : ℝ) (n : ℕ) (F : Fin (n + 1) → SConfig L → �
     (V : Fin (n + 1) → SConfig L) :
     ∏ t : Fin (n + 1), (F t (V t) * kernel β (V t) (V (t + 1))) =
       F 0 (V 0) * chain β n (Fin.tail F) (V 0) (Fin.tail V) (V 0) := by
-  rw [Fin.prod_univ_castSucc, ← chain_open_eq β n F V (V 0)]
-  congr 1
-  · refine Finset.prod_congr rfl fun i _ => ?_
-    rw [Fin.coeSucc_eq_succ]
-  · rw [Fin.last_add_one]
+  have h1 : ∏ i : Fin n, (F i.castSucc (V i.castSucc) * kernel β (V i.castSucc) (V (i.castSucc + 1))) =
+      ∏ i : Fin n, (F i.castSucc (V i.castSucc) * kernel β (V i.castSucc) (V i.succ)) :=
+    Finset.prod_congr rfl fun i _ => by rw [Fin.coeSucc_eq_succ]
+  have h2 : F (Fin.last n) (V (Fin.last n)) * kernel β (V (Fin.last n)) (V (Fin.last n + 1)) =
+      F (Fin.last n) (V (Fin.last n)) * kernel β (V (Fin.last n)) (V 0) := by
+    rw [Fin.last_add_one]
+  rw [Fin.prod_univ_castSucc, h1, h2]
+  exact chain_open_eq β n F V (V 0)
 
 /-- **The cyclic integral with insertions as a diagonal integral.** -/
 theorem integral_cyclic_fin {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) (F : Fin (n + 1) → SConfig L → ℝ)
