@@ -677,3 +677,13 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C4.cyl_two_point_bound
 #print axioms YangMillsMassGap.G5C4.tendsto_of_geom_bound
 #print axioms YangMillsMassGap.G5C4.cyl_two_point_tendsto
+#print axioms YangMillsMassGap.G5C4.mulOp_one
+#print axioms YangMillsMassGap.G5C4.inner_e_pow
+#print axioms YangMillsMassGap.G5C4.re_inner_vF_pow
+#print axioms YangMillsMassGap.G5C4.cyl_connected_tendsto
+#print axioms YangMillsMassGap.G5C4.orthogonal_mulVecs_eq_bot
+#print axioms YangMillsMassGap.G5C4.mem_closure_span_mulVecs
+#print axioms YangMillsMassGap.G5C4.total_vF
+#print axioms YangMillsMassGap.G5C4.gap_of_cylinder_clustering
+#print axioms YangMillsMassGap.G5C4.gap_of_torus_clustering
+#print axioms YangMillsMassGap.G5C4.uniform_gap_of_uniform_torus_clustering

@@ -259,7 +259,7 @@ theorem cyl_two_point_bound {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert L} (he
 theorem tendsto_of_geom_bound {x : ℕ → ℝ} {τ ρ K : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (h : ∀ r, |x r - τ| ≤ ρ ^ r * K) : Tendsto x atTop (𝓝 τ) := by
   rw [← tendsto_sub_nhds_zero_iff]
-  refine squeeze_zero_norm (fun r => ?_) ?_
+  refine squeeze_zero_norm (a := fun r => ρ ^ r * K) (fun r => ?_) ?_
   · rw [Real.norm_eq_abs]
     exact h r
   · simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0 hρ1).mul_const K
