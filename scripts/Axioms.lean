@@ -528,3 +528,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.deflate_norm_lt
 #print axioms YangMillsMassGap.G5C2.transferOp_spectral_gap
 #print axioms YangMillsMassGap.G5C2.transferOp_top_eigen_simple
+#print axioms YangMillsMassGap.G5C2.abs_sliceWeight_le_one
+#print axioms YangMillsMassGap.G5C2.integral_insert_cyclic
+#print axioms YangMillsMassGap.G5C2.ym_integral_slices
+#print axioms YangMillsMassGap.G5C2.ym_integral_prod_slices
