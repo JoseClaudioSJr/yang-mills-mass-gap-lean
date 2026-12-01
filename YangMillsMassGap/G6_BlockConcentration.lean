@@ -219,7 +219,7 @@ theorem blockEnergy_le_of_good {β : ℝ} (hβ : 0 ≤ β) (B : Finset (Link Sit
     intro ℓ
     by_cases hℓ : ℓ ∈ B
     · rw [Finset.piecewise_eq_of_mem _ _ _ hℓ, Finset.piecewise_eq_of_mem _ _ _ hℓ]
-      have h1 := hW ℓ (Set.mem_univ ℓ)
+      have h1 : W ℓ ∈ (if ℓ ∈ B then ballAt (Wst ℓ) ρ else Set.univ) := hW ℓ (Set.mem_univ ℓ)
       rw [if_pos hℓ] at h1
       have h2 : ‖((W ℓ : SU2) : M2) - ((Wst ℓ : SU2) : M2)‖ ^ 2 < ρ ^ 2 := by
         rw [← fro2_eq_norm_sq]
@@ -293,7 +293,8 @@ theorem block_bad_le {β : ℝ} (hβ : 0 ≤ β) (B : Finset (Link Site)) (η Ws
   -- numerator: the weight is `≤ e^{−βε²/4}` on the bad event
   have hN : blockNum β B ((blockBad B ε).indicator fun _ => (1 : ℝ)) η ≤
       Real.exp (-(β * (ε ^ 2 / 4))) := by
-    have hint := integrable_blockIntegrand hβ B (measurable_const.indicator hBm) (C := 1)
+    have hint := integrable_blockIntegrand hβ B
+      (F := (blockBad B ε).indicator fun _ => (1 : ℝ)) (measurable_const.indicator hBm) (C := 1)
       (fun V => by by_cases h : V ∈ blockBad B ε <;> simp [h]) η
     calc blockNum β B ((blockBad B ε).indicator fun _ => (1 : ℝ)) η
         ≤ ∫ _W, Real.exp (-(β * (ε ^ 2 / 4))) ∂(haarConfig (Site := Site)) :=
