@@ -38,6 +38,7 @@ variable {L : ℕ} [NeZero L]
 
 /-! ## The constant observable -/
 
+omit [NeZero L] in
 theorem abs_one_le : ∀ _V : SConfig L, |(fun _ => (1 : ℝ)) _V| ≤ 1 := fun _ => by simp
 
 theorem mulOp_one (f : SliceHilbert L) :
@@ -161,6 +162,7 @@ def mulVecs (e : SliceHilbert L) : Set (SliceHilbert L) :=
 def vecsF (e : SliceHilbert L) : Set (SliceHilbert L) :=
   {x | ∃ (F : SConfig L → ℝ) (hF : Measurable F) (C : ℝ) (hC : ∀ V, |F V| ≤ C), x = vF e hF hC}
 
+omit [NeZero L] in
 theorem abs_indicator_le {s : Set (SConfig L)} :
     ∀ V, |s.indicator (fun _ => (1 : ℝ)) V| ≤ 1 := fun V => by
   by_cases hV : V ∈ s <;> simp [hV]
@@ -182,7 +184,7 @@ theorem orthogonal_mulVecs_eq_bot {e : SliceHilbert L}
     rw [← h0, ← integral_indicator hs]
     refine integral_congr_ae ?_
     filter_upwards [coeFn_mulOp (measurable_const.indicator hs) abs_indicator_le e] with a ha
-    rw [ha, RCLike.inner_apply', RCLike.inner_apply', map_mul, Complex.conj_ofReal]
+    rw [ha]
     by_cases has : a ∈ s <;> simp [has]
   have hz := (L2.integrable_inner (𝕜 := ℂ) e h).ae_eq_zero_of_forall_setIntegral_eq_zero
     (fun s hs _ => hset s hs)
@@ -221,7 +223,8 @@ theorem total_vF {e : SliceHilbert L} (he1 : ‖e‖ = 1)
     image_closure_subset_closure_image P.continuous ⟨w, h1, rfl⟩
   have h3 : P '' (Submodule.span ℂ (mulVecs e) : Set _) ⊆
       (Submodule.span ℂ (vecsF e) : Set _) := by
-    refine (Submodule.image_span_subset_span P (mulVecs e)).trans ?_
+    refine (Submodule.image_span_subset_span (P : SliceHilbert L →ₗ[ℂ] SliceHilbert L)
+      (mulVecs e)).trans ?_
     refine Submodule.span_mono ?_
     rintro _ ⟨x, ⟨F, hF, C, hC, rfl⟩, rfl⟩
     exact ⟨F, hF, C, hC, hP _⟩
@@ -247,7 +250,8 @@ theorem gap_of_cylinder_clustering {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert
   refine ⟨max K (‖vF e hF hC‖ ^ 2), fun n => ?_⟩
   have hqn : 0 ≤ (q * ‖transferOp (L := L) hβ‖) ^ n := pow_nonneg (mul_nonneg hq hlam0.le) n
   rcases n with _ | p
-  · simp only [pow_zero, mul_one, ContinuousLinearMap.one_apply]
+  · simp only [pow_zero, mul_one]
+    show RCLike.re (inner ℂ (vF e hF hC) (vF e hF hC)) ≤ max K (‖vF e hF hC‖ ^ 2)
     rw [inner_self_eq_norm_sq]
     exact le_max_right _ _
   · have h := hK p
