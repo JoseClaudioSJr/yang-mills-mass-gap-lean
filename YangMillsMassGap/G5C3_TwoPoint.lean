@@ -76,6 +76,7 @@ theorem kcomp_assoc {k₁ k₂ k₃ : SConfig L × SConfig L → ℝ} (h₁ : Me
         hsw.symm
     _ = ∫ c, k₁ (p.1, c) * (∫ d, k₂ (c, d) * k₃ (d, p.2) ∂(sHaar (L := L))) ∂(sHaar (L := L)) :=
         integral_congr_ae (Filter.Eventually.of_forall fun c => by
+          beta_reduce
           rw [← integral_const_mul]
           refine integral_congr_ae (Filter.Eventually.of_forall fun d => ?_)
           show k₁ (p.1, c) * k₂ (c, d) * k₃ (d, p.2) = k₁ (p.1, c) * (k₂ (c, d) * k₃ (d, p.2))
@@ -229,7 +230,7 @@ theorem integrable_mul_norm_sq {F : SConfig L → ℝ} (hF : Measurable F) {C : 
   refine Integrable.mono' ((integrable_norm_sq f).const_mul C)
     (hF.aestronglyMeasurable.mul (integrable_norm_sq f).aestronglyMeasurable)
     (Filter.Eventually.of_forall fun a => ?_)
-  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg _)]
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg ‖f a‖)]
   exact mul_le_mul_of_nonneg_right (hC a) (sq_nonneg _)
 
 theorem abs_integral_mul_norm_sq_le {F : SConfig L → ℝ} (hF : Measurable F) {C : ℝ}
@@ -241,7 +242,7 @@ theorem abs_integral_mul_norm_sq_le {F : SConfig L → ℝ} (hF : Measurable F) 
         integral_mono_of_nonneg (Filter.Eventually.of_forall fun a => abs_nonneg _)
           ((integrable_norm_sq f).const_mul C) (Filter.Eventually.of_forall fun a => by
             show |F a * ‖f a‖ ^ 2| ≤ C * ‖f a‖ ^ 2
-            rw [abs_mul, abs_of_nonneg (sq_nonneg _)]
+            rw [abs_mul, abs_of_nonneg (sq_nonneg ‖f a‖)]
             exact mul_le_mul_of_nonneg_right (hC a) (sq_nonneg _))
     _ = C := by rw [integral_const_mul, integral_norm_sq, hf1, one_pow, mul_one]
 
@@ -325,9 +326,11 @@ theorem wk_single {β : ℝ} (hβ : 0 ≤ β) {G : SConfig L → ℝ} (hG : Meas
 def twoW (F G : SConfig L → ℝ) (t : ℕ) : ZMod L → SConfig L → ℝ :=
   fun s => if s.val = 0 then F else if s.val = t then G else fun _ => 1
 
+omit [NeZero L] in
 theorem twoW_zero (F G : SConfig L → ℝ) (t : ℕ) : twoW F G t 0 = F := by
   simp [twoW]
 
+omit [NeZero L] in
 theorem val_natCast_lt {t : ℕ} (htL : t < L) : ((t : ZMod L)).val = t := by
   rw [ZMod.val_natCast, Nat.mod_eq_of_lt htL]
 
@@ -343,6 +346,7 @@ theorem twoW_other (F G : SConfig L → ℝ) {t : ℕ} {c : ZMod L} (hc0 : c ≠
   unfold twoW
   rw [if_neg h1, if_neg h2]
 
+omit [NeZero L] in
 theorem measurable_twoW {F G : SConfig L → ℝ} (hF : Measurable F) (hG : Measurable G) (t : ℕ)
     (s : ZMod L) : Measurable (twoW F G t s) := by
   unfold twoW
@@ -351,6 +355,7 @@ theorem measurable_twoW {F G : SConfig L → ℝ} (hF : Measurable F) (hG : Meas
   · exact hG
   · exact measurable_const
 
+omit [NeZero L] in
 theorem abs_twoW_le {F G : SConfig L → ℝ} {CF CG : ℝ} (hCF : ∀ V, |F V| ≤ CF)
     (hCG : ∀ V, |G V| ≤ CG) (t : ℕ) (s : ZMod L) (V : SConfig L) :
     |twoW F G t s V| ≤ CF + CG + 1 := by
@@ -380,6 +385,7 @@ theorem prod_twoW (F G : SConfig L → ℝ) {t : ℕ} (ht0 : t ≠ 0) (htL : t <
     (fun h => absurd (Finset.mem_univ _) h) (fun h => absurd (Finset.mem_univ _) h),
     twoW_zero, twoW_t F G ht0 htL]
 
+omit [NeZero L] in
 theorem tail_twoW (F G : SConfig (L + 1) → ℝ) (p : ℕ) :
     Fin.tail (twoW F G (p + 1)) = single1 G L p := by
   funext i
@@ -461,7 +467,7 @@ theorem twoInner_ae {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert L} (he1 : ‖e
   have hc : ((((‖transferOp (L := L) hβ‖ * ‖e a‖) ^ 2 : ℝ) : ℂ) *
       (‖transferOp (L := L) hβ‖ : ℂ) ^ (p + q) *
         ((∫ b, G b * ‖e b‖ ^ 2 ∂(sHaar (L := L)) : ℝ) : ℂ)) =
-      (((‖transferOp (L := L) hβ‖ ^ (p + q + 2) * (∫ b, G b * ‖e b‖ ^ 2 ∂(sHaar (L := L))) *
+      ((‖transferOp (L := L) hβ‖ ^ (p + q + 2) * (∫ b, G b * ‖e b‖ ^ 2 ∂(sHaar (L := L))) *
         ‖e a‖ ^ 2 : ℝ) : ℂ) := by
     push_cast
     ring
@@ -646,7 +652,7 @@ theorem two_point_bound (p q : ℕ) {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilber
             add_nonneg (mul_nonneg (pow_nonneg hlam0.le _) (pow_nonneg hmu0 _))
               (mul_nonneg (pow_nonneg hlam0.le _) (pow_nonneg hmu0 _))
           exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-            (add_le_add_right (mul_le_mul_of_nonneg_left hen hX) _) hCG0) hCF0
+            (by linarith [mul_le_mul_of_nonneg_left hen hX]) hCG0) hCF0
       _ = CF * CG * (lam ^ (p + 1) * mu ^ q + lam ^ (q + 1) * mu ^ p + mu ^ (p + q)) := by ring
   -- assembling
   obtain ⟨hZlo, hZhi⟩ := hZbd
