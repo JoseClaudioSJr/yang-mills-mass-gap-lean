@@ -615,3 +615,16 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.opTrace
 #print axioms YangMillsMassGap.G5C2.opTrace_transferOp_pow
 #print axioms YangMillsMassGap.G5C2.partition_eq_opTrace
+#print axioms YangMillsMassGap.G5C2.negOneSU2
+#print axioms YangMillsMassGap.G5C2.reTr_neg_mul
+#print axioms YangMillsMassGap.G5C2.reTr_one
+#print axioms YangMillsMassGap.G5C2.integral_reTr_haar
+#print axioms YangMillsMassGap.G5C2.e0
+#print axioms YangMillsMassGap.G5C2.phiC
+#print axioms YangMillsMassGap.G5C2.inner_toL2
+#print axioms YangMillsMassGap.G5C2.inner_one_phi
+#print axioms YangMillsMassGap.G5C2.toL2_one_ne_zero
+#print axioms YangMillsMassGap.G5C2.toL2_phi_ne_zero
+#print axioms YangMillsMassGap.G5C2.slice_exists_two_orthogonal
+#print axioms YangMillsMassGap.G5C2.exists_orth_ne_zero
+#print axioms YangMillsMassGap.G5C2.transferOp_spectral_gap_nonvacuous

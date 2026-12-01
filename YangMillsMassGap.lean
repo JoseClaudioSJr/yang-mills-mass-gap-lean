@@ -54,6 +54,7 @@ import YangMillsMassGap.G5C2_Trace
 import YangMillsMassGap.G5C2_Mul
 import YangMillsMassGap.G5C2_Gauge
 import YangMillsMassGap.G5C2_HS
+import YangMillsMassGap.G5C2_Orth
 import YangMillsMassGap.G5C_Boundary
 import YangMillsMassGap.G5C_RPCore
 import YangMillsMassGap.G5C_Doubling
