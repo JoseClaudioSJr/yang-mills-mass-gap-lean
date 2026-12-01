@@ -840,3 +840,16 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.holonomy_sub_one
 #print axioms YangMillsMassGap.G6.abs_plaq_quad_le
 #print axioms YangMillsMassGap.G6.abs_wilsonAction_sub_quad_le
+#print axioms YangMillsMassGap.G6.fro2_eq_re_trace
+#print axioms YangMillsMassGap.G6.norm_eq_sqrt_fro2
+#print axioms YangMillsMassGap.G6.norm_star_mul_of_unitary
+#print axioms YangMillsMassGap.G6.norm_mul_star_of_unitary
+#print axioms YangMillsMassGap.G6.SU2_unitary
+#print axioms YangMillsMassGap.G6.norm_conj_sub_one
+#print axioms YangMillsMassGap.G6.shift_comm'
+#print axioms YangMillsMassGap.G6.boxHol_gauge
+#print axioms YangMillsMassGap.G6.norm_boxHol_gauge
+#print axioms YangMillsMassGap.G6.vsum_update_pred
+#print axioms YangMillsMassGap.G6.shift_update_pred
+#print axioms YangMillsMassGap.G6.link_dev_le
+#print axioms YangMillsMassGap.G6.box_link_dev_le
