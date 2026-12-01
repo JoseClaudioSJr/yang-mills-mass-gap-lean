@@ -156,7 +156,7 @@ theorem plaqSum_slices (U : GaugeConfig (Torus4D L)) :
     Fintype.sum_prod_type, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun t _ => ?_
   unfold sAction tAction
-  congr 1
+  refine congrArg₂ (· + ·) ?_ ?_
   · refine Finset.sum_congr rfl fun q _ => ?_
     obtain ⟨y, ⟨⟨k, l⟩, hkl⟩⟩ := q
     show plaqTerm U ⟨site t y, k.succ, l.succ, Fin.succ_lt_succ_iff.mpr hkl⟩ =
@@ -231,21 +231,28 @@ def sliceWeight (β : ℝ) (z : (ZMod L → SConfig L) × (ZMod L → TConfig L)
   Real.exp (-(β * ∑ t, (sAction (z.1 t) + tAction (z.1 t) (z.1 (t + 1)) (z.2 t))))
 
 theorem continuous_sliceWeight (β : ℝ) : Continuous (sliceWeight (L := L) β) := by
-  unfold sliceWeight
-  refine Real.continuous_exp.comp (continuous_const.mul ?_).neg
-  refine continuous_finsetSum _ fun t _ => ?_
-  have hV : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.1 t :=
-    (continuous_apply t).comp continuous_fst
-  have hV' : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.1 (t + 1) :=
-    (continuous_apply (t + 1)).comp continuous_fst
-  have hW : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.2 t :=
-    (continuous_apply t).comp continuous_snd
-  have hS : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => sAction (z.1 t) :=
-    continuous_sAction.comp hV
-  have hT : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
-      tAction (z.1 t) (z.1 (t + 1)) (z.2 t) :=
-    continuous_tAction_full.comp ((hV.prodMk hV').prodMk hW)
-  exact hS.add hT
+  have hterm : ∀ t : ZMod L, Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
+      sAction (z.1 t) + tAction (z.1 t) (z.1 (t + 1)) (z.2 t) := by
+    intro t
+    have hV : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.1 t :=
+      (continuous_apply t).comp continuous_fst
+    have hV' : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.1 (t + 1) :=
+      (continuous_apply (t + 1)).comp continuous_fst
+    have hW : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.2 t :=
+      (continuous_apply t).comp continuous_snd
+    have hS : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => sAction (z.1 t) :=
+      continuous_sAction.comp hV
+    have hT : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
+        tAction (z.1 t) (z.1 (t + 1)) (z.2 t) :=
+      continuous_tAction_full.comp ((hV.prodMk hV').prodMk hW)
+    exact hS.add hT
+  have hsum : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
+      ∑ t, (sAction (z.1 t) + tAction (z.1 t) (z.1 (t + 1)) (z.2 t)) :=
+    continuous_finsetSum _ fun t _ => hterm t
+  have h : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
+      Real.exp (-(β * ∑ t, (sAction (z.1 t) + tAction (z.1 t) (z.1 (t + 1)) (z.2 t)))) :=
+    Real.continuous_exp.comp (continuous_const.mul hsum).neg
+  exact h
 
 theorem boltz_eq_sliceWeight (β : ℝ) (U : GaugeConfig (Torus4D L)) :
     boltz β U = sliceWeight β (slices U) := by
