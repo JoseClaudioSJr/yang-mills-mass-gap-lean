@@ -145,6 +145,7 @@ theorem wilsonAction_trans (β : ℝ) (a : Torus4D L) (U : GaugeConfig (Torus4D 
   exact congrArg (β * ·)
     (Fintype.sum_equiv (transPlaqEquiv a) _ (fun p => plaqTerm U p) fun _ => rfl)
 
+omit [NeZero L] in
 theorem measurable_transConfig (a : Torus4D L) :
     Measurable (transConfig (L := L) a) :=
   measurable_relabel (transLink a)
@@ -318,6 +319,7 @@ theorem wilsonAction_dirPerm (β : ℝ) (σ : Equiv.Perm (Fin 4)) (U : GaugeConf
   unfold wilsonAction
   rw [sum_plaqTerm_eq_half_sumNe, sum_plaqTerm_eq_half_sumNe, sumNe_dirPerm]
 
+omit [NeZero L] in
 theorem measurable_dirPermConfig (σ : Equiv.Perm (Fin 4)) :
     Measurable (dirPermConfig (L := L) σ) :=
   measurable_relabel (permLink σ)
