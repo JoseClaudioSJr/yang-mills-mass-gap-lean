@@ -251,6 +251,7 @@ theorem mul_mem_sepSet {x y : C(SConfig L × SConfig L, ℝ)} (hx : x ∈ sepSet
     show a p.1 * b p.2 * (a' p.1 * b' p.2) = a p.1 * a' p.1 * (b p.2 * b' p.2)
     ring⟩
 
+omit [NeZero L] in
 theorem mul_mem_span_sepSet {x y : C(SConfig L × SConfig L, ℝ)}
     (hx : x ∈ Submodule.span ℝ (sepSet (L := L))) (hy : y ∈ Submodule.span ℝ (sepSet (L := L))) :
     x * y ∈ Submodule.span ℝ (sepSet (L := L)) := by
@@ -374,10 +375,10 @@ theorem isCompactOperator_kOpC_of_mem {k : C(SConfig L × SConfig L, ℝ)}
     rw [kOpC_zero]
     exact isCompactOperator_zero
   | add x y _ _ hx hy =>
-    rw [kOpC_add, ContinuousLinearMap.coe_add']
+    rw [kOpC_add, FunLike.coe_add]
     exact hx.add hy
   | smul c x _ hx =>
-    rw [kOpC_smul, ContinuousLinearMap.coe_smul']
+    rw [kOpC_smul, FunLike.coe_smul]
     exact hx.smul (c : ℂ)
 
 /-! ## Continuity of the transfer kernel and compactness of `T` -/
