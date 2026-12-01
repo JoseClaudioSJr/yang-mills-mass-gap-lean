@@ -907,3 +907,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.sum_plaqTerm_eq_half_sumNe
 #print axioms YangMillsMassGap.G6.wilsonAction_dirPerm
 #print axioms YangMillsMassGap.G6.ymMeasure_dirPerm
+#print axioms YangMillsMassGap.G6.ymMeasure_reflConfig
+#print axioms YangMillsMassGap.G6.rp_conj
+#print axioms YangMillsMassGap.G6.ymMeasure_frame
+#print axioms YangMillsMassGap.G6.isPosLink_frame_iff
+#print axioms YangMillsMassGap.G6.reflAt_reflAt
+#print axioms YangMillsMassGap.G6.ymMeasure_reflAt
+#print axioms YangMillsMassGap.G6.reflection_positivity_at
