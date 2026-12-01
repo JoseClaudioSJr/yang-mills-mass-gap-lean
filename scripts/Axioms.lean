@@ -900,3 +900,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.Zblock_ge
 #print axioms YangMillsMassGap.G6.block_bad_le
 #print axioms YangMillsMassGap.G6.block_bad_le'
+#print axioms YangMillsMassGap.G6.haarConfig_map_relabel
+#print axioms YangMillsMassGap.G6.ymMeasure_map_of_invariant
+#print axioms YangMillsMassGap.G6.wilsonAction_trans
+#print axioms YangMillsMassGap.G6.ymMeasure_trans
+#print axioms YangMillsMassGap.G6.sum_plaqTerm_eq_half_sumNe
+#print axioms YangMillsMassGap.G6.wilsonAction_dirPerm
+#print axioms YangMillsMassGap.G6.ymMeasure_dirPerm
