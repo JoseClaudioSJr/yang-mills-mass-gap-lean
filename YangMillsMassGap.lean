@@ -45,6 +45,7 @@ import YangMillsMassGap.G5C_Locality
 import YangMillsMassGap.G5C2_Transfer
 import YangMillsMassGap.G5C2_Positivity
 import YangMillsMassGap.G5C2_Operator
+import YangMillsMassGap.G5C2_Partition
 import YangMillsMassGap.G5C_Boundary
 import YangMillsMassGap.G5C_RPCore
 import YangMillsMassGap.G5C_Doubling
