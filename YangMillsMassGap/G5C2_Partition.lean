@@ -110,7 +110,8 @@ theorem dir2_ne_zero (p : Plaquette (Torus4D L)) : p.dir2 ≠ 0 :=
 def plaqSplit : Plaquette (Torus4D L) ≃ (ZMod L × SPlaq L) ⊕ (ZMod L × SLink L) where
   toFun p := if h0 : p.dir1 = 0 then .inr (p.site 0, (Fin.tail p.site, p.dir2.pred (dir2_ne_zero p)))
     else .inl (p.site 0, (Fin.tail p.site,
-      ⟨(p.dir1.pred h0, p.dir2.pred (dir2_ne_zero p)), Fin.pred_lt_pred_iff.mpr p.h_lt⟩))
+      ⟨(p.dir1.pred h0, p.dir2.pred (dir2_ne_zero p)),
+        show p.dir1.pred h0 < p.dir2.pred (dir2_ne_zero p) from Fin.pred_lt_pred_iff.mpr p.h_lt⟩))
   invFun s := Sum.elim
     (fun a => ⟨site a.1 a.2.1, a.2.2.1.1.succ, a.2.2.1.2.succ, Fin.succ_lt_succ_iff.mpr a.2.2.2⟩)
     (fun b => ⟨site b.1 b.2.1, 0, b.2.2.succ, Fin.succ_pos _⟩) s
@@ -176,6 +177,7 @@ theorem plaqSum_slices (U : GaugeConfig (Torus4D L)) :
 def slices (U : GaugeConfig (Torus4D L)) : (ZMod L → SConfig L) × (ZMod L → TConfig L) :=
   (sliceV U, sliceW U)
 
+omit [NeZero L] in
 theorem measurable_slices : Measurable (slices (L := L)) := by
   show Measurable fun U : GaugeConfig (Torus4D L) =>
     ((fun t e => U ⟨site t e.1, e.2.succ⟩ : ZMod L → SConfig L),
@@ -238,8 +240,12 @@ theorem continuous_sliceWeight (β : ℝ) : Continuous (sliceWeight (L := L) β)
     (continuous_apply (t + 1)).comp continuous_fst
   have hW : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => z.2 t :=
     (continuous_apply t).comp continuous_snd
-  exact (continuous_sAction.comp hV).add
-    (continuous_tAction_full.comp ((hV.prodMk hV').prodMk hW))
+  have hS : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) => sAction (z.1 t) :=
+    continuous_sAction.comp hV
+  have hT : Continuous fun z : (ZMod L → SConfig L) × (ZMod L → TConfig L) =>
+      tAction (z.1 t) (z.1 (t + 1)) (z.2 t) :=
+    continuous_tAction_full.comp ((hV.prodMk hV').prodMk hW)
+  exact hS.add hT
 
 theorem boltz_eq_sliceWeight (β : ℝ) (U : GaugeConfig (Torus4D L)) :
     boltz β U = sliceWeight β (slices U) := by
