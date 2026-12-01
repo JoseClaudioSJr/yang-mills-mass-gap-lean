@@ -880,3 +880,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.wilsonAction_ge_of_bad
 #print axioms YangMillsMassGap.G6.wilsonAction_le_of_good
 #print axioms YangMillsMassGap.G6.ym_bad_le
+#print axioms YangMillsMassGap.G6.wilsonAction_splice
+#print axioms YangMillsMassGap.G6.blockEnergy_congr
+#print axioms YangMillsMassGap.G6.haarConfig_resample_block
+#print axioms YangMillsMassGap.G6.integral_resample_block
+#print axioms YangMillsMassGap.G6.Zblock_bounds
+#print axioms YangMillsMassGap.G6.blockDensity_bounds
+#print axioms YangMillsMassGap.G6.dlr_block
+#print axioms YangMillsMassGap.G6.dlr_block_mul
+#print axioms YangMillsMassGap.G6.isProbabilityMeasure_blockLaw
+#print axioms YangMillsMassGap.G6.blockExp_eq_integral_blockLaw
+#print axioms YangMillsMassGap.G6.blockLaw_congr
