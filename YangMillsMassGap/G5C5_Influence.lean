@@ -253,7 +253,8 @@ theorem influence_bound {β : ℝ} (hβ : 0 ≤ β) {ℓ ℓ' : Link Site} {U V 
     (hφ0 : ∀ g, 0 ≤ φ g) (hφ1 : ∀ g, φ g ≤ 1) :
     |∫ g, φ g ∂condLaw β ℓ U - ∫ g, φ g ∂condLaw β ℓ V| ≤
       (Real.exp (4 * β * (sharedPlaqs ℓ ℓ').card) - 1) / 2 := by
-  have h := abs_integral_condLaw_sub_le_half hβ (abs_localEnergy_sub_le hβ (ℓ := ℓ) hUV) hφ hφ0 hφ1
+  have h := abs_integral_condLaw_sub_le_half hβ (abs_localEnergy_sub_le hβ (ℓ := ℓ) hUV)
+    hφ hφ0 hφ1
   have h4 : 2 * (2 * β * ((sharedPlaqs ℓ ℓ').card : ℝ)) =
       4 * β * (sharedPlaqs ℓ ℓ').card := by ring
   rwa [h4] at h
