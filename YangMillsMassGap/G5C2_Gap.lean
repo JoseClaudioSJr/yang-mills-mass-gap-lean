@@ -303,12 +303,13 @@ theorem kmin_integral_le {β : ℝ} (hβ : 0 ≤ β) {g : SliceHilbert L}
     (hpos : ∀ᵐ V ∂(sHaar (L := L)), 0 ≤ (g V).re) (V : SConfig L) :
     kmin (L := L) β * ∫ V', (g V').re ∂(sHaar (L := L)) ≤ (applyFun β g V).re := by
   rw [re_applyFun hβ g V, ← integral_const_mul]
-  refine integral_mono_ae ((integrable_slice g).re.const_mul _)
-    ((integrable_kernel_mul hβ V g).re) ?_
+  have hi : Integrable (fun V' => kernel β V V' * (g V').re) (sHaar (L := L)) :=
+    (integrable_kernel_mul hβ V g).re.congr (Filter.Eventually.of_forall fun V' => by
+      simp only [RCLike.re_to_complex, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+        zero_mul, sub_zero])
+  refine integral_mono_ae ((integrable_slice g).re.const_mul _) hi ?_
   filter_upwards [hpos] with V' hV'
-  show kmin (L := L) β * (g V').re ≤ RCLike.re ((kernel β V V' : ℂ) * g V')
-  simp only [RCLike.re_to_complex, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    zero_mul, sub_zero]
+  show kmin (L := L) β * (g V').re ≤ kernel β V V' * (g V').re
   exact mul_le_mul_of_nonneg_right (kmin_le_kernel hβ V V') hV'
 
 /-- **`T ≠ 0`**: `re (T 1)(V) ≥ k_min > 0`. -/
@@ -495,7 +496,7 @@ theorem exists_pos_eigen {β : ℝ} (hβ : 0 ≤ β) :
     ∃ e : SliceHilbert L, ‖e‖ = 1 ∧ transferOp hβ e = (‖transferOp (L := L) hβ‖ : ℂ) • e ∧
       ∀ᵐ V ∂(sHaar (L := L)), 0 < (e V).re ∧ (e V).im = 0 := by
   obtain ⟨v, hv0, hv⟩ := exists_eigenvector_norm (transferOp_isCompactOperator hβ)
-    (transferOp_isPositive hβ) (transferOp_ne_zero hβ)
+    (transferOp_isPositive (L := L) hβ) (transferOp_ne_zero (L := L) hβ)
   obtain ⟨g, hg0, hgim, hg⟩ : ∃ g : SliceHilbert L, g ≠ 0 ∧
       (∀ᵐ V ∂(sHaar (L := L)), (g V).im = 0) ∧
         transferOp hβ g = (‖transferOp (L := L) hβ‖ : ℂ) • g := by
@@ -684,7 +685,7 @@ theorem transferOp_spectral_gap {β : ℝ} (hβ : 0 ≤ β) :
           ∀ f : SliceHilbert L, inner ℂ e f = 0 →
             RCLike.re (inner ℂ (transferOp hβ f) f) ≤ lam1 * ‖f‖ ^ 2 := by
   have hlam : 0 < ‖transferOp (L := L) hβ‖ := norm_pos_iff.2 (transferOp_ne_zero hβ)
-  obtain ⟨e, he1, he, hepos⟩ := exists_pos_eigen hβ
+  obtain ⟨e, he1, he, hepos⟩ := exists_pos_eigen (L := L) hβ
   refine ⟨hlam, e, he1, he, hepos, ‖deflate hβ e‖, norm_nonneg _,
     deflate_norm_lt hβ he1 he hepos, fun f hf => ?_⟩
   have h1 : deflate hβ e f = transferOp hβ f := by
@@ -700,7 +701,7 @@ theorem transferOp_top_eigen_simple {β : ℝ} (hβ : 0 ≤ β) :
     ∃ e : SliceHilbert L, ‖e‖ = 1 ∧ (∀ᵐ V ∂(sHaar (L := L)), 0 < (e V).re ∧ (e V).im = 0) ∧
       ∀ f : SliceHilbert L, transferOp hβ f = (‖transferOp (L := L) hβ‖ : ℂ) • f →
         f = inner ℂ e f • e := by
-  obtain ⟨-, e, he1, he, hepos, lam1, -, hlt, hbd⟩ := transferOp_spectral_gap hβ
+  obtain ⟨-, e, he1, he, hepos, lam1, -, hlt, hbd⟩ := transferOp_spectral_gap (L := L) hβ
   refine ⟨e, he1, hepos, fun f hf => ?_⟩
   obtain ⟨g, hg⟩ : ∃ g : SliceHilbert L, g = f - inner ℂ e f • e := ⟨_, rfl⟩
   have hTg : transferOp hβ g = (‖transferOp (L := L) hβ‖ : ℂ) • g := by
