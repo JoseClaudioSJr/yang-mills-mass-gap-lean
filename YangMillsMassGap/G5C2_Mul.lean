@@ -80,11 +80,13 @@ theorem coeFn_mulOp {h : SConfig L → ℝ} (hh : Measurable h) {C : ℝ} (hC : 
 
 /-! ## `T_k ∘ M_h` -/
 
+omit [NeZero L] in
 theorem measurable_kmul {k : SConfig L × SConfig L → ℝ} (hk : Measurable k)
     {h : SConfig L → ℝ} (hh : Measurable h) :
     Measurable fun p : SConfig L × SConfig L => k p * h p.2 :=
   hk.mul (hh.comp measurable_snd)
 
+omit [NeZero L] in
 theorem abs_kmul_le {k : SConfig L × SConfig L → ℝ} {C : ℝ} (hC : ∀ p, |k p| ≤ C)
     {h : SConfig L → ℝ} {D : ℝ} (hD : ∀ V, |h V| ≤ D) (p : SConfig L × SConfig L) :
     |k p * h p.2| ≤ C * D := by
