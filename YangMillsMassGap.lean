@@ -63,3 +63,4 @@ import YangMillsMassGap.G5C4_GapCriterion
 import YangMillsMassGap.G5C3_Ground
 import YangMillsMassGap.G5C3_TwoPoint
 import YangMillsMassGap.G5C4_Cylinder
+import YangMillsMassGap.G5C4_CylTrace

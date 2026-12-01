@@ -664,3 +664,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C4.cyl_partition_eq_cyclic
 #print axioms YangMillsMassGap.G5C4.cyl_ym_integral_slices
 #print axioms YangMillsMassGap.G5C4.cyl_ym_integral_prod_slices
+#print axioms YangMillsMassGap.G5C4.cyl_partition_eq_trace
+#print axioms YangMillsMassGap.G5C4.cyl_partition_eq_opTrace
+#print axioms YangMillsMassGap.G5C4.cyl_ym_integral_prod_slices_trace
+#print axioms YangMillsMassGap.G5C4.prod_cTwoW
+#print axioms YangMillsMassGap.G5C4.tail_cTwoW
+#print axioms YangMillsMassGap.G5C4.cyl_two_point
