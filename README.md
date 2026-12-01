@@ -11,6 +11,18 @@ future proof would plug into, and keeps a strict record of what is proved.
 
 ## Status
 
+**G5 (SU(2) lattice gauge theory) — concluded and formalized on `main`** (merge of PR #3, 2026-12-01). The
+chain G5-A → G5-C5 proves, for the SU(2) Wilson action at strong coupling `0 ≤ β ≤ 1/100`, that the
+transfer operator `T_L` of the spatial torus `(ℤ/L)^3` satisfies `λ₁(L) ≤ 0.99 λ₀(L)` for **every**
+`L ≥ 1` (`G5C5.strong_coupling_uniform_gap`; lattice gap `≥ log(100/99) ≈ 0.01`, uniform in the
+spatial volume). CI: 824 theorems audited, standard axioms only. The passage from correlation decay to
+the spectral statement (`cylConn_abs_le` → `gap_of_torus_clustering`) was reviewed independently from
+the code (record on PR #3); an independent internal audit of `cyl_row_sum_le` and `cov_bound` is still
+pending. **This is not a solution of the Clay problem**: lattice units only, strong coupling only (the
+continuum needs `β → ∞`), SU(2) only, finite spatial volume, no infinite-volume or continuum limit, and
+no physical mass gap. The rows tagged "branch `g5c3-finite-decay`/`g5c4-strong-coupling`/
+`g5c5-strong-coupling`" below are now part of `main`.
+
 | Result | Statement | Status |
 |---|---|---|
 | `Spectral.projection_eq_zero_iff` | `P(A) = 0 ↔ ∀ ψ, μ_ψ(A) = 0` | proved |
