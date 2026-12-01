@@ -56,10 +56,14 @@ theorem norm_perp_le {e : SliceHilbert L} (he1 : ‖e‖ = 1) (f : SliceHilbert 
     rw [inner_smul_left, inner_perp he1, mul_zero]
   have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h0
   rw [← self_eq_add_perp] at hp
-  refine le_of_mul_self_le_mul_self (norm_nonneg f) ?_
+  refine (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg f)).2 ?_
   rw [hp]
   exact le_add_of_nonneg_left (mul_self_nonneg _)
 
+
+/-- `(A * B) x = A (B x)`. -/
+theorem clm_mul_apply (A B : SliceHilbert L →L[ℂ] SliceHilbert L) (x : SliceHilbert L) :
+    (A * B) x = A (B x) := rfl
 
 /-! ## An abstract estimate -/
 
@@ -115,11 +119,11 @@ theorem deflate_apply_of_orth {β : ℝ} (hβ : 0 ≤ β) {e f : SliceHilbert L}
 
 theorem pow_apply_succ {β : ℝ} (hβ : 0 ≤ β) (m : ℕ) (f : SliceHilbert L) :
     ((transferOp hβ) ^ (m + 1)) f = transferOp hβ (((transferOp hβ) ^ m) f) := by
-  rw [pow_succ', ContinuousLinearMap.mul_apply]
+  rw [pow_succ', clm_mul_apply]
 
 theorem pow_apply_succ' {β : ℝ} (hβ : 0 ≤ β) (m : ℕ) (f : SliceHilbert L) :
     ((transferOp hβ) ^ (m + 1)) f = ((transferOp hβ) ^ m) (transferOp hβ f) := by
-  rw [pow_succ, ContinuousLinearMap.mul_apply]
+  rw [pow_succ, clm_mul_apply]
 
 /-- **On `e^⊥`, `T^m` stays in `e^⊥` and contracts by `λ₁^m`.** -/
 theorem pow_orth_bound {β : ℝ} (hβ : 0 ≤ β) {e : SliceHilbert L}
@@ -182,11 +186,11 @@ theorem inner_pow_symm {β : ℝ} (hβ : 0 ≤ β) : ∀ (k : ℕ) (x y : SliceH
 theorem re_inner_pow_nonneg {β : ℝ} (hβ : 0 ≤ β) (g : SliceHilbert L) (m : ℕ) :
     0 ≤ RCLike.re (inner ℂ g (((transferOp hβ) ^ m) g)) := by
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' m
-  · rw [two_mul, pow_add, ContinuousLinearMap.mul_apply, ← inner_pow_symm hβ k g]
+  · rw [two_mul, pow_add, clm_mul_apply, ← inner_pow_symm hβ k g]
     exact inner_self_nonneg
   · have h : ((transferOp hβ) ^ (2 * k + 1)) g =
         ((transferOp hβ) ^ k) (transferOp hβ (((transferOp hβ) ^ k) g)) := by
-      rw [show 2 * k + 1 = k + (k + 1) by ring, pow_add, ContinuousLinearMap.mul_apply,
+      rw [show 2 * k + 1 = k + (k + 1) by ring, pow_add, clm_mul_apply,
         pow_apply_succ hβ k g]
     rw [h, ← inner_pow_symm hβ k g, ← inner_conj_symm, RCLike.conj_re]
     exact re_inner_transferOp_nonneg hβ _
