@@ -395,3 +395,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.kernel_form_eq
 #print axioms YangMillsMassGap.G5C2.doubled_form_nonneg
 #print axioms YangMillsMassGap.G5C2.kernel_form_nonneg
+#print axioms YangMillsMassGap.G5C2.integral_exp_inner_nonneg_of_integrable
+#print axioms YangMillsMassGap.G5C2.integral_exp_frob_nonneg_of_integrable
+#print axioms YangMillsMassGap.G5C2.integrable_qIntegrand_of_integrable
+#print axioms YangMillsMassGap.G5C2.doubled_form_nonneg_of_integrable
+#print axioms YangMillsMassGap.G5C2.kernel_form_nonneg_of_integrable

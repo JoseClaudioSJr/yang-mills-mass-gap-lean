@@ -208,14 +208,14 @@ theorem qIntegrand_shuffle (β : ℝ) (f : SConfig L → ℝ)
   ring
 
 /-- `∫∫ f K_β f = e^{−β|E|} ∫∫ G(V, a) G(V', b) exp((β/2) Σ_e Re tr(X_e(V, a) X_e(V', b)ᴴ))`. -/
-theorem kernel_form_eq {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
-    {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
+theorem kernel_form_eq {β : ℝ} (f : SConfig L → ℝ)
+    (hint : Integrable (qIntegrand (L := L) β f)
+      (((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar))) :
     ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) =
       Real.exp (-(β * Fintype.card (SLink L))) *
         ∫ z, gWeight β f z.1 * gWeight β f z.2 * Real.exp (β / 2 * ∑ e : SLink L,
           frob (slX e z.1.1 z.1.2 : Matrix (Fin 2) (Fin 2) ℂ) (slX e z.2.1 z.2.2))
           ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
-  have hint := integrable_qIntegrand hβ f hf hC
   have hsh := measurePreserving_shuffle (sHaar (L := L)) (tHaar (L := L))
   have h1 : ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) =
       ∫ q, qIntegrand β f q
@@ -265,7 +265,7 @@ theorem doubled_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) 
 theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
     {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
     0 ≤ ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) := by
-  rw [kernel_form_eq hβ f hf hC]
+  rw [kernel_form_eq f (integrable_qIntegrand hβ f hf hC)]
   exact mul_nonneg (Real.exp_pos _).le (doubled_form_nonneg hβ f hf hC)
 
 end YangMillsMassGap.G5C2
