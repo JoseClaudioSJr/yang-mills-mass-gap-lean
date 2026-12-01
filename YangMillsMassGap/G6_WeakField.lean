@@ -33,7 +33,7 @@ open YangMillsMassGap.G5A YangMillsMassGap.G5B
 def fro2 (M : Matrix (Fin 2) (Fin 2) ℂ) : ℝ := ∑ i, ∑ j, Complex.normSq (M i j)
 
 theorem fro2_nonneg (M : Matrix (Fin 2) (Fin 2) ℂ) : 0 ≤ fro2 M :=
-  Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => Complex.normSq_nonneg _
+  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _
 
 /-- **`‖U − 1‖²_F = 4 − 2 Re tr U`** for a 2×2 unitary matrix. -/
 theorem fro2_sub_one_of_unitary {U : Matrix (Fin 2) (Fin 2) ℂ}
