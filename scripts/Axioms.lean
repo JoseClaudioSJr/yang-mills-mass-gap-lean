@@ -392,4 +392,6 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.integrable_qIntegrand
 #print axioms YangMillsMassGap.G5C2.gWeight
 #print axioms YangMillsMassGap.G5C2.qIntegrand_shuffle
+#print axioms YangMillsMassGap.G5C2.kernel_form_eq
+#print axioms YangMillsMassGap.G5C2.doubled_form_nonneg
 #print axioms YangMillsMassGap.G5C2.kernel_form_nonneg

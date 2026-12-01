@@ -207,11 +207,14 @@ theorem qIntegrand_shuffle (β : ℝ) (f : SConfig L → ℝ)
   rw [tAction_doubled z.1 z.2, exp_rearr]
   ring
 
-/-- **Positivity of the transfer kernel**: for `β ≥ 0` and every bounded measurable real `f`,
-`∫∫ f(V) K_β(V, V') f(V') dV dV' ≥ 0`. -/
-theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
+/-- `∫∫ f K_β f = e^{−β|E|} ∫∫ G(V, a) G(V', b) exp((β/2) Σ_e Re tr(X_e(V, a) X_e(V', b)ᴴ))`. -/
+theorem kernel_form_eq {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
     {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
-    0 ≤ ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) := by
+    ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) =
+      Real.exp (-(β * Fintype.card (SLink L))) *
+        ∫ z, gWeight β f z.1 * gWeight β f z.2 * Real.exp (β / 2 * ∑ e : SLink L,
+          frob (slX e z.1.1 z.1.2 : Matrix (Fin 2) (Fin 2) ℂ) (slX e z.2.1 z.2.2))
+          ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
   have hint := integrable_qIntegrand hβ f hf hC
   have hsh := measurePreserving_shuffle (sHaar (L := L)) (tHaar (L := L))
   have h1 : ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) =
@@ -219,20 +222,23 @@ theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (
         ∂(((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) := by
     rw [integral_prod _ hint]
     exact integral_congr_ae (Filter.Eventually.of_forall fun p => kernel_mul_eq β f p)
-  have h2 : ∫ q, qIntegrand β f q
-        ∂(((sHaar (L := L)).prod sHaar).prod ((tHaar (L := L)).prod tHaar)) =
-      ∫ z, qIntegrand β f (shuffle z)
-        ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
-    have hm : AEStronglyMeasurable (qIntegrand (L := L) β f)
-        ((((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)).map shuffle) := by
-      rw [hsh.map_eq]
-      exact hint.aestronglyMeasurable
-    rw [← integral_map hsh.measurable.aemeasurable hm, hsh.map_eq]
-  rw [h1, h2, integral_congr_ae (Filter.Eventually.of_forall (qIntegrand_shuffle β f)),
-    integral_const_mul]
-  refine mul_nonneg (Real.exp_pos _).le ?_
-  have hGm : Measurable (gWeight (L := L) β f) :=
-    (hf.comp measurable_fst).mul (Real.continuous_exp.comp
+  have hm : AEStronglyMeasurable (qIntegrand (L := L) β f)
+      ((((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)).map shuffle) := by
+    rw [hsh.map_eq]
+    exact hint.aestronglyMeasurable
+  have h2 := integral_map hsh.measurable.aemeasurable hm
+  rw [hsh.map_eq] at h2
+  rw [h1, h2, ← integral_const_mul]
+  exact integral_congr_ae (Filter.Eventually.of_forall (qIntegrand_shuffle β f))
+
+theorem doubled_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
+    {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
+    0 ≤ ∫ z, gWeight β f z.1 * gWeight β f z.2 * Real.exp (β / 2 * ∑ e : SLink L,
+          frob (slX e z.1.1 z.1.2 : Matrix (Fin 2) (Fin 2) ℂ) (slX e z.2.1 z.2.2))
+          ∂(((sHaar (L := L)).prod tHaar).prod ((sHaar (L := L)).prod tHaar)) := by
+  have hGm : Measurable (gWeight (L := L) β f) := by
+    show Measurable fun p : SConfig L × TConfig L => f p.1 * Real.exp (-(β / 2) * sAction p.1)
+    exact (hf.comp measurable_fst).mul (Real.continuous_exp.comp
       (continuous_const.mul (continuous_sAction.comp continuous_fst))).measurable
   have hGC : ∀ p, |gWeight (L := L) β f p| ≤ C := by
     intro p
@@ -250,7 +256,16 @@ theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (
       unfold slX
       fun_prop
     exact h.measurable
-  exact integral_exp_frob_nonneg _ Finset.univ (fun e p => slX e p.1 p.2) hX
-    (div_nonneg hβ zero_le_two) (gWeight β f) hGm hGC
+  have key := integral_exp_frob_nonneg ((sHaar (L := L)).prod tHaar) Finset.univ
+    (fun e p => slX e p.1 p.2) hX (div_nonneg hβ zero_le_two) (gWeight β f) hGm hGC
+  exact key
+
+/-- **Positivity of the transfer kernel**: for `β ≥ 0` and every bounded measurable real `f`,
+`∫∫ f(V) K_β(V, V') f(V') dV dV' ≥ 0`. -/
+theorem kernel_form_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : SConfig L → ℝ) (hf : Measurable f)
+    {C : ℝ} (hC : ∀ V, |f V| ≤ C) :
+    0 ≤ ∫ p, f p.1 * kernel β p.1 p.2 * f p.2 ∂((sHaar (L := L)).prod sHaar) := by
+  rw [kernel_form_eq hβ f hf hC]
+  exact mul_nonneg (Real.exp_pos _).le (doubled_form_nonneg hβ f hf hC)
 
 end YangMillsMassGap.G5C2
