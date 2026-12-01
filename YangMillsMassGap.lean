@@ -10,6 +10,7 @@ import YangMillsMassGap.RGMarginalTransfer
 import YangMillsMassGap.ReflectionPositivity
 import YangMillsMassGap.LatticeToContinuum
 import YangMillsMassGap.DobrushinInfluence
+import YangMillsMassGap.StrongCouplingDobrushin
 import YangMillsMassGap.RGCorrelationRatio
 import YangMillsMassGap.BlockDrift
 import YangMillsMassGap.GibbsSpecification
