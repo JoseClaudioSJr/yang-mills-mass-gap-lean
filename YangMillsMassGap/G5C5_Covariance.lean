@@ -154,6 +154,7 @@ theorem weighted_iterQ_le [Nonempty (Link Site)] {β : ℝ} (hβ : 0 ≤ β) (w 
           mul_le_mul_of_nonneg_left (weighted_iterQ_le hβ w hq0 hcontr hd k) hq0
       _ = q ^ (k + 1) * ∑ j, w j * d j := by ring
 
+omit [Lattice4D Site] [Fintype Site] in
 /-- **Path lemma**: if `U` and `V` agree off `s`, then `|h U − h V| ≤ Σ_{j ∈ s} d j`. -/
 theorem osc_path {h : GaugeConfig Site → ℝ} {d : Link Site → ℝ} (hosc : OscBound h d)
     (s : Finset (Link Site)) :
@@ -177,6 +178,7 @@ theorem osc_path {h : GaugeConfig Site → ℝ} {d : Link Site → ℝ} (hosc : 
           |h (Function.update U a (V a)) - h V| := abs_sub_le _ _ _
       _ ≤ d a + ∑ j ∈ s, d j := add_le_add h1 h2
 
+omit [Lattice4D Site] in
 theorem osc_global {h : GaugeConfig Site → ℝ} {d : Link Site → ℝ} (hosc : OscBound h d)
     (U V : GaugeConfig Site) : |h U - h V| ≤ ∑ j, d j :=
   osc_path hosc Finset.univ U V fun k hk => absurd (Finset.mem_univ k) hk
@@ -431,7 +433,9 @@ theorem cov_bound [Nonempty (Link Site)] {β : ℝ} (hβ : 0 ≤ β) {f g : Gaug
   have hlim := ge_of_tendsto' hT hK
   rw [zero_mul, zero_mul, add_zero] at hlim
   calc _ ≤ (Fintype.card (Link Site) : ℝ)⁻¹ * γ * (∑ j, w j * d j) * (1 - q)⁻¹ := hlim
-    _ = γ * (∑ j, w j * d j) / (Fintype.card (Link Site) * (1 - q)) := by ring
+    _ = γ * (∑ j, w j * d j) / (Fintype.card (Link Site) * (1 - q)) := by
+        rw [div_eq_mul_inv, mul_inv]
+        ring
 
 end Generic
 
