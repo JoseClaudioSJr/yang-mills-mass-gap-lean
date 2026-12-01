@@ -50,6 +50,7 @@ import YangMillsMassGap.G5C2_Compact
 import YangMillsMassGap.G5C2_Gap
 import YangMillsMassGap.G5C2_Insert
 import YangMillsMassGap.G5C2_Power
+import YangMillsMassGap.G5C2_Trace
 import YangMillsMassGap.G5C_Boundary
 import YangMillsMassGap.G5C_RPCore
 import YangMillsMassGap.G5C_Doubling

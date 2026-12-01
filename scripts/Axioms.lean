@@ -543,3 +543,15 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.abs_kpow_le
 #print axioms YangMillsMassGap.G5C2.transferOp_pow
 #print axioms YangMillsMassGap.G5C2.coeFn_transferOp_pow
+#print axioms YangMillsMassGap.G5C2.integral_fin_cons
+#print axioms YangMillsMassGap.G5C2.chain
+#print axioms YangMillsMassGap.G5C2.wk
+#print axioms YangMillsMassGap.G5C2.measurable_chain
+#print axioms YangMillsMassGap.G5C2.abs_chain_le
+#print axioms YangMillsMassGap.G5C2.integral_chain
+#print axioms YangMillsMassGap.G5C2.chain_open_eq
+#print axioms YangMillsMassGap.G5C2.cyclic_prod_eq
+#print axioms YangMillsMassGap.G5C2.integral_cyclic_fin
+#print axioms YangMillsMassGap.G5C2.wk_one
+#print axioms YangMillsMassGap.G5C2.partition_eq_trace
+#print axioms YangMillsMassGap.G5C2.ym_integral_prod_slices_trace
