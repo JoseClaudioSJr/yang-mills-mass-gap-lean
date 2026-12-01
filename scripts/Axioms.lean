@@ -670,3 +670,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C4.prod_cTwoW
 #print axioms YangMillsMassGap.G5C4.tail_cTwoW
 #print axioms YangMillsMassGap.G5C4.cyl_two_point
+#print axioms YangMillsMassGap.G5C4.inner_kcol_eq_applyK
+#print axioms YangMillsMassGap.G5C4.numerator_ae
+#print axioms YangMillsMassGap.G5C4.numerator_bound
+#print axioms YangMillsMassGap.G5C4.cyl_partition_bounds
+#print axioms YangMillsMassGap.G5C4.cyl_two_point_bound
+#print axioms YangMillsMassGap.G5C4.tendsto_of_geom_bound
+#print axioms YangMillsMassGap.G5C4.cyl_two_point_tendsto

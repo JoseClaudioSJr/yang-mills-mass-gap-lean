@@ -102,6 +102,7 @@ theorem abs_cTwoW_le {N : ℕ} {F G : SConfig L → ℝ} {CF CG : ℝ} (hCF : �
     rw [abs_one]
     linarith
 
+omit [NeZero L] in
 theorem prod_cTwoW {N : ℕ} [NeZero N] (F G : SConfig L → ℝ) {t : ℕ} (ht0 : t ≠ 0) (htN : t < N)
     (U : GaugeConfig (CSite L N)) :
     ∏ s : ZMod N, cTwoW F G t s (cSliceV U s) =
