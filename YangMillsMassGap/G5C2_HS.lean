@@ -42,7 +42,7 @@ variable {L : ℕ} [NeZero L]
 /-- The index set of a Hilbert basis of the (separable) slice Hilbert space is countable. -/
 theorem countable_of_hilbertBasis {ι : Type*} (b : HilbertBasis ι ℂ (SliceHilbert L)) :
     Countable ι := by
-  haveI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨ENNReal.two_ne_top⟩
+  haveI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by simp⟩
   haveI : TopologicalSpace.SeparableSpace (SliceHilbert L) := inferInstance
   refine Pairwise.countable_of_isOpen_disjoint (s := fun i => Metric.ball (b i) (1 / 2)) ?_
     (fun _ => Metric.isOpen_ball) (fun i => ⟨b i, Metric.mem_ball_self (by norm_num)⟩)
@@ -51,6 +51,7 @@ theorem countable_of_hilbertBasis {ι : Type*} (b : HilbertBasis ι ℂ (SliceHi
   refine Set.disjoint_left.2 fun x hxi hxj => ?_
   have h2 : ‖b i - b j‖ ^ 2 = 2 := by
     rw [norm_sub_sq (𝕜 := ℂ), b.orthonormal.1 i, b.orthonormal.1 j, b.orthonormal.2 hij]
+    norm_num
   have hd : 1 ≤ dist (b i) (b j) := by
     rw [dist_eq_norm]
     nlinarith [norm_nonneg (b i - b j)]
