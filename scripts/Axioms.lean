@@ -659,3 +659,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C3.kpow_diag_ae
 #print axioms YangMillsMassGap.G5C3.two_point_bound
 #print axioms YangMillsMassGap.G5C3.two_point_decay
+#print axioms YangMillsMassGap.G5C4.cyl_plaqSum_slices
+#print axioms YangMillsMassGap.G5C4.cyl_haarConfig_map_slices
+#print axioms YangMillsMassGap.G5C4.cyl_partition_eq_cyclic
+#print axioms YangMillsMassGap.G5C4.cyl_ym_integral_slices
+#print axioms YangMillsMassGap.G5C4.cyl_ym_integral_prod_slices
