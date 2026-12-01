@@ -13,8 +13,10 @@ integral operator with the iterated kernel
 
 Together with `ym_integral_prod_slices` this is the operator side of the transfer-matrix formalism:
 time evolution over `n + 1` slices is `T^{n+1}`, an integral operator whose kernel is the integral
-over the intermediate slices. Not here: traces of operators, the reduction of the cyclic integral
-with insertions to `∫∫ F K^{(s)} G K^{(r)}`, any spectral decomposition of `T^n`.
+over the intermediate slices. The kernels `K^{(n)}` are bounded and measurable (continuity is not
+proved). Later parts: the cyclic integral with insertions as a diagonal integral (part 6c) and the
+operators `T M_{g₀} T ⋯ T` (part 7). Not formalized: operator traces, any spectral decomposition of
+`T^n`.
 -/
 
 set_option autoImplicit false

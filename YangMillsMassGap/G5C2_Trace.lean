@@ -9,7 +9,8 @@ time slices. The weighted iterated kernel (`wk`)
   `W^{(0)}(a, b) = K_β(a, b)`,
   `W^{(m+1)}_g(a, b) = ∫ K_β(a, c) g_0(c) W^{(m)}_{g_1, …}(c, b) dc`
 
-is the kernel of `T M_{g_0} T M_{g_1} ⋯ M_{g_{m−1}} T` (`M_g` = multiplication by `g`).
+is a bounded measurable integral kernel; part 7 (`G5C2_Mul.lean`, `opW_eq_kOp`) proves that it is the
+kernel of the operator `T M_{g_0} T M_{g_1} ⋯ M_{g_{m−1}} T` (`M_g` = multiplication by `g`).
 
 **Theorems.**
 * `integral_chain`: integrating a weighted path `K(a, w_0) g_0(w_0) K(w_0, w_1) ⋯ K(w_{m−1}, b)`
@@ -17,14 +18,14 @@ is the kernel of `T M_{g_0} T M_{g_1} ⋯ M_{g_{m−1}} T` (`M_g` = multiplicati
 * `integral_cyclic_fin`: `∫ Π_{t ∈ ℤ/(n+1)} F_t(V_t) K_β(V_t, V_{t+1}) dV = ∫ F_0(a) W^{(n)}(a, a) da`
   with weights `F_1, …, F_n`;
 * `ym_integral_prod_slices_trace`: `E_β[Π_t F_t(V_t)] = Z_β⁻¹ ∫ F_0(a) W^{(n)}_{F_1…F_n}(a, a) da`,
-  the integral of the diagonal of the kernel of `M_{F_0} T M_{F_1} T ⋯ M_{F_n} T`;
+  `F_0` times the diagonal of `W^{(n)}_{F_1…F_n}`, integrated (by part 7, `W` is the kernel of
+  `T M_{F_1} T ⋯ M_{F_n} T`);
 * `partition_eq_trace`: `Z_β = ∫ K^{(n)}(a, a) da`, the diagonal integral of the kernel of
   `T^{n+1}` (`wk_one`: with all weights `1`, `W^{(n)} = K^{(n)}`).
 
-Limitations: "trace" here means the integral of the diagonal of a continuous bounded kernel; the
-operator trace (trace class, Lidskii) is not formalized, nor is the identification of `wk` with an
-operator product (only `T^{n+1}` has been identified with its kernel, `transferOp_pow`). Finite
-lattice, fixed `β ≥ 0`.
+Limitations: "trace" here means the integral of the diagonal of a bounded measurable kernel
+(continuity of `K^{(n)}` and `W` is not proved); the operator trace (trace class, Lidskii) is not
+formalized. Finite lattice, fixed `β ≥ 0`.
 -/
 
 set_option autoImplicit false
@@ -52,7 +53,8 @@ def chain (β : ℝ) : (m : ℕ) → (Fin m → SConfig L → ℝ) → SConfig L
   | 0, _, a, _, b => kernel β a b
   | m + 1, g, a, w, b => kernel β a (w 0) * g 0 (w 0) * chain β m (Fin.tail g) (w 0) (Fin.tail w) b
 
-/-- The weighted iterated kernel, the kernel of `T M_{g₀} T ⋯ M_{g_{m−1}} T`. -/
+/-- The weighted iterated kernel (bounded and measurable); `opW_eq_kOp` (part 7) identifies it with
+the kernel of `T M_{g₀} T ⋯ M_{g_{m−1}} T`. -/
 def wk (β : ℝ) : (m : ℕ) → (Fin m → SConfig L → ℝ) → SConfig L → SConfig L → ℝ
   | 0, _, a, b => kernel β a b
   | m + 1, g, a, b => ∫ c, kernel β a c * g 0 c * wk β m (Fin.tail g) c b ∂(sHaar (L := L))

@@ -555,3 +555,16 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C2.wk_one
 #print axioms YangMillsMassGap.G5C2.partition_eq_trace
 #print axioms YangMillsMassGap.G5C2.ym_integral_prod_slices_trace
+#print axioms YangMillsMassGap.G5C2.memLp_mul
+#print axioms YangMillsMassGap.G5C2.mulLin
+#print axioms YangMillsMassGap.G5C2.mulOp
+#print axioms YangMillsMassGap.G5C2.coeFn_mulOp
+#print axioms YangMillsMassGap.G5C2.measurable_kmul
+#print axioms YangMillsMassGap.G5C2.abs_kmul_le
+#print axioms YangMillsMassGap.G5C2.kOp_comp_mulOp
+#print axioms YangMillsMassGap.G5C2.opW
+#print axioms YangMillsMassGap.G5C2.wkP
+#print axioms YangMillsMassGap.G5C2.measurable_wkP
+#print axioms YangMillsMassGap.G5C2.abs_wkP_le
+#print axioms YangMillsMassGap.G5C2.opW_eq_kOp
+#print axioms YangMillsMassGap.G5C2.coeFn_opW
