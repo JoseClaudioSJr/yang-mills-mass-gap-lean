@@ -981,3 +981,15 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.qP_lt_one
 #print axioms YangMillsMassGap.G6.peierls_global
 #print axioms YangMillsMassGap.G6.peierls_global_of_beta
+#print axioms YangMillsMassGap.G6.card_ltrees_le'
+#print axioms YangMillsMassGap.G6.card_nbrs_le
+#print axioms YangMillsMassGap.G6.nb_surj
+#print axioms YangMillsMassGap.G6.animal_grow
+#print axioms YangMillsMassGap.G6.animal_conn
+#print axioms YangMillsMassGap.G6.extract
+#print axioms YangMillsMassGap.G6.cluster_conn
+#print axioms YangMillsMassGap.G6.bad_le_rP
+#print axioms YangMillsMassGap.G6.cluster_tail
+#print axioms YangMillsMassGap.G6.cluster_tail_geom
+#print axioms YangMillsMassGap.G6.eighty_rP_lt_one
+#print axioms YangMillsMassGap.G6.cluster_tail_of_beta
