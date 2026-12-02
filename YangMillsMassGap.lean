@@ -86,3 +86,4 @@ import YangMillsMassGap.G6_ChessboardBound
 import YangMillsMassGap.G6_ChessboardGeneral
 import YangMillsMassGap.G6_GridCover
 import YangMillsMassGap.G6_HalfPartition
+import YangMillsMassGap.G6_Orbit

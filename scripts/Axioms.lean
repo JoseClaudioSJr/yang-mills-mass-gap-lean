@@ -953,3 +953,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.inHalf_reflPlaqAt'
 #print axioms YangMillsMassGap.G6.reflPlaqAt_ne
 #print axioms YangMillsMassGap.G6.card_union_reflect
+#print axioms YangMillsMassGap.G6.reflPlaqAt_comp
+#print axioms YangMillsMassGap.G6.reflPlaqAt_comm
+#print axioms YangMillsMassGap.G6.copy1_eq
+#print axioms YangMillsMassGap.G6.copy1_slab
+#print axioms YangMillsMassGap.G6.copy_injective
+#print axioms YangMillsMassGap.G6.fits_copy
+#print axioms YangMillsMassGap.G6.copy_inCell
+#print axioms YangMillsMassGap.G6.slabPos_unique
+#print axioms YangMillsMassGap.G6.card_orbitOf
