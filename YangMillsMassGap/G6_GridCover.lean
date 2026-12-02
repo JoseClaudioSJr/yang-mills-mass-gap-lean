@@ -94,7 +94,7 @@ def parityB (t : ZMod L) : Bool := decide (t.val % 2 = 1)
 def Fits (o : Fin 4 → Bool) (p : Plaquette (Torus4D L)) : Prop :=
   o p.dir1 = parityB (p.site p.dir1) ∧ o p.dir2 = parityB (p.site p.dir2)
 
-instance (o : Fin 4 → Bool) : DecidablePred (Fits (L := L) o) := fun p =>
+instance (o : Fin 4 → Bool) : DecidablePred (Fits (L := L) o) := fun _ =>
   inferInstanceAs (Decidable (_ ∧ _))
 
 omit [NeZero L] in
