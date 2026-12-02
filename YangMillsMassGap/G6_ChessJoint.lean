@@ -161,7 +161,7 @@ omit [NeZero L] [NeZero N] in
 theorem cellMap_dir2 (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) :
     (cellMap γ p).dir2 = p.dir2 := rfl
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem cellMap_site (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) (κ : Fin 4) :
     (cellMap γ p).site κ = cform 0 (γ κ).val (p.site κ) ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) :=
   copy_site _ _ p κ
