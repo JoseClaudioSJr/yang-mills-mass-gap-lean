@@ -109,19 +109,19 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
 | Item | Situação | Cor |
 |---|---|---|
 | B1 — ferramentas abstratas | texto não recuperado | ⚪ |
-| B2 — `PeierlsNotEnough` | contraexemplo de holonomia constante redigido; revisão independente e Lean pendentes. Usa uma medida **artificial** gauge-invariante (zero defeitos, laços de Polyakov correlacionados), **não** a medida de Gibbs de Wilson. O contraexemplo físico U(1) (Guth 1980; Fröhlich–Spencer 1982) é investigação independente, ainda não iniciada | 🟡 |
-| B3.1 — definições multiescala | texto redigido; revisão do Claude pendente; Lean não iniciado | 🟡 |
-| B3.2 — lei efetiva | não iniciado | ⚪ |
+| B2 — `PeierlsNotEnough` | **texto congelado em 02/12/2026** (PR #6, `front-b-gpt` @ `f902044`). Medida **artificial** gauge-invariante, com `Z = ±1` numa única fatia temporal: todas as plaquetas triviais e `Cov(P_x, P_y) = 1` para qualquer `N_t`, inclusive no toro de lado par da Frente A. **Não** é a medida de Wilson. Lean não iniciado (não autorizado). O contraexemplo físico U(1) (Guth 1980; Fröhlich–Spencer 1982) é investigação independente, não iniciada | 🟡 |
+| B3.1.1–B3.1.5 — geometria, defeito, gauge, hierarquia pai/filhos, monotonia, densidade | **texto congelado em 02/12/2026** (PR #6). Lean não iniciado (não autorizado) | 🟡 |
+| B3.1.6–B3.1.8 — cauda de bloco ruim `μ_β(Q ruim) ≤ C(6ℓ⁴, m)·r^m ≤ κ^m` | **congelamento condicional**: depende de `G6.bad_le_rP`, que está só no `g6-weak-field` (PR #4, em auditoria) | 🟡 |
+| B3.2 — lei efetiva | não iniciado; **bloqueado** até a auditoria do PR #4 resolver a dependência de B3.1.6–B3.1.8 | ⚪ |
 | B3.3 — defeitos em todas as escalas | não iniciado (há só a versão de uma escala, Frente A) | ⚪ |
 | B3.4 — contração entre escalas | **lacuna central** | 🟠 |
 | B3.5 — decaimento uniforme em `L` | depende de B3.4 | 🟠 |
 
-- **Revisão independente (Claude, 02/12/2026):** B2 e B3.1 sem erro matemático. B2: congelável após
-  duas correções editoriais e o registro de que a própria medida `μ` é invariante de gauge. B3.1:
-  não congelável até restaurar as fórmulas perdidas e aplicar três ajustes (notação `N`/`L`;
-  limiar `d_p ≥ θ`, `θ = ε²/4`; blocos são subconjuntos do toro, não "cubos periódicos").
-- **Próximo passo:** GPT restaura B3.1 e corrige B2; revisor decide o congelamento.
-  **B3.2 não deve ser aberto antes disso.**
+- **Revisão independente (Claude, 02/12/2026):** três rodadas sobre o PR #6; nenhum erro matemático
+  na versão final. Decisão do revisor: congelar B2 e B3.1.1–B3.1.5; B3.1.6–B3.1.8 condicionais ao PR #4.
+- **Cor:** a legenda não tem cor para "texto congelado sem Lean"; por isso esses itens seguem 🟡
+  (falta a validação por CI e auditoria de axiomas). Texto congelado não é teorema formalizado.
+- **Próximo passo:** auditoria do PR #4. **B3.2 continua bloqueado até lá.**
 
 #### Corolário de Peierls para blocos — 🟡 (aprovado condicionalmente; sem Lean)
 
@@ -161,7 +161,8 @@ Isso estabelece a tipicidade dos blocos bons, mas **não** implica mistura, deco
 | `main` @ `ffb42cb` | G5 concluído | — |
 | `g6-weak-field` @ `9c48703` | Frente A; PR #4 (draft) | auditoria; não fazer merge |
 | `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | preservar; sem rebase automático nem arquivamento antes da revisão matemática |
-| `roadmap` | este documento | PR para revisão |
+| `roadmap` | este documento | PR #5 (draft) |
+| `front-b-gpt` @ `f902044` | Frente B: `FRONT_B_GPT.md` (B2, B3.1), responsável GPT | PR #6 (draft); não fazer merge sem autorização |
 | `g5-su2-finite` @ `018e6a1`, `g5-su2-from-setup-ci` @ `8fac135` | rascunhos G5-A de 30/11, superados por `G5A_SU2.lean` no `main` | **arquivados por registro, não apagados** |
 | `g5-su2`, `g5-su2-c2-prep`, `g5-su2-d3-base`, `g5c2-insert`, `g5c2-transfer`, `g5c4-strong-coupling`, `g5c5-strong-coupling`, `setup-ci` | verificados: ancestrais do `main`, 0 commits exclusivos | **excluídos em 02/12/2026** (pelo responsável do repositório; conteúdo preservado no `main`) |
 | `g5c3-finite-decay`, `quarantine/g5c3-four-commits-407f94e`, `backup/g5c3-finite-decay-tip-407f94e` | mesmo commit `407f94e` | **quarentena: intocável** |
