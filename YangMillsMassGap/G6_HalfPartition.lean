@@ -6,7 +6,7 @@ import YangMillsMassGap.G6_GridCover
 Setting: the torus `(ℤ/L)^4`, `L = 2N`; the reflection `reflAt κ c` (planes at `x_κ = c − ½` and
 `c + N − ½`), its action `reflPlaqAt κ c` on plaquettes, and the halves
 `H₊ = InHalf N κ c` (links with both endpoints at `κ`-coordinate in `{c, …, c+N−1}`) and
-`H₋ = InHalf N κ (c + N)` (the complementary positions). `δ = 1` if the plaquette extends in
+`H₋ = InHalf N κ (c + (N : ZMod L))` (the complementary positions). `δ = 1` if the plaquette extends in
 direction `κ` (`κ ∈ {d1, d2}`), else `0`.
 
 * **Membership in a half from the base** (`inHalf_iff`): `p ∈ H_c ⟺ (x_κ − c).val + δ < N`.
@@ -50,22 +50,23 @@ theorem shift_sub_val {x : Torus4D L} {κ d : Fin 4} {c : ZMod L} (h : (x κ - c
   · rw [show x κ + 1 - c = (x κ - c) + 1 by ring, zval_add_one h]
   · rw [add_zero, add_zero]
 
-/-- `(t − (c + N)).val` in terms of `s = (t − c).val`. -/
+/-- `(t − (c + (N : ZMod L))).val` in terms of `s = (t − c).val`. -/
 theorem val_sub_add_N (hLN : L = 2 * N) (t c : ZMod L) :
-    (t - (c + N)).val = if (t - c).val < N then (t - c).val + N else (t - c).val - N := by
+    (t - (c + (N : ZMod L))).val = if (t - c).val < N then (t - c).val + N else (t - c).val - N := by
   have hs := ZMod.val_lt (t - c)
   have hsc : (((t - c).val : ℕ) : ZMod L) = t - c := ZMod.natCast_zmod_val _
   split_ifs with h
-  · have e : t - (c + N) = (((t - c).val + N : ℕ) : ZMod L) := by
+  · have e : t - (c + (N : ZMod L)) = (((t - c).val + N : ℕ) : ZMod L) := by
       push_cast
       rw [hsc]
       linear_combination (-1 : ZMod L) * two_N_eq_zero hLN
     rw [e, ZMod.val_natCast_of_lt (show (t - c).val + N < L by omega)]
-  · have e : t - (c + N) = (((t - c).val - N : ℕ) : ZMod L) := by
+  · have e : t - (c + (N : ZMod L)) = (((t - c).val - N : ℕ) : ZMod L) := by
       rw [Nat.cast_sub (show N ≤ (t - c).val by omega), hsc]
       ring
     rw [e, ZMod.val_natCast_of_lt (show (t - c).val - N < L by omega)]
 
+omit [NeZero L] in
 theorem posAt_of_val {κ : Fin 4} {c : ZMod L} {ℓ : Link (Torus4D L)} {s : ℕ}
     (hs : (ℓ.site κ - c).val = s) (h : s + (if ℓ.dir = κ then 1 else 0) < N) :
     posAt N κ c ℓ := by
@@ -119,7 +120,7 @@ theorem inHalf_iff (hLN : L = 2 * N) (κ : Fin 4) (c : ZMod L) (p : Plaquette (T
 
 /-- **No plaquette lies in both halves.** -/
 theorem halves_disjoint (hLN : L = 2 * N) (κ : Fin 4) (c : ZMod L) (p : Plaquette (Torus4D L)) :
-    ¬ (InHalf N κ c p ∧ InHalf N κ (c + N) p) := by
+    ¬ (InHalf N κ c p ∧ InHalf N κ (c + (N : ZMod L)) p) := by
   rintro ⟨h1, h2⟩
   rw [inHalf_iff hLN] at h1 h2
   rw [val_sub_add_N hLN] at h2
@@ -130,7 +131,7 @@ extends in direction `κ`, `x_κ − c` is even (no plaquette across a plane). -
 theorem halves_cover (hLN : L = 2 * N) (hN2 : N % 2 = 0) (κ : Fin 4) (c : ZMod L)
     (p : Plaquette (Torus4D L))
     (hpar : dl κ p.dir1 p.dir2 = 1 → (p.site κ - c).val % 2 = 0) :
-    InHalf N κ c p ∨ InHalf N κ (c + N) p := by
+    InHalf N κ c p ∨ InHalf N κ (c + (N : ZMod L)) p := by
   rw [inHalf_iff hLN, inHalf_iff hLN, val_sub_add_N hLN]
   have hs := ZMod.val_lt (p.site κ - c)
   have hd := dl_le_one κ p.dir1 p.dir2
@@ -155,6 +156,7 @@ theorem val_mod_two_eq_iff (hL : 2 ∣ L) (a b : ZMod L) :
   rw [ZMod.castHom_apply, ZMod.castHom_apply, ZMod.cast_eq_val, ZMod.cast_eq_val,
     ZMod.natCast_eq_natCast_iff']
 
+omit [NeZero L] in
 theorem parityB_eq_iff (a b : ZMod L) : parityB a = parityB b ↔ a.val % 2 = b.val % 2 := by
   unfold parityB
   rcases Nat.mod_two_eq_zero_or_one a.val with ha | ha <;>
@@ -220,13 +222,13 @@ theorem fits_reflPlaqAt (hL : 2 ∣ L) {o : Fin 4 → Bool} (κ : Fin 4) (c : ZM
 
 /-- **The reflection maps the half `H_c` into the other half `H_{c+N}`.** -/
 theorem inHalf_reflPlaqAt (hLN : L = 2 * N) {κ : Fin 4} {c : ZMod L} {p : Plaquette (Torus4D L)}
-    (h : InHalf N κ c p) : InHalf N κ (c + N) (reflPlaqAt κ c p) := by
+    (h : InHalf N κ c p) : InHalf N κ (c + (N : ZMod L)) (reflPlaqAt κ c p) := by
   rw [inHalf_iff hLN] at h ⊢
-  show ((rbase κ c p.dir1 p.dir2 p.site) κ - (c + N)).val + dl κ p.dir1 p.dir2 < N
+  show ((rbase κ c p.dir1 p.dir2 p.site) κ - (c + (N : ZMod L))).val + dl κ p.dir1 p.dir2 < N
   rw [rbase_self]
   have hsc : (((p.site κ - c).val : ℕ) : ZMod L) = p.site κ - c := ZMod.natCast_zmod_val _
   have hd := dl_le_one κ p.dir1 p.dir2
-  have e : 2 * c - 1 - p.site κ - ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) - (c + N) =
+  have e : 2 * c - 1 - p.site κ - ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) - (c + (N : ZMod L)) =
       ((N - 1 - dl κ p.dir1 p.dir2 - (p.site κ - c).val : ℕ) : ZMod L) := by
     rw [Nat.cast_sub (show (p.site κ - c).val ≤ N - 1 - dl κ p.dir1 p.dir2 by omega),
       Nat.cast_sub (show dl κ p.dir1 p.dir2 ≤ N - 1 by omega),
@@ -239,7 +241,7 @@ theorem inHalf_reflPlaqAt (hLN : L = 2 * N) {κ : Fin 4} {c : ZMod L} {p : Plaqu
 
 omit [NeZero L] in
 theorem rbase_add_N (hLN : L = 2 * N) (κ : Fin 4) (c : ZMod L) (d1 d2 : Fin 4) :
-    rbase κ (c + N) d1 d2 = rbase κ c d1 d2 := by
+    rbase κ (c + (N : ZMod L)) d1 d2 = rbase κ c d1 d2 := by
   funext x ν
   by_cases hν : ν = κ
   · subst hν
@@ -249,12 +251,12 @@ theorem rbase_add_N (hLN : L = 2 * N) (κ : Fin 4) (c : ZMod L) (d1 d2 : Fin 4) 
 
 /-- **The reflection maps the half `H_{c+N}` into `H_c`.** -/
 theorem inHalf_reflPlaqAt' (hLN : L = 2 * N) {κ : Fin 4} {c : ZMod L}
-    {p : Plaquette (Torus4D L)} (h : InHalf N κ (c + N) p) : InHalf N κ c (reflPlaqAt κ c p) := by
+    {p : Plaquette (Torus4D L)} (h : InHalf N κ (c + (N : ZMod L)) p) : InHalf N κ c (reflPlaqAt κ c p) := by
   have h' := inHalf_reflPlaqAt hLN h
   have hc : c + (N : ZMod L) + (N : ZMod L) = c := by
     linear_combination two_N_eq_zero hLN
   rw [hc] at h'
-  have hr : reflPlaqAt κ (c + N) p = reflPlaqAt κ c p := by
+  have hr : reflPlaqAt κ (c + (N : ZMod L)) p = reflPlaqAt κ c p := by
     unfold reflPlaqAt
     rw [rbase_add_N hLN]
   rwa [hr] at h'
