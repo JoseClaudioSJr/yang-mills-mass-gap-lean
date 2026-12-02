@@ -58,6 +58,7 @@ theorem dbl_congr (hLN : L = 2 * N) {u v : ℕ} (h : (u : ZMod N) = (v : ZMod N)
 
 variable [NeZero N]
 
+omit [NeZero L] in
 /-- The mirror slab `2a − 1 − t` has the opposite parity, and
 `2·(2a − 1 − t) = 4a − 2 − 2t` in `ZMod L`. -/
 theorem mirror_arith (hLN : L = 2 * N) (hN : N % 2 = 0) (a t : ZMod N) :
@@ -120,7 +121,7 @@ theorem copy1_site_self (κ : Fin 4) (i j : ℕ) (p : Plaquette (Torus4D L)) :
     ring
   · rw [rbase_self]
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem copy1_site_apply (ν : Fin 4) (i j : ℕ) (p : Plaquette (Torus4D L)) (κ : Fin 4) :
     (copy1 ν i j p).site κ =
       if κ = ν then cform i j (p.site κ) ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) else p.site κ := by
@@ -174,6 +175,7 @@ theorem mirror_apply_self (κ : Fin 4) (a : ZMod N) (γ : Fin 4 → ZMod N) :
     mirror κ a γ κ = 2 * a - 1 - γ κ := by
   rw [mirror, Function.update_self]
 
+omit [NeZero N] in
 theorem mirror_mirror (κ : Fin 4) (a : ZMod N) (γ : Fin 4 → ZMod N) :
     mirror κ a (mirror κ a γ) = γ := by
   rw [mirror, mirror_apply_self, mirror, Function.update_idem, Chess1D.refl_refl,
