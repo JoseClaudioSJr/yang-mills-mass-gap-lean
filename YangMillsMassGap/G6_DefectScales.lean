@@ -182,6 +182,7 @@ def boxPlaqs (x : Torus4D L) (ℓ : ℕ) : Finset (Plaquette (Torus4D L)) :=
 
 theorem card_dirPairs : Fintype.card {e : Fin 4 × Fin 4 // e.1 < e.2} = 6 := by decide
 
+omit [NeZero L] in
 /-- **A box of side `ℓ` carries at most `6ℓ^4` plaquettes.** -/
 theorem card_boxPlaqs_le (x : Torus4D L) (ℓ : ℕ) : (boxPlaqs x ℓ).card ≤ 6 * ℓ ^ 4 := by
   unfold boxPlaqs
