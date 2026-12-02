@@ -142,6 +142,7 @@ theorem half_add_half (hn : n % 2 = 0) :
     ((n / 2 : ℕ) : ZMod n) + ((n / 2 : ℕ) : ZMod n) = 0 := by
   rw [← Nat.cast_add, show n / 2 + n / 2 = n by omega, ZMod.natCast_self]
 
+omit [NeZero n] in
 /-- At step `i`, on its positive half, the configuration only sees `h` on
 `{a+i, …, a+n/2−1}`. -/
 theorem hseq_spec (hn : n % 2 = 0) (a : ZMod n) (h : ZMod n → C) :
