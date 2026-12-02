@@ -914,3 +914,15 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.reflAt_reflAt
 #print axioms YangMillsMassGap.G6.ymMeasure_reflAt
 #print axioms YangMillsMassGap.G6.reflection_positivity_at
+#print axioms YangMillsMassGap.G6.rpForm_symm
+#print axioms YangMillsMassGap.G6.rp_cauchy_schwarz
+#print axioms YangMillsMassGap.G6.sq_integral_le_rpForm
+#print axioms YangMillsMassGap.G6.plaqTerm_reflAt
+#print axioms YangMillsMassGap.G6.rbase_self
+#print axioms YangMillsMassGap.G6.rbase_ne
+#print axioms YangMillsMassGap.G6.plaq_links_posAt
+#print axioms YangMillsMassGap.G6.rbase_window
+#print axioms YangMillsMassGap.G6.step_sq
+#print axioms YangMillsMassGap.G6.step_card
+#print axioms YangMillsMassGap.G6.chessboard_origin
+#print axioms YangMillsMassGap.G6.chessboard_at
