@@ -993,3 +993,13 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.cluster_tail_geom
 #print axioms YangMillsMassGap.G6.eighty_rP_lt_one
 #print axioms YangMillsMassGap.G6.cluster_tail_of_beta
+#print axioms YangMillsMassGap.G6.su2_entries
+#print axioms YangMillsMassGap.G6.fro2_sub_su2
+#print axioms YangMillsMassGap.G6.su2_polar
+#print axioms YangMillsMassGap.G6.fro2_lt_of_cellIdx_eq
+#print axioms YangMillsMassGap.G6.one_le_card_grid_mul
+#print axioms YangMillsMassGap.G6.card_grid_mul_le
+#print axioms YangMillsMassGap.G6.haarSU2_linkBall_ge
+#print axioms YangMillsMassGap.G6.log_inv_haar_le
+#print axioms YangMillsMassGap.G6.peierls_global_explicit
+#print axioms YangMillsMassGap.G6.cluster_tail_explicit
