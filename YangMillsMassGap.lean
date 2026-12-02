@@ -82,3 +82,4 @@ import YangMillsMassGap.G6_BlockConcentration
 import YangMillsMassGap.G6_Symmetry
 import YangMillsMassGap.G6_RPTransport
 import YangMillsMassGap.G6_Chessboard
+import YangMillsMassGap.G6_ChessboardBound

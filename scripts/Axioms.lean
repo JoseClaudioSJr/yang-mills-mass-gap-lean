@@ -926,3 +926,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.step_card
 #print axioms YangMillsMassGap.G6.chessboard_origin
 #print axioms YangMillsMassGap.G6.chessboard_at
+#print axioms YangMillsMassGap.G6.wilsonAction_le_on_good
+#print axioms YangMillsMassGap.G6.wilsonAction_ge_of_many
+#print axioms YangMillsMassGap.G6.ym_many_bad_le
+#print axioms YangMillsMassGap.G6.card_plaquette_torus
+#print axioms YangMillsMassGap.G6.card_link_torus
+#print axioms YangMillsMassGap.G6.plaq_bad_le_chessboard
+#print axioms YangMillsMassGap.G6.plaq_bad_le_uniform
