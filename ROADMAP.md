@@ -137,6 +137,21 @@ sem conexidade) e de B3.1.8. Com `n = 6ℓ⁴`, `θ = ε²/4`, `θ < η < 2`,
 
 Isso estabelece a tipicidade dos blocos bons, mas **não** implica mistura, decorrelação nem lacuna.
 
+#### Referência de literatura para B3.4: Tomboulis (2007) × Ito–Seiler (2007–2008) — leitura, sem Lean
+
+Tentativa publicada de atravessar a transição para SU(2) em 4D (confinamento para todo `β`), por
+dizimações tipo Migdal–Kadanoff, interpolação exata `(α, t)` entre cotas superior e inferior da
+função de partição, e razão `Z⁻/Z` com fluxo de vórtice de centro (arXiv:0707.2179). **Não aceita.**
+Pontos em aberto apontados por Ito–Seiler (arXiv:0711.4930, 0803.3019; resposta de Tomboulis em
+0712.2620): (i) existência do cruzamento `t*` com `α⁽ⁿ⁾(t*) = α⁺⁽ⁿ⁾(t*)` e dos `t_m` em cada passo;
+(ii) `α` afastado de 1 uniformemente em `n` e no volume (duvidoso para `β` grande; o parâmetro
+`r < 1` introduzido para isso pode levar o fluxo ao ponto fixo de acoplamento fraco); (iii)
+continuação global do ramo implícito `t(λ)` (`Ψ_t ≠ 0` não basta); (iv) a desigualdade (5.15),
+`A ≥ A⁺`, provada só em acoplamento forte. **Falha no teste U(1)**: segundo Ito–Seiler, o argumento
+parece funcionar também para U(1), que tem transição de desconfinamento. Alvo preciso derivado:
+uma versão de (i)–(ii) uniforme no volume, com constantes que distingam SU(2) de U(1).
+Observação: o alvo de Tomboulis é confinamento (tensão de 't Hooft), não diretamente a lacuna.
+
 #### Testes de fronteira obrigatórios para qualquer critério de mistura da Frente B
 
 | Teste | Enunciado | Situação |
