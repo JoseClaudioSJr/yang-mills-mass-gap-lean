@@ -933,3 +933,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.card_link_torus
 #print axioms YangMillsMassGap.G6.plaq_bad_le_chessboard
 #print axioms YangMillsMassGap.G6.plaq_bad_le_uniform
+#print axioms YangMillsMassGap.G6.reflPlaqAt_reflPlaqAt
+#print axioms YangMillsMassGap.G6.plaqTerm_reflAt_plaq
+#print axioms YangMillsMassGap.G6.indicator_badOf_local
+#print axioms YangMillsMassGap.G6.rpForm_badOf
+#print axioms YangMillsMassGap.G6.chess_step
