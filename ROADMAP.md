@@ -54,7 +54,11 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
   **Conteúdo exclusivo, não presente no `main`**: elimina a hipótese de densidade de
   `energyGap_of_decay`. O decaimento continua sendo hipótese.
 - **Decisão:** preservar o branch (3 commits exclusivos, 103 atrás do `main`, CI verde em 30/11).
-  Sem rebase automático e sem arquivamento antes de uma revisão matemática de `FieldDecay.lean`.
+  Revisão matemática (Claude, 02/12/2026): correto; compatível com o `main` atual (as definições de que
+  depende não mudaram; sem colisão de nomes; conflitos só nas linhas acrescentadas de
+  `YangMillsMassGap.lean` e `scripts/Axioms.lean`). A hipótese de decaimento equivale à lacuna;
+  o ganho é eliminar a hipótese de densidade de `energyGap_of_decay` e `energyGap_of_lattice_decay`.
+  Rebase e PR só com decisão do revisor.
 
 ### Frente A — G6, acoplamento fraco: controle de defeitos — 🟢 (auditoria pendente)
 
@@ -160,7 +164,7 @@ Isso estabelece a tipicidade dos blocos bons, mas **não** implica mistura, deco
 |---|---|---|
 | `main` @ `ffb42cb` | G5 concluído | — |
 | `g6-weak-field` @ `9c48703` | Frente A; PR #4 (draft) | auditoria; não fazer merge |
-| `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | preservar; sem rebase automático nem arquivamento antes da revisão matemática |
+| `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | revisado (correto); preservar; rebase e PR só com decisão do revisor |
 | `roadmap` | este documento | PR #5 (draft) |
 | `front-b-gpt` @ `f902044` | Frente B: `FRONT_B_GPT.md` (B2, B3.1), responsável GPT | PR #6 (draft); não fazer merge sem autorização |
 | `g5-su2-finite` @ `018e6a1`, `g5-su2-from-setup-ci` @ `8fac135` | rascunhos G5-A de 30/11, superados por `G5A_SU2.lean` no `main` | **arquivados por registro, não apagados** |
