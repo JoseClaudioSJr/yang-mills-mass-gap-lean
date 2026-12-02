@@ -967,3 +967,17 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.Chess1D.hseq_spec
 #print axioms YangMillsMassGap.G6.Chess1D.hseq_const
 #print axioms YangMillsMassGap.G6.Chess1D.chess1D
+#print axioms YangMillsMassGap.G6.reflPlaqAt_cellMap
+#print axioms YangMillsMassGap.G6.inHalf_cellMap
+#print axioms YangMillsMassGap.G6.cellMap_surj
+#print axioms YangMillsMassGap.G6.phys_cs
+#print axioms YangMillsMassGap.G6.chess_dir
+#print axioms YangMillsMassGap.G6.chess_joint
+#print axioms YangMillsMassGap.G6.card_realize_const
+#print axioms YangMillsMassGap.G6.orbit_bound
+#print axioms YangMillsMassGap.G6.orbit_le_q
+#print axioms YangMillsMassGap.G6.peierls_grid0
+#print axioms YangMillsMassGap.G6.peierls_grid
+#print axioms YangMillsMassGap.G6.qP_lt_one
+#print axioms YangMillsMassGap.G6.peierls_global
+#print axioms YangMillsMassGap.G6.peierls_global_of_beta
