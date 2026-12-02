@@ -1,4 +1,5 @@
 import YangMillsMassGap.G6_Peierls
+import YangMillsMassGap.G5C5_Influence
 import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Data.Tree.Basic
 
@@ -56,10 +57,10 @@ def ltrees : ℕ → Finset (BinaryTree (Fin 20))
       ((Finset.univ : Finset (Fin 20)) ×ˢ (ltrees ijh.1.1 ×ˢ ltrees ijh.1.2)).image
         fun x => BinaryTree.node x.1 x.2.1 x.2.2
   decreasing_by
-    · have := Finset.mem_antidiagonal.1 ijh.2
+    · have := Finset.HasAntidiagonal.mem_antidiagonal.1 ijh.2
       simp_wf
       omega
-    · have := Finset.mem_antidiagonal.1 ijh.2
+    · have := Finset.HasAntidiagonal.mem_antidiagonal.1 ijh.2
       simp_wf
       omega
 
@@ -79,7 +80,7 @@ theorem mem_ltrees : ∀ t : BinaryTree (Fin 20), t ∈ ltrees t.numNodes
     exact Finset.mem_singleton_self _
   | .node a l r => by
     rw [show (BinaryTree.node a l r).numNodes = l.numNodes + r.numNodes + 1 from rfl, ltrees_succ]
-    exact Finset.mem_biUnion.2 ⟨(l.numNodes, r.numNodes), Finset.mem_antidiagonal.2 rfl,
+    exact Finset.mem_biUnion.2 ⟨(l.numNodes, r.numNodes), Finset.HasAntidiagonal.mem_antidiagonal.2 rfl,
       Finset.mem_image.2 ⟨(a, (l, r)), Finset.mem_product.2 ⟨Finset.mem_univ _,
         Finset.mem_product.2 ⟨mem_ltrees l, mem_ltrees r⟩⟩, rfl⟩⟩
 
@@ -94,7 +95,7 @@ theorem card_ltrees_le (n : ℕ) : (ltrees n).card ≤ 20 ^ n * catalan n := by
   | succ n =>
     rw [ltrees_succ, catalan_succ', Finset.mul_sum]
     refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun ij hij => ?_)
-    have hij' := Finset.mem_antidiagonal.1 hij
+    have hij' := Finset.HasAntidiagonal.mem_antidiagonal.1 hij
     refine Finset.card_image_le.trans ?_
     rw [Finset.card_product, Finset.card_product, Finset.card_univ, Fintype.card_fin]
     have h1 := ih ij.1 (by omega)
@@ -164,6 +165,8 @@ theorem nb_surj {p q : Plaquette (Torus4D L)} (hq : q ∈ nbrs p) : ∃ i : Fin 
   refine ⟨⟨((nbrs p).equivFin ⟨q, hq⟩).val, lt_of_lt_of_le hlt (card_nbrs_le p)⟩, ?_⟩
   simp [nb, hlt]
 
+attribute [irreducible] nbrs nb
+
 /-! ## 3. Animals described by trees -/
 
 /-- The plaquettes reached from the parent `x` along a forest (left = first child, right = next
@@ -192,20 +195,20 @@ theorem tset_grow (a : Plaquette (Torus4D L)) (i : Fin 20) :
     simp only [tset, Finset.mem_insert, Finset.mem_union] at ha
     rcases ha with ha | ha | ha
     · refine ⟨BinaryTree.node j (BinaryTree.node i BinaryTree.nil l) r, ?_, ?_⟩
-      · simp only [BinaryTree.numNodes] <;> omega
+      · simp only [BinaryTree.numNodes]; omega
       · subst ha
         ext q
         simp only [tset, Finset.mem_insert, Finset.mem_union, Finset.notMem_empty, false_or]
         tauto
     · obtain ⟨l', hl1, hl2⟩ := ihl (nb x j) ha
       refine ⟨BinaryTree.node j l' r, ?_, ?_⟩
-      · simp only [BinaryTree.numNodes, hl1] <;> omega
+      · simp only [BinaryTree.numNodes, hl1]; omega
       · ext q
         simp only [tset, hl2, Finset.mem_insert, Finset.mem_union]
         tauto
     · obtain ⟨r', hr1, hr2⟩ := ihr x ha
       refine ⟨BinaryTree.node j l r', ?_, ?_⟩
-      · simp only [BinaryTree.numNodes, hr1] <;> omega
+      · simp only [BinaryTree.numNodes, hr1]; omega
       · ext q
         simp only [tset, hr2, Finset.mem_insert, Finset.mem_union]
         tauto
@@ -218,7 +221,7 @@ theorem animal_grow (p a : Plaquette (Torus4D L)) (i : Fin 20) (t : BinaryTree (
   unfold animal at ha ⊢
   rcases Finset.mem_insert.1 ha with rfl | ha
   · refine ⟨BinaryTree.node i BinaryTree.nil t, ?_, ?_⟩
-    · simp only [BinaryTree.numNodes] <;> omega
+    · simp only [BinaryTree.numNodes]; omega
     · ext q
       simp only [tset, Finset.mem_insert, Finset.mem_union, Finset.notMem_empty, false_or]
       tauto
@@ -242,7 +245,7 @@ theorem tset_reach (S : Finset (Plaquette (Torus4D L))) :
     have hy : nb x j ∈ S := hS (by simp [tset])
     have hxy : Relation.ReflTransGen (PathIn S) x (nb x j) := by
       rcases nb_spec x j with h | h
-      · exact h ▸ Relation.ReflTransGen.refl
+      · exact (congrArg (Relation.ReflTransGen (PathIn S) x) h).mpr Relation.ReflTransGen.refl
       · exact Relation.ReflTransGen.single ⟨hy, h⟩
     simp only [tset, Finset.mem_insert, Finset.mem_union] at hq
     rcases hq with rfl | hq | hq
@@ -405,7 +408,7 @@ theorem cluster_tail (hLN : L = 2 * N) (hN : N % 2 = 0) (hN2 : 2 ≤ N) {β : �
     exact_mod_cast (Finset.card_filter_le _ _).trans (card_ltrees_le' k)
   calc (ymMeasure (Site := Torus4D L) β).real {U | k + 1 ≤ (cluster (ε ^ 2 / 4) U p).card}
       ≤ (ymMeasure (Site := Torus4D L) β).real (⋃ t ∈ F, badOf (ε ^ 2 / 4) (animal p t)) :=
-        measureReal_mono hsub
+        measureReal_mono hsub (measure_ne_top _ _)
     _ ≤ ∑ t ∈ F, (ymMeasure (Site := Torus4D L) β).real (badOf (ε ^ 2 / 4) (animal p t)) :=
         measureReal_biUnion_finset_le F _
     _ ≤ ∑ _t ∈ F, rP β ε ρ ^ (k + 1) := Finset.sum_le_sum fun t ht => by
