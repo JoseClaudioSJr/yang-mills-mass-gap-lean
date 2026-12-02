@@ -208,6 +208,27 @@ Yang–Mills 4D.
 - **Limite:** 2 graus de liberdade. Até Yang–Mills 4D faltam infinitos modos, renormalização
   (soma divergente dos pontos zero) e volume infinito — a mesma muralha de B3.4 e G7.
 
+### Bootstrap de positividade (Kazakov–Zheng; Guo–Li–Yang–Zhu) — viabilidade de certificado em Lean
+
+Leitura de viabilidade (Claude, 02/12/2026) de arXiv:2203.11360 (SU(∞)), 2404.16925 (SU(2), finito)
+e 2502.14421 (SU(3)). O método combina equações de laço (Schwinger–Dyson, exatas) com positividade
+(hermitiana e por reflexão) e dá cotas para médias de laços pequenos (plaqueta) em `β` fixo.
+
+| Critério | Situação |
+|---|---|
+| Tamanho (SU(2), 4D, Λ = 3) | ~212 mil variáveis livres; 40 blocos PSD de ~300×300 |
+| Certificados | nenhum: MOSEK em ponto flutuante, sem certificado dual nem arredondamento racional |
+| Código / dados 4D | não publicados (só um exemplo de modelo de uma matriz) |
+| Positividade por reflexão | planos de sítio, de ligação e diagonais (`x = z`); a Frente A cobre só planos coordenados, no toro finito |
+| Região intermediária | as cotas também se alargam ali (SU(3): superior boa para `λ < 1`, inferior para `λ > 2`) |
+
+**Conclusão:** inviável hoje como formalização do certificado completo (tamanho; ausência de
+certificados e de código; verificação de PSD de 40 blocos 300×300 em racional exato pelo kernel,
+sem `native_decide`, que acrescentaria um axioma fora da auditoria). Versão reduzida possível, mas
+de valor limitado: bootstrap pequeno (Λ = 1) num toro finito, com as equações de laço provadas a
+partir da invariância de Haar — o gargalo seria formalizar essas equações, não o PSD — e cotas
+fracas. Mede só observáveis locais; não aborda a lacuna. ⚪ não iniciado; não proposto.
+
 ### Caminho até o enunciado do Clay
 
 | Etapa | Cor |
