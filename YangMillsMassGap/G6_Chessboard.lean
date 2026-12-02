@@ -328,6 +328,7 @@ direction `κ`. -/
 def Win (κ d1 d2 : Fin 4) (w : ℕ) (b : Torus4D L) : Prop :=
   ∃ n : ℕ, b κ = (n : ZMod L) ∧ n + dl κ d1 d2 < w
 
+omit [NeZero L] in
 theorem two_N_eq_zero (hLN : L = 2 * N) : (2 : ZMod L) * (N : ZMod L) = 0 := by
   have h : ((2 * N : ℕ) : ZMod L) = 0 := by rw [← hLN, ZMod.natCast_self]
   push_cast at h
@@ -353,7 +354,6 @@ theorem posAt_of_coord (hLN : L = 2 * N) {κ : Fin 4} {j m : ℕ} (hj : 2 ^ (j +
     omega
   · omega
 
-omit [NeZero L] in
 theorem shift_coord {κ : Fin 4} {b : Torus4D L} {n : ℕ} (hn : b κ = n) (d : Fin 4) :
     (Lattice4D.shift b d) κ = ((n + (if κ = d then 1 else 0) : ℕ) : ZMod L) := by
   show b κ + (if κ = d then 1 else 0) = _
@@ -487,6 +487,7 @@ theorem step_sq (hLN : L = 2 * N) (hN : 1 ≤ N) {β : ℝ} (hβ : 0 ≤ β) (κ
     rw [hFdef]
     by_cases hU : U ∈ allBad h12 θ Q
     · rw [Set.indicator_of_mem hU, Set.indicator_of_mem (hiff.1 hU)]
+      rfl
     · rw [Set.indicator_of_notMem hU, Set.indicator_of_notMem (mt hiff.2 hU)]
   have hcs := sq_integral_le_rpForm hLN hN hβ κ (cAt N j) hF hC hloc
   have hint : ∫ U, F U ∂(ymMeasure (Site := Torus4D L) β) = probBad h12 θ β Q :=
@@ -503,6 +504,7 @@ theorem step_sq (hLN : L = 2 * N) (hN : 1 ≤ N) {β : ℝ} (hβ : 0 ≤ β) (κ
     by_cases hU : U ∈ allBad h12 θ (Q.image (rbase κ (cAt N j) d1 d2))
     · rw [Set.indicator_of_mem hU,
         Set.indicator_of_mem ((reflAt_mem_allBad h12 θ κ (cAt N j) Q U).2 hU)]
+      rfl
     · rw [Set.indicator_of_notMem hU,
         Set.indicator_of_notMem (mt (reflAt_mem_allBad h12 θ κ (cAt N j) Q U).1 hU)]
   rw [← hint, ← hR]
@@ -515,7 +517,7 @@ theorem win_mono {κ : Fin 4} {w w' : ℕ} (hw : w ≤ w') {b : Torus4D L}
   exact ⟨n, hn, by omega⟩
 
 /-- After a doubling step the set is in the window of width `2^{j+2}`. -/
-theorem step_win (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (hj : 2 ^ (j + 1) ≤ N)
+theorem step_win (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (_hj : 2 ^ (j + 1) ≤ N)
     {Q : Finset (Torus4D L)} (hQ : ∀ b ∈ Q, Win κ d1 d2 (2 ^ (j + 1)) b) :
     ∀ b ∈ Q ∪ Q.image (rbase κ (cAt N j) d1 d2), Win κ d1 d2 (2 ^ (j + 2)) b := by
   have hp : 2 ^ (j + 2) = 2 * 2 ^ (j + 1) := by ring
@@ -557,7 +559,7 @@ theorem step_other {κ : Fin 4} {c : ZMod L} {Q : Finset (Torus4D L)} {T : Finse
   rcases Finset.mem_union.1 hb with hb | hb
   · exact hQ b hb ν hν
   · obtain ⟨b', hb', rfl⟩ := Finset.mem_image.1 hb
-    rw [rbase_ne _ _ _ _ _ (fun h => hκT (h ▸ hν))]
+    rw [rbase_ne _ _ _ _ _ (fun h => hκT (by rw [← h]; exact hν))]
     exact hQ b' hb' ν hν
 
 /-! ## 5. Iterating in one direction, then in all four -/
@@ -617,7 +619,7 @@ def chessQ (k : ℕ) : Finset (Torus4D L) :=
   iterDir (d1 := d1) (d2 := d2) N 3 k
     (iterDir (d1 := d1) (d2 := d2) N 2 k
       (iterDir (d1 := d1) (d2 := d2) N 1 k
-        (iterDir (d1 := d1) (d2 := d2) N 0 k {0})))
+        (iterDir (d1 := d1) (d2 := d2) N 0 k ({0} : Finset (Torus4D L)))))
 
 /-- **Chessboard inequality and count, at the origin.** -/
 theorem chessboard_origin (hLN : L = 2 * N) {k : ℕ} (hNk : N = 2 ^ k) {β : ℝ} (hβ : 0 ≤ β) :
