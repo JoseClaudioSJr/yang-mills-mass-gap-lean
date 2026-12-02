@@ -66,6 +66,7 @@ theorem refl_mem_iff (hn : n % 2 = 0) (b j : ZMod n) :
   have := ZMod.val_lt (j - b)
   omega
 
+omit [NeZero n] in
 theorem refl_refl (b j : ZMod n) : 2 * b - 1 - (2 * b - 1 - j) = j := by ring
 
 /-! ## 1. Normalization identity -/
@@ -136,6 +137,7 @@ def hseq (a : ZMod n) (h : ZMod n → C) : ℕ → ZMod n → C
   | 0 => h
   | i + 1 => symP (a + i) (hseq a h i)
 
+omit [NeZero n] in
 theorem half_add_half (hn : n % 2 = 0) :
     ((n / 2 : ℕ) : ZMod n) + ((n / 2 : ℕ) : ZMod n) = 0 := by
   rw [← Nat.cast_add, show n / 2 + n / 2 = n by omega, ZMod.natCast_self]
@@ -200,12 +202,14 @@ theorem hseq_const (hn : n % 2 = 0) {m : ℕ} (hm : n / 2 = m + 1) (a : ZMod n)
 /-- Assignments with values in a finite set, viewed as assignments in `C`. -/
 def coeF {V : Finset C} (k : ZMod n → V) : ZMod n → C := fun j => (k j : C)
 
+omit [NeZero n] in
 theorem coeF_symP {V : Finset C} (a : ZMod n) (k : ZMod n → V) :
     coeF (symP a k) = symP a (coeF k) := by
   funext j
   unfold coeF symP
   split_ifs <;> rfl
 
+omit [NeZero n] in
 theorem coeF_symM {V : Finset C} (a : ZMod n) (k : ZMod n → V) :
     coeF (symM a k) = symM a (coeF k) := by
   funext j
@@ -251,7 +255,7 @@ theorem chess1D (hn : n % 2 = 0) (hn2 : 2 ≤ n) (Ψ : (ZMod n → C) → ℝ) (
     rw [hΨh, zero_pow (by omega)]
     exact Finset.prod_nonneg fun j _ => hΨ0 _
   · -- all factors positive: maximization argument
-    push_neg at hz
+    push Not at hz
     have hpos : ∀ j, 0 < Ψ (fun _ => h j) := fun j => lt_of_le_of_ne (hΨ0 _) (Ne.symm (hz j))
     set V : Finset C := Finset.univ.image h
     have hwpos : ∀ v : V, 0 < Ψ (fun _ => (v : C)) := fun v => by
@@ -288,7 +292,7 @@ theorem chess1D (hn : n % 2 = 0) (hn2 : 2 ≤ n) (Ψ : (ZMod n → C) → ℝ) (
       (Qf Ψ) ⟨k₀, Finset.mem_univ _⟩
     have hle1 : Qf Ψ kstar ≤ 1 := by
       by_contra hgt
-      push_neg at hgt
+      push Not at hgt
       have hstar0 : 0 < Qf Ψ kstar := lt_trans one_pos hgt
       -- maximizers are closed under `symP`
       have hclosed : ∀ (a : ZMod n) (k : ZMod n → V), Qf Ψ k = Qf Ψ kstar →
