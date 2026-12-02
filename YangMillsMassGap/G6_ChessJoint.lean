@@ -181,6 +181,7 @@ theorem mirror_mirror (κ : Fin 4) (a : ZMod N) (γ : Fin 4 → ZMod N) :
   rw [mirror, mirror_apply_self, mirror, Function.update_idem, Chess1D.refl_refl,
     Function.update_eq_self]
 
+omit [NeZero L] in
 /-- **The reflection `reflAt κ (2a)` sends the copy in cell `γ` to the copy of the same template in
 the mirror cell.** -/
 theorem reflPlaqAt_cellMap (hLN : L = 2 * N) (hN : N % 2 = 0) (κ : Fin 4) (a : ZMod N)
