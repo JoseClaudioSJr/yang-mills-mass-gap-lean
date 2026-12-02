@@ -161,6 +161,35 @@ Observação: o alvo de Tomboulis é confinamento (tensão de 't Hooft), não di
 
 > **Regra da Frente B:** não confundir concentração de defeitos locais com controle infravermelho.
 
+### Modelos reduzidos — mecanismo de geração de gap (nova categoria)
+
+Laboratórios matemáticos de mecanismos isolados. **Não** são avanço em G5, G6 ou na lacuna de
+Yang–Mills 4D.
+
+#### `x²y²` — energia de ponto zero fecha os vales clássicos
+
+- **Modelo:** `H = −∂ₓ² − ∂ᵧ² + x²y²` em `L²(ℝ²)`. Classicamente os eixos são vales de potencial
+  nulo (escape ao infinito, espectro clássico contínuo); quanticamente o espectro é discreto, com
+  gap positivo (B. Simon, *Ann. Phys.* 146 (1983) 209–220). O termo `x²y²` aparece em reduções de
+  poucos graus de liberdade da mecânica de matrizes de Yang–Mills SU(2) (termo `[A_i, A_j]²`);
+  em U(1) ele é zero. Passa nos testes T1 (U(1) sem gap) e T6 (sem massa na aproximação quadrática).
+- **Mecanismo (desigualdade de formas):** para `x` fixo, `∫|f′|² + x²y²|f|² dy ≥ |x| ∫|f|² dy`;
+  combinando as duas direções, `H ≥ −½Δ + (|x| + |y|)/2`.
+- **Evidência numérica (GPT; conferida independentemente por Claude, 02/12/2026):** diferenças
+  finitas com Dirichlet na caixa `[−L, L]²`. Com malha `h = 0,2 / 0,1 / 0,05` e `L = 8`:
+  `E₀ = 1,10485 / 1,10738 / 1,10801`, gap `= 1,26280 / 1,26852 / 1,26994` (limite ≈ 1,270);
+  gap idêntico para `L = 8` e `L = 12`. Modelo livre na mesma caixa: gap `3π²/256 ≈ 0,1157 → 0`.
+  O primeiro excitado é um dubleto: setores (ímpar em `x`, par em `y`) e (par em `x`, ímpar em `y`),
+  ligados pela troca `x ↔ y` (grupo de simetria gerado por `x ↦ −x`, `y ↦ −y`, `x ↔ y`); `E₃` é simples.
+  Evidência numérica, não prova.
+- **Lean (`ToyModel_X2Y2.lean`) — ⚪ proposto, aguardando autorização do revisor.** Escopo:
+  (1) desigualdade transversal para funções de suporte compacto; (2) combinação 2D via Fubini;
+  (3) cota inferior da forma quadrática e controle das caudas. Trabalhar com formas quadráticas,
+  sem construir o operador autoadjunto. **Fora do escopo:** espectro discreto, compacidade de
+  Rellich, gap espectral (infraestrutura ausente no Mathlib).
+- **Limite:** 2 graus de liberdade. Até Yang–Mills 4D faltam infinitos modos, renormalização
+  (soma divergente dos pontos zero) e volume infinito — a mesma muralha de B3.4 e G7.
+
 ### Caminho até o enunciado do Clay
 
 | Etapa | Cor |
