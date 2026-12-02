@@ -334,6 +334,7 @@ theorem two_N_eq_zero (hLN : L = 2 * N) : (2 : ZMod L) * (N : ZMod L) = 0 := by
   push_cast at h
   exact h
 
+omit [NeZero L] in
 theorem val_sub_cAt (hLN : L = 2 * N) {j m : ℕ} (hj : 2 ^ (j + 1) ≤ N) (hm : m < 2 ^ (j + 1)) :
     ((m : ZMod L) - cAt N j).val = m + N - 2 ^ (j + 1) := by
   have e : (m : ZMod L) - cAt N j = ((m + N - 2 ^ (j + 1) : ℕ) : ZMod L) := by
@@ -392,6 +393,7 @@ theorem plaq_links_posAt (hLN : L = 2 * N) {κ d1 d2 : Fin 4} (h12 : d1 < d2) {j
       (show n + (if d2 = κ then 1 else 0) < 2 ^ (j + 1) by omega)
 
 /-- **The reflection maps the window `{0, …, 2^{j+1} − 1}` onto `{2^{j+1}, …, 2^{j+2} − 1}`.** -/
+omit [NeZero L] in
 theorem rbase_window (hLN : L = 2 * N) {κ d1 d2 : Fin 4} {j n : ℕ} {b : Torus4D L}
     (hn : b κ = (n : ZMod L)) (hlt : n + dl κ d1 d2 < 2 ^ (j + 1)) :
     rbase κ (cAt N j) d1 d2 b κ = ((2 ^ (j + 2) - 1 - n - dl κ d1 d2 : ℕ) : ZMod L) := by
@@ -552,6 +554,7 @@ theorem step_card (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (hj : 2 ^ (j + 1) ≤
   ring
 
 /-- Doubling does not change the coordinates other than `κ`. -/
+omit [NeZero L] in
 theorem step_other {κ : Fin 4} {c : ZMod L} {Q : Finset (Torus4D L)} {T : Finset (Fin 4)}
     (hκT : κ ∉ T) (hQ : ∀ b ∈ Q, ∀ ν ∈ T, b ν = 0) :
     ∀ b ∈ Q ∪ Q.image (rbase κ c d1 d2), ∀ ν ∈ T, b ν = 0 := by
@@ -624,11 +627,12 @@ def chessQ (k : ℕ) : Finset (Torus4D L) :=
 /-- **Chessboard inequality and count, at the origin.** -/
 theorem chessboard_origin (hLN : L = 2 * N) {k : ℕ} (hNk : N = 2 ^ k) {β : ℝ} (hβ : 0 ≤ β) :
     (chessQ (d1 := d1) (d2 := d2) (L := L) N k).card = N ^ 4 ∧
-      probBad h12 θ β {0} ^ (N ^ 4) ≤
+      probBad h12 θ β ({0} : Finset (Torus4D L)) ^ (N ^ 4) ≤
         probBad h12 θ β (chessQ (d1 := d1) (d2 := d2) (L := L) N k) := by
-  set x := probBad h12 θ β {0} with hxdef
+  set x := probBad h12 θ β ({0} : Finset (Torus4D L)) with hxdef
   have hx0 : 0 ≤ x := probBad_nonneg h12 θ β _
-  have h0 := iterDir_spec h12 θ hLN hNk hβ 0 (T := {1, 2, 3}) (by decide) (Q := {0})
+  have h0 := iterDir_spec h12 θ hLN hNk hβ 0 (T := {1, 2, 3}) (by decide)
+    (Q := ({0} : Finset (Torus4D L)))
     (by simp) (by simp) hx0 (by simp [hxdef]) k le_rfl
   obtain ⟨_, c0, t0, p0⟩ := h0
   have h1 := iterDir_spec h12 θ hLN hNk hβ 1 (T := {2, 3}) (by decide)
