@@ -60,7 +60,7 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
   o ganho é eliminar a hipótese de densidade de `energyGap_of_decay` e `energyGap_of_lattice_decay`.
   Rebase e PR só com decisão do revisor.
 
-### Frente A — G6, acoplamento fraco: controle de defeitos — 🟢 (auditoria pendente)
+### Frente A — G6, acoplamento fraco: controle de defeitos — 🟢 (auditoria concluída, sem bloqueio)
 
 - **Responsável:** Claude.
 - **Branch:** `g6-weak-field` @ `9c48703` (63 commits à frente do `main`).
@@ -82,7 +82,24 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
   constantes independentes de `L`.
 - **Limites:** estimativas clássicas (Peierls / chessboard) verificadas por máquina. Não dão
   decaimento de correlações, lacuna em acoplamento fraco nem limite contínuo.
-- **Próximo passo:** auditoria do PR #4 pelo revisor.
+- **Auditoria matemática independente (02/12/2026): sem bloqueio.** Conferidos: simetrias e
+  positividade por reflexão; chessboard e cópias de células (contagem `N⁴`); cobertura por cinco
+  grades; normalização de Peierls (`96N⁴` plaquetas, `64N⁴` links; a raiz `N⁴` leva `v^{−64N⁴}` a
+  `v^{−64}`); cauda de aglomerados (grau 20, `20^k C_k ≤ 80^k`, sem independência escondida); bola de
+  Haar `v ≥ ρ³/5100`; DLR e concentração em blocos; gauge axial e aproximação quadrática. Nenhuma
+  correção pedida no `g6-weak-field`.
+- **Ressalvas de escopo (devem continuar visíveis):**
+  - `G6_ChessboardBound` (cota de uma plaqueta) vale para toros diádicos `L = 2^{k+1}`
+    (hipótese `N = 2^k` no código);
+  - Peierls global e cauda de aglomerados valem para `L = 2N`, `N` par, `N ≥ 2` (`L` múltiplo de 4):
+    "uniforme em `L`" significa uniforme nessa família;
+  - o gauge axial de G6.1 é construção em caixa aberta; não elimina holonomias globais do toro;
+  - I1 quantifica ausência e tamanho de aglomerados de defeitos; não prova contração, mistura nem
+    decaimento;
+  - a concentração global de G6.2 tem normalização dependente do volume; a estimativa condicional
+    em blocos exige exterior admissível e depende do tamanho do bloco.
+- **Próximo passo:** PR #4 permanece draft, **sem merge**; o merge exige autorização explícita do
+  responsável do repositório. Auditoria aprovada não resolve G6.5.
 
 ### I2 — critério condicional de tamanho finito — 🟠 (pausado)
 
@@ -115,8 +132,8 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
 | B1 — ferramentas abstratas | texto não recuperado | ⚪ |
 | B2 — `PeierlsNotEnough` | **texto congelado em 02/12/2026** (PR #6, `front-b-gpt` @ `f902044`). Medida **artificial** gauge-invariante, com `Z = ±1` numa única fatia temporal: todas as plaquetas triviais e `Cov(P_x, P_y) = 1` para qualquer `N_t`, inclusive no toro de lado par da Frente A. **Não** é a medida de Wilson. Lean não iniciado (não autorizado). O contraexemplo físico U(1) (Guth 1980; Fröhlich–Spencer 1982) é investigação independente, não iniciada | 🟡 |
 | B3.1.1–B3.1.5 — geometria, defeito, gauge, hierarquia pai/filhos, monotonia, densidade | **texto congelado em 02/12/2026** (PR #6). Lean não iniciado (não autorizado) | 🟡 |
-| B3.1.6–B3.1.8 — cauda de bloco ruim `μ_β(Q ruim) ≤ C(6ℓ⁴, m)·r^m ≤ κ^m` | **congelamento condicional**: depende de `G6.bad_le_rP`, que está só no `g6-weak-field` (PR #4, em auditoria) | 🟡 |
-| B3.2 — lei efetiva | não iniciado; **bloqueado** até a auditoria do PR #4 resolver a dependência de B3.1.6–B3.1.8 | ⚪ |
+| B3.1.6–B3.1.8 — cauda de bloco ruim `μ_β(Q ruim) ≤ C(6ℓ⁴, m)·r^m ≤ κ^m` | **congelamento condicional**: depende de `G6.bad_le_rP` (só no `g6-weak-field`, PR #4). Auditoria do PR #4 concluída sem bloqueio em 02/12/2026; **reavaliação de B3.1.6–B3.1.8 pendente de decisão do revisor** | 🟡 |
+| B3.2 — lei efetiva | não iniciado; **bloqueado** até o revisor decidir sobre B3.1.6–B3.1.8 | ⚪ |
 | B3.3 — defeitos em todas as escalas | não iniciado (há só a versão de uma escala, Frente A) | ⚪ |
 | B3.4 — contração entre escalas | **lacuna central** | 🟠 |
 | B3.5 — decaimento uniforme em `L` | depende de B3.4 | 🟠 |
@@ -125,7 +142,8 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
   na versão final. Decisão do revisor: congelar B2 e B3.1.1–B3.1.5; B3.1.6–B3.1.8 condicionais ao PR #4.
 - **Cor:** a legenda não tem cor para "texto congelado sem Lean"; por isso esses itens seguem 🟡
   (falta a validação por CI e auditoria de axiomas). Texto congelado não é teorema formalizado.
-- **Próximo passo:** auditoria do PR #4. **B3.2 continua bloqueado até lá.**
+- **Próximo passo:** revisor decide sobre B3.1.6–B3.1.8 à luz da auditoria do PR #4.
+  **B3.2 continua bloqueado até lá.**
 
 #### Corolário de Peierls para blocos — 🟡 (aprovado condicionalmente; sem Lean)
 
@@ -207,7 +225,7 @@ Yang–Mills 4D.
 | Branch | Situação | Decisão |
 |---|---|---|
 | `main` @ `ffb42cb` | G5 concluído | — |
-| `g6-weak-field` @ `9c48703` | Frente A; PR #4 (draft) | auditoria; não fazer merge |
+| `g6-weak-field` @ `9c48703` | Frente A; PR #4 (draft) | auditoria concluída sem bloqueio; não fazer merge sem autorização |
 | `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | revisado (correto); preservar; rebase e PR só com decisão do revisor |
 | `roadmap` | este documento | PR #5 (draft) |
 | `front-b-gpt` @ `f902044` | Frente B: `FRONT_B_GPT.md` (B2, B3.1), responsável GPT | PR #6 (draft); não fazer merge sem autorização |
