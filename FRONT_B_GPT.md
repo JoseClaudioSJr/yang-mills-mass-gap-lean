@@ -77,10 +77,10 @@ e $J\geq0$ com $L_0^J\mid L$. Defina $\ell_j=L_0^j$, para $j=0,\ldots,J$.
 Nas hipóteses da Frente A também escrevemos $L=2N$, N par e $N\geq2$; N não é o lado
 do bloco.
 
-Uma plaqueta é $p=(x;\mu,\nu)$, $1\leq\mu<\nu\leq4$. Para Q subconjunto de sítios, defina
+Uma plaqueta é $p=(x;\mu,\nu)$, $0\leq\mu<\nu\leq3$. Para Q subconjunto de sítios, defina
 
 $$
-\mathcal P(Q)=\{(x;\mu,\nu):x\in Q,\ 1\leq\mu<\nu\leq4\}.
+\mathcal P(Q)=\{(x;\mu,\nu):x\in Q,\ 0\leq\mu<\nu\leq3\}.
 $$
 
 Plaquetas são contadas pelo sítio-base; os links podem alcançar a fronteira. Q é apenas
@@ -163,7 +163,7 @@ $$
 \operatorname{dens}_j(U)=\frac{|\mathcal B_j(U)|}{|\mathcal Q_j|}.
 $$
 
-Usamos dens para a densidade; $\\rho$ fica reservado ao raio da bola de Haar $B_\rho$.
+Usamos dens para a densidade; $\rho$ fica reservado ao raio da bola de Haar $B_\rho$.
 A monotonia é determinística e não afirma independência dos filhos.
 
 ## B3.1.6 Cota de Peierls formalizada
