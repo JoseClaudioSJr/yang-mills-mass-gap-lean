@@ -938,3 +938,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.indicator_badOf_local
 #print axioms YangMillsMassGap.G6.rpForm_badOf
 #print axioms YangMillsMassGap.G6.chess_step
+#print axioms YangMillsMassGap.G6.offsets5_covers
+#print axioms YangMillsMassGap.G6.not_covers_four
+#print axioms YangMillsMassGap.G6.exists_fits
+#print axioms YangMillsMassGap.G6.bad_pow_five_le
