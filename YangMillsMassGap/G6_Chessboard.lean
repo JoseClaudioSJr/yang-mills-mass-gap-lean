@@ -344,6 +344,7 @@ theorem val_sub_cAt (hLN : L = 2 * N) {j m : ℕ} (hj : 2 ^ (j + 1) ≤ N) (hm :
     linear_combination (-1 : ZMod L) * two_N_eq_zero hLN
   rw [e, ZMod.val_natCast_of_lt (show m + N - 2 ^ (j + 1) < L by omega)]
 
+omit [NeZero L] in
 theorem posAt_of_coord (hLN : L = 2 * N) {κ : Fin 4} {j m : ℕ} (hj : 2 ^ (j + 1) ≤ N)
     {ℓ : Link (Torus4D L)} (hm : ℓ.site κ = (m : ZMod L))
     (hlt : m + (if ℓ.dir = κ then 1 else 0) < 2 ^ (j + 1)) : posAt N κ (cAt N j) ℓ := by
@@ -392,8 +393,8 @@ theorem plaq_links_posAt (hLN : L = 2 * N) {κ d1 d2 : Fin 4} (h12 : d1 < d2) {j
   · exact posAt_of_coord hLN hj (m := n) hn
       (show n + (if d2 = κ then 1 else 0) < 2 ^ (j + 1) by omega)
 
-/-- **The reflection maps the window `{0, …, 2^{j+1} − 1}` onto `{2^{j+1}, …, 2^{j+2} − 1}`.** -/
 omit [NeZero L] in
+/-- **The reflection maps the window `{0, …, 2^{j+1} − 1}` onto `{2^{j+1}, …, 2^{j+2} − 1}`.** -/
 theorem rbase_window (hLN : L = 2 * N) {κ d1 d2 : Fin 4} {j n : ℕ} {b : Torus4D L}
     (hn : b κ = (n : ZMod L)) (hlt : n + dl κ d1 d2 < 2 ^ (j + 1)) :
     rbase κ (cAt N j) d1 d2 b κ = ((2 ^ (j + 2) - 1 - n - dl κ d1 d2 : ℕ) : ZMod L) := by
@@ -518,6 +519,7 @@ theorem win_mono {κ : Fin 4} {w w' : ℕ} (hw : w ≤ w') {b : Torus4D L}
   obtain ⟨n, hn, hlt⟩ := hb
   exact ⟨n, hn, by omega⟩
 
+omit [NeZero L] in
 /-- After a doubling step the set is in the window of width `2^{j+2}`. -/
 theorem step_win (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (_hj : 2 ^ (j + 1) ≤ N)
     {Q : Finset (Torus4D L)} (hQ : ∀ b ∈ Q, Win κ d1 d2 (2 ^ (j + 1)) b) :
@@ -531,6 +533,7 @@ theorem step_win (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (_hj : 2 ^ (j + 1) ≤
     have hd := dl_le_one κ d1 d2
     exact ⟨_, rbase_window hLN hn hlt, by omega⟩
 
+omit [NeZero L] in
 /-- **The copies are distinct**: a doubling step doubles the number of plaquettes. -/
 theorem step_card (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (hj : 2 ^ (j + 1) ≤ N)
     {Q : Finset (Torus4D L)} (hQ : ∀ b ∈ Q, Win κ d1 d2 (2 ^ (j + 1)) b) :
@@ -553,8 +556,8 @@ theorem step_card (hLN : L = 2 * N) {κ : Fin 4} {j : ℕ} (hj : 2 ^ (j + 1) ≤
     Finset.card_image_of_injective _ (rbase_injective κ (cAt N j) d1 d2)]
   ring
 
-/-- Doubling does not change the coordinates other than `κ`. -/
 omit [NeZero L] in
+/-- Doubling does not change the coordinates other than `κ`. -/
 theorem step_other {κ : Fin 4} {c : ZMod L} {Q : Finset (Torus4D L)} {T : Finset (Fin 4)}
     (hκT : κ ∉ T) (hQ : ∀ b ∈ Q, ∀ ν ∈ T, b ν = 0) :
     ∀ b ∈ Q ∪ Q.image (rbase κ c d1 d2), ∀ ν ∈ T, b ν = 0 := by
