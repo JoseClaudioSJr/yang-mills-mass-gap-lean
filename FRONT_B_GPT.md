@@ -1,460 +1,270 @@
-# Frente B — restauração de B2 e B3.1 (rascunho do GPT)
+# Frente B — B2 e B3.1 (versão revista)
 
-Data: 02/12/2026
+> Rascunho para revisão matemática. Nenhuma declaração Lean nova. Não altera main, G5,
+> g6-weak-field, g6-spectral ou roadmap. B2 e B3.1 continuam amarelos.
 
-> **Estado desta entrega:** documentação matemática para revisão. Não contém Lean, não altera
-> \`main\`, não altera os branches G5, não altera \`g6-weak-field\`, \`g6-spectral\` ou \`roadmap\`,
-> e não pede merge. B2 e B3.1 continuam amarelos até revisão e congelamento explícitos.
+# B2 — PeierlsNotEnough
 
-## Nota sobre a restauração
+Considere $\Lambda=\mathbb Z/N_t\mathbb Z\times(\mathbb Z/L_s\mathbb Z)^3$, com $N_t\geq1$.
+Tome $g_x\in SU(2)$ independentes com Haar normalizada e, independentemente, uma variável
+central $Z\in\{-1,+1\}$ equiprovável.
 
-O texto-fonte anterior de B3.1 não está preservado no branch \`main\`, no branch \`roadmap\` nem
-nos arquivos recuperáveis desta tarefa. Por isso, o texto abaixo é uma **reconstrução matemática
-completa**, feita a partir do contrato e das fórmulas-resumo que permaneceram em \`ROADMAP.md\`;
-não afirmo que seja uma recuperação literal, palavra por palavra, do texto perdido.
+Ponha Z em uma única fatia temporal:
 
-Foram incorporadas as três correções registradas pelo revisor:
+$$
+V_0(t,\mathbf x)=
+\begin{cases}
+ZI_2,&t=0,\\
+I_2,&t\neq0,
+\end{cases}
+\qquad V_j(t,\mathbf x)=I_2\quad(j=1,2,3).
+$$
 
-1. \(L\) é o lado do toro; \(\ell\) é o lado do bloco. \(N\) só aparece quando se usa a
-   convenção de G6 \(L=2N\).
-2. O limiar local é \(\theta=\varepsilon^2/4\), e uma plaqueta é ruim quando
-   \(d_p\geq\theta\), não quando \(d_p>\theta\).
-3. Um bloco é um **subconjunto do toro**. Não se impõe uma condição periódica própria dentro
-   do bloco, nem se chama o bloco de “cubo periódico”.
+Defina $U_\mu(x)=g_xV_\mu(x)g_{x+\widehat\mu}^{-1}$ e seja $\mu_{\mathrm{art}}$ a lei de U.
 
----
+Para qualquer transformação de gauge fixa h, a configuração transformada é obtida trocando
+$g_x$ por $h_xg_x$. A invariância à esquerda de Haar preserva a lei conjunta; portanto
 
-# B2 — \`PeierlsNotEnough\`
-
-## B2.1. O que se quer refutar
-
-A afirmação a ser refutada é uma implicação lógica demasiado forte:
-
-\[
-\text{cotas de Peierls para defeitos locais}
-\quad\Longrightarrow\quad
-\text{mistura ou decaimento de correlações de observáveis não locais}.
-\]
-
-As cotas de Peierls controlam eventos em que muitas plaquetas têm defeito. Elas não controlam,
-por si sós, graus de liberdade globais que não são detectados pela curvatura local — em
-particular, holonomias ao longo de ciclos não contráteis do toro.
-
-O contraexemplo abaixo é deliberadamente **artificial**. Ele demonstra a insuficiência lógica
-de uma hipótese formulada apenas em termos de defeitos locais. **Não** é a medida de Gibbs de
-Wilson e **não** afirma que a medida de Wilson SU(2) tenha esse comportamento.
-
-## B2.2. Construção da medida artificial
-
-Considere o toro finito
-
-\[
-\Lambda=\mathbb Z/N_t\mathbb Z\times(\mathbb Z/L_s\mathbb Z)^3,
-\]
-
-com \(N_t\) ímpar. Em cada sítio \(x\in\Lambda\), tome \(g_x\in SU(2)\) independentes,
-distribuídos segundo a medida de Haar normalizada. Tome também, independentemente dos \(g_x\),
-uma variável central
-
-\[
-Z\in\{-1,+1\},\qquad
-\mathbb P(Z=1)=\mathbb P(Z=-1)=\tfrac12.
-\]
-
-Defina uma configuração de referência \(V\) por
-
-\[
-V_0(x)=Z\,I_2,\qquad V_j(x)=I_2\quad (j=1,2,3),
-\]
-
-e a configuração aleatória
-
-\[
-U_\mu(x)=g_x\,V_\mu(x)\,g_{x+\hat\mu}^{-1}.
-\]
-
-Seja \(\mu_{\mathrm{art}}\) a lei de \(U\), isto é, a imagem da lei conjunta de
-\((Z,(g_x)_{x\in\Lambda})\) por essa aplicação.
-
-### Gauge-invariância da própria medida
-
-Para qualquer transformação de gauge fixa \(h:\Lambda\to SU(2)\), a transformação de \(U\)
-é obtida substituindo \(g_x\) por \(g'_x=h_xg_x\). Pela invariância à esquerda da medida de
-Haar, a família \((g'_x)_x\) continua independente e Haar, e continua independente de \(Z\).
-Logo
-
-\[
+$$
 (h\cdot)_*\mu_{\mathrm{art}}=\mu_{\mathrm{art}}.
-\]
+$$
 
-Portanto, **a própria medida** \(\mu_{\mathrm{art}}\) é gauge-invariante; não se está afirmando
-apenas que alguns eventos escolhidos têm probabilidades gauge-invariantes.
+A configuração V é plana. Nas plaquetas temporais-espaciais da fatia t=0, os links temporais
+contribuem Z e Z^{-1}; como Z é central e Z^2=I, o produto é I. Nas outras plaquetas todos
+os links relevantes são I. Logo, em todo o suporte da medida,
 
-## B2.3. Todos os defeitos de plaqueta são nulos
+$$
+U_p=I_2,\qquad d_p(U)=1-\frac12\operatorname{Re}\operatorname{Tr}(U_p)=0.
+$$
 
-A configuração \(V\) é plana: o produto de links em qualquer plaqueta é \(I_2\). A transformação
-de gauge apenas conjuga a holonomia da plaqueta. Assim, para toda configuração no suporte de
-\(\mu_{\mathrm{art}}\),
+Assim, para theta>0 e todo conjunto não vazio S,
+$\mu_{\mathrm{art}}(d_p\geq\theta\ \forall p\in S)=0$.
 
-\[
-U_p=I_2,\qquad
-d_p(U):=1-\tfrac12\operatorname{Re}\operatorname{Tr}(U_p)=0.
-\]
+Defina a linha de Polyakov
 
-Em particular, para todo \(\theta>0\), toda plaqueta é boa. Para qualquer conjunto finito
-\(S\) de plaquetas,
-
-\[
-\mu_{\mathrm{art}}\bigl(d_p\geq\theta\ \text{para todo }p\in S\bigr)=0
-\quad\text{se }S\ne\varnothing.
-\]
-
-Logo a medida satisfaz, trivialmente, qualquer cota superior de tipo Peierls para esses eventos,
-inclusive cotas exponenciais arbitrariamente fortes.
-
-## B2.4. As linhas de Polyakov continuam perfeitamente correlacionadas
-
-Para uma posição espacial \(\mathbf x\), defina a linha de Polyakov normalizada
-
-\[
+$$
 P_{\mathbf x}(U)=\frac12\operatorname{Tr}
 \left(\prod_{t=0}^{N_t-1}U_0(t,\mathbf x)\right).
-\]
+$$
 
-O produto telescopa:
+Os fatores g telescopam e Z aparece uma única vez:
 
-\[
+$$
 \prod_{t=0}^{N_t-1}U_0(t,\mathbf x)
-=Z^{N_t}g_{(0,\mathbf x)}g_{(N_t,\mathbf x)}^{-1}
-=Z^{N_t}I_2.
-\]
+=g_{(0,\mathbf x)}(ZI_2)g_{(N_t,\mathbf x)}^{-1}
+=ZI_2.
+$$
 
-Como \(N_t\) é ímpar,
+Portanto $P_{\mathbf x}=Z$ para todo N_t, par ou ímpar, e para quaisquer x,y,
 
-\[
-P_{\mathbf x}(U)=Z.
-\]
+$$
+\mathbb E[P_{\mathbf x}]=0,\quad
+\mathbb E[P_{\mathbf x}P_{\mathbf y}]=1,\quad
+\operatorname{Cov}(P_{\mathbf x},P_{\mathbf y})=1.
+$$
 
-Consequentemente, para quaisquer posições espaciais \(\mathbf x,\mathbf y\),
+A simetria da lei de Z realiza a simetria de centro que troca o sinal da linha de Polyakov.
+O exemplo mostra que controle de defeitos locais, isoladamente, não implica mistura. Não é
+a medida de Gibbs de Wilson, não é contraexemplo físico para Wilson SU(2), não prova ausência
+de lacuna de massa e não substitui a investigação física U(1).
 
-\[
-\mathbb E_{\mu_{\mathrm{art}}}[P_{\mathbf x}]=0,\qquad
-\mathbb E_{\mu_{\mathrm{art}}}[P_{\mathbf x}P_{\mathbf y}]=1,
-\]
+# B3.1 — hierarquia multiescala e tipicidade
 
-e, portanto,
+## B3.1.1 Geometria
 
-\[
-\operatorname{Cov}_{\mu_{\mathrm{art}}}(P_{\mathbf x},P_{\mathbf y})=1.
-\]
+Fixe $\Lambda_L=(\mathbb Z/L\mathbb Z)^4$. L é o lado do toro. Tome $L_0\geq2$ inteiro
+e $J\geq0$ com $L_0^J\mid L$. Defina $\ell_j=L_0^j$, para $j=0,\ldots,J$.
+Nas hipóteses da Frente A também escrevemos $L=2N$, N par e $N\geq2$; N não é o lado
+do bloco.
 
-A covariância não decai com a distância, embora todos os defeitos locais de plaqueta sejam
-identicamente nulos.
+Uma plaqueta é $p=(x;\mu,\nu)$, $1\leq\mu<\nu\leq4$. Para Q subconjunto de sítios, defina
 
-## B2.5. Conclusão e fronteira lógica
+$$
+\mathcal P(Q)=\{(x;\mu,\nu):x\in Q,\ 1\leq\mu<\nu\leq4\}.
+$$
 
-O exemplo estabelece apenas:
+Plaquetas são contadas pelo sítio-base; os links podem alcançar a fronteira. Q é apenas
+subconjunto do toro, sem condição de contorno própria.
 
-\[
-\boxed{\text{controle de defeitos locais, isoladamente, não implica mistura de observáveis
-não locais.}}
-\]
+## B3.1.2 Defeito e gauge
 
-A razão é concreta: os plaquetes veem a curvatura local, mas não detectam o grau de liberdade
-global \(Z\), que fixa a holonomia temporal.
+$$
+U_{\mu\nu}(x)=
+U_\mu(x)U_\nu(x+\widehat\mu)
+U_\mu(x+\widehat\nu)^{-1}U_\nu(x)^{-1}.
+$$
 
-**O que o exemplo não estabelece:**
+A transformação $U_\mu^g(x)=g(x)U_\mu(x)g(x+\widehat\mu)^{-1}$ implica
 
-- não é a medida de Gibbs de Wilson
-  \(d\mu_\beta\propto e^{-S_\beta(U)}\,dU\);
-- não é um contraexemplo físico para a teoria de Wilson SU(2);
-- não prova ausência de lacuna de massa na medida de Wilson;
-- não substitui a investigação separada do caso físico U(1).
+$$
+U_{\mu\nu}^g(x)=g(x)U_{\mu\nu}(x)g(x)^{-1}.
+$$
 
-Assim, B2 justifica a exigência de um ingrediente adicional de controle infravermelho, mas não
-identifica nem prova qual deve ser esse ingrediente. O item continua **amarelo** até revisão
-independente e, depois, eventual formalização Lean autorizada.
+Defina
 
----
+$$
+d_p(U)=1-\frac12\operatorname{Re}\operatorname{Tr}(U_p)
+=\frac14\|U_p-I_2\|_F^2.
+$$
 
-# B3.1 — dicionário multiescala e tipicidade de blocos
+A igualdade é formalizada em G6.1 como **plaqTerm_eq_fro2**. Assim
+$d_p(U^g)=d_p(U)$ e $0\leq d_p(U)\leq2$. Ponha $\theta=\varepsilon^2/4$;
+plaqueta ruim significa $d_p\geq\theta$.
 
-## B3.1.1. Geometria e convenções
+## B3.1.3 Defeito médio
 
-Fixe um toro finito de lado \(L\),
+Para Q não vazio,
 
-\[
-\Lambda_L=(\mathbb Z/L\mathbb Z)^4.
-\]
+$$
+D(Q;U)=\frac1{|\mathcal P(Q)|}\sum_{p\in\mathcal P(Q)}d_p(U)
+=\frac1{6|Q|}\sum_{p\in\mathcal P(Q)}d_p(U).
+$$
 
-O símbolo \(L\) sempre denota o lado do toro. Um bloco de lado \(\ell\) terá
-\(1\leq\ell\leq L\). Quando forem usadas as hipóteses específicas de G6, escreveremos
-\(L=2N\), com \(N\) par e \(N\geq2\); \(N\) não é o lado do bloco.
+Logo $D(Q;U^g)=D(Q;U)$. Fixe $\theta<\eta<2$; Q é ruim se $D(Q;U)\geq\eta$.
 
-Uma plaqueta é representada por \(p=(x;i,j)\), com \(x\in\Lambda_L\) e
-\(1\leq i<j\leq4\). Para um subconjunto \(Q\subseteq\Lambda_L\), definimos as plaquetas
-**baseadas em \(Q\)** por
+## B3.1.4 Partições hierárquicas
 
-\[
-\mathcal P(Q)=
-\{(x;i,j):x\in Q,\ 1\leq i<j\leq4\}.
-\]
+Ponha $\mathcal I_j=\{0,\ldots,L/\ell_j-1\}^4$ e, para $k\in\mathcal I_j$,
 
-Uma plaqueta é contada quando seu sítio-base pertence a \(Q\); seus links podem alcançar a
-fronteira do bloco. Essa convenção fixa a contagem usada abaixo.
+$$
+Q_j(k)=\{\ell_jk+y\pmod L:y\in\{0,\ldots,\ell_j-1\}^4\}.
+$$
 
-Para \(x\in\Lambda_L\), defina o bloco como o subconjunto
+Defina $\mathcal Q_j=\{Q_j(k):k\in\mathcal I_j\}$. Em cada escala, os blocos particionam
+$\Lambda_L$ e $|\mathcal Q_j|=(L/\ell_j)^4$. Cada bloco tem $6\ell_j^4$ plaquetas baseadas.
 
-\[
-Q_\ell(x)=
-\left\{x+y\pmod L:
-y\in\{0,\ldots,\ell-1\}^4\right\}
-\subseteq\Lambda_L.
-\]
+Se $j<J$, os filhos de $Q_{j+1}(k)$ são os blocos $Q_j(L_0k+a)$, para
+$a\in\{0,\ldots,L_0-1\}^4$. São $L_0^4$ blocos disjuntos e sua união é exatamente o pai.
+Como as plaquetas são contadas pelo sítio-base, as plaquetas do pai se particionam sem termo
+de fronteira. Portanto
 
-Não se atribui ao bloco uma nova condição de contorno periódica. Em particular, mesmo quando
-\(Q_\ell(x)\) atravessa a escolha de representante da fronteira do toro, ele continua sendo
-apenas um subconjunto de \(\Lambda_L\). Com a convenção de plaquetas baseadas no bloco,
+$$
+D(Q_{j+1}(k);U)=L_0^{-4}
+\sum_{a\in\{0,\ldots,L_0-1\}^4}D(Q_j(L_0k+a);U).
+\tag{B3.1-parent}
+$$
 
-\[
-\mathcal P_\ell(x):=\mathcal P(Q_\ell(x)),\qquad
-|\mathcal P_\ell(x)|=6\ell^4=:n_\ell.
-\]
+O máximo dos defeitos médios dos filhos é maior ou igual à média. Assim
 
-## B3.1.2. Defeito local
+$$
+D(Q_{j+1}(k);U)\geq\eta
+\Longrightarrow
+\exists a:\ D(Q_j(L_0k+a);U)\geq\eta.
+\tag{B3.1-monotone}
+$$
 
-Para uma configuração de gauge \(U\) e uma plaqueta \(p\), ponha
+## B3.1.5 Blocos ruins e densidade
 
-\[
-d_p(U):=1-\frac12\operatorname{Re}\operatorname{Tr}(U_p)
-       =\frac14\|U_p-I_2\|_F^2.
-\]
+Defina
 
-A igualdade é a identidade exata da normalização SU(2) já usada em G6.1
-(\`plaqTerm_eq_fro2\`). Em particular,
-
-\[
-0\leq d_p(U)\leq2.
-\]
-
-Fixe \(\varepsilon>0\) e use, sem trocar a convenção,
-
-\[
-\theta:=\frac{\varepsilon^2}{4}.
-\]
-
-A plaqueta \(p\) é **ruim** quando
-
-\[
-d_p(U)\geq\theta,
-\]
-
-e **boa** quando \(d_p(U)<\theta\). Assim, “ruim” inclui a igualdade no limiar.
-
-## B3.1.3. Defeito médio de um bloco
-
-Para \(Q=Q_\ell(x)\), defina
-
-\[
-D_\ell(x;U):=
-\frac{1}{n_\ell}\sum_{p\in\mathcal P_\ell(x)}d_p(U)
-=
-\frac{1}{6\ell^4}
-\sum_{p\in\mathcal P_\ell(x)}d_p(U).
-\]
-
-Então \(0\leq D_\ell(x;U)\leq2\). Fixe um limiar de bloco \(\eta\) com
-
-\[
-\theta<\eta<2.
-\]
-
-O bloco \(Q_\ell(x)\) é:
-
-- **bom** se \(D_\ell(x;U)<\eta\);
-- **ruim** se \(D_\ell(x;U)\geq\eta\).
-
-O limiar \(\eta\) é um limiar para a média do bloco; não substitui nem altera o limiar local
-\(\theta\).
-
-## B3.1.4. Várias escalas
-
-Escolha qualquer família finita de escalas
-\(\mathcal L=\{\ell_0,\ldots,\ell_J\}\subseteq\{1,\ldots,L\}\). Para cada escala \(\ell_j\),
-os objetos \(Q_{\ell_j}(x)\), \(\mathcal P_{\ell_j}(x)\), \(n_{\ell_j}\),
-\(D_{\ell_j}(x;U)\) e os rótulos bom/ruim são os definidos acima.
-
-Nesta etapa não se impõe uma razão fixa entre escalas, nem se afirma que uma escala controla
-a seguinte. Uma regra como \(\ell_{j+1}=b\ell_j\), se necessária, terá de ser escolhida e
-justificada numa etapa posterior. B3.1 é o dicionário de objetos, não um teorema de contração
-entre escalas.
-
-## B3.1.5. Hipótese probabilística que vem de G6.4
-
-Para a aplicação à medida de Wilson de G6, escreva
-
-\[
-q_P=
-\frac{e^{-\beta\varepsilon^2/8}}
-     {\nu_1(B_\rho)^{64}},
+$$
+\mathcal B_j(U)=\{Q\in\mathcal Q_j:D(Q;U)\geq\eta\},
 \qquad
-r:=q_P^{1/5}.
-\]
+\operatorname{dens}_j(U)=\frac{|\mathcal B_j(U)|}{|\mathcal Q_j|}.
+$$
 
-Assuma as hipóteses do teorema \`peierls_global\`: toro com \(L=2N\), \(N\) par,
-\(N\geq2\), \(\beta\geq0\), \(\rho>0\),
-\(384\rho^2\leq\varepsilon^2/8\) e \(q_P\leq1\).
-O resultado de G6.4 dá, para todo conjunto finito \(S\) de plaquetas,
+Usamos dens para a densidade; rho fica reservado ao raio da bola de Haar $B_\rho$.
+A monotonia é determinística e não afirma independência dos filhos.
 
-\[
-\mu_\beta\left(d_p(U)\geq\theta\ \text{para todo }p\in S\right)
-\leq r^{|S|}.
+## B3.1.6 Cota de Peierls formalizada
+
+Ponha
+
+$$
+q_P=\frac{\exp(-\beta\varepsilon^2/8)}{\nu_1(B_\rho)^{64}},
+\qquad r=q_P^{1/5}.
+$$
+
+Sob as hipóteses da Frente A ($L=2N$, N par, $N\geq2$, $\beta\geq0$, $\rho>0$,
+$384\rho^2\leq\varepsilon^2/8$ e $q_P\leq1$), está formalizada em
+g6-weak-field/YangMillsMassGap/G6_ClusterTail.lean a declaração
+**YangMillsMassGap.G6.bad_le_rP**:
+
+$$
+\mu_\beta(d_p(U)\geq\theta\ \text{para todo }p\in S)\leq r^{|S|}.
 \tag{B3.1-P}
-\]
+$$
 
-A desigualdade vale para qualquer \(S\), sem hipótese de conexidade. A constante \(r\) é a
-raiz quinta de \(q_P\); não se deve chamar \(r\) de \(q_P\), nem reutilizar \(q\) para a
-constante de blocos.
+Ela vale para todo conjunto finito S de plaquetas, sem conexidade. **Atenção:** a declaração
+está no branch g6-weak-field, associado ao PR #4 ainda em auditoria matemática; não está em
+main.
 
-## B3.1.6. Quantos defeitos locais são necessários para um bloco ruim?
+## B3.1.7 Número mínimo de plaquetas ruins
 
-Fixe \(\ell\), \(x\), e escreva \(n=6\ell^4\). Seja
+Fixe Q=Q_j(k) e escreva $n=6\ell_j^4$. Defina
+$K=|\{p\in\mathcal P(Q):d_p(U)\geq\theta\}|$. Se Q é ruim,
 
-\[
-K_\ell(x;U)=
-\left|\{p\in\mathcal P_\ell(x):d_p(U)\geq\theta\}\right|
-\]
+$$
+\sum_{p\in\mathcal P(Q)}d_p(U)\geq n\eta.
+$$
 
-o número de plaquetas localmente ruins no bloco. Se o bloco é ruim, então
+Nas n-K plaquetas boas temos $d_p<\theta$; nas K ruins, $d_p\leq2$. Portanto
 
-\[
-\sum_{p\in\mathcal P_\ell(x)}d_p(U)\geq n\eta.
-\]
+$$
+\sum_{p\in\mathcal P(Q)}d_p(U)
+\leq(n-K)\theta+2K=n\theta+(2-\theta)K.
+$$
 
-Por outro lado, nas \(n-K_\ell\) plaquetas boas temos \(d_p<\theta\), e nas
-\(K_\ell\) ruins temos \(d_p\leq2\). Portanto,
+Logo
 
-\[
-\sum_{p\in\mathcal P_\ell(x)}d_p(U)
-\leq (n-K_\ell)\theta+2K_\ell
-\leq n\theta+2K_\ell.
-\]
+$$
+K\geq\frac{n(\eta-\theta)}{2-\theta}
+>\frac{n(\eta-\theta)}2,
+$$
 
-Segue que
+com desigualdade estrita porque theta é positivo. Defina
 
-\[
-K_\ell(x;U)>\frac{n(\eta-\theta)}{2}.
-\]
+$$
+m=\left\lfloor\frac{n(\eta-\theta)}2\right\rfloor+1.
+$$
 
-Em particular, com
+Como K é inteiro, Q ruim implica $K\geq m$.
 
-\[
-m:=\left\lfloor\frac{n(\eta-\theta)}{2}\right\rfloor+1,
-\]
+## B3.1.8 Cauda de bloco ruim
 
-temos a inclusão de eventos
+Se Q é ruim, existem pelo menos m plaquetas ruins em Q. União sobre subconjuntos S
+com $|S|=m$ e aplicação de (B3.1-P) dão
 
-\[
-\{D_\ell(x;U)\geq\eta\}
-\subseteq
-\{K_\ell(x;U)\geq m\}.
-\tag{B3.1-count}
-\]
+$$
+\mu_\beta(D(Q;U)\geq\eta)
+\leq \binom{n}{m}r^m.
+$$
 
-Como \(0<\eta-\theta<2\), vale \(1\leq m\leq n\).
+Como $\binom{n}{m}\leq(en/m)^m$ e $m>n(\eta-\theta)/2$, defina
+$\kappa=2er/(\eta-\theta)$. Então
 
-## B3.1.7. Cauda de bloco ruim
+$$
+\mu_\beta(D(Q;U)\geq\eta)
+\leq \binom{6\ell_j^4}{m}r^m\leq\kappa^m.
+$$
 
-A partir de (B3.1-count), se um bloco é ruim existem pelo menos \(m\) plaquetas ruins nele.
-Tomando a união sobre todos os subconjuntos \(S\subseteq\mathcal P_\ell(x)\) com \(|S|=m\),
-e aplicando (B3.1-P), obtemos
+Se $\kappa<1$, como $m>3(\eta-\theta)\ell_j^4$,
 
-\[
-\begin{aligned}
-\mu_\beta(D_\ell(x;U)\geq\eta)
-&\leq
-\sum_{\substack{S\subseteq\mathcal P_\ell(x)\\|S|=m}}
-\mu_\beta(d_p(U)\geq\theta\ \forall p\in S)\\
-&\leq {n\choose m}r^m.
-\end{aligned}
-\tag{B3.1.7a}
-\]
-
-Usando \({n\choose m}\leq(en/m)^m\) e
-\(m>n(\eta-\theta)/2\), segue
-
-\[
-{n\choose m}r^m
+$$
+\mu_\beta(D(Q;U)\geq\eta)
 \leq
-\left(\frac{enr}{m}\right)^m
-\leq
-\left(\frac{2e\,r}{\eta-\theta}\right)^m.
-\]
+\exp\left(-3(\eta-\theta)\log(1/\kappa)\ell_j^4\right).
+$$
 
-Defina, sem confundir com \(q_P\),
+A cota é uniforme no bloco e em L. Pela invariância por translação e linearidade da
+expectativa, a mesma cota vale para $\mathbb E[\operatorname{dens}_j(U)]$; isso não é
+concentração da própria densidade.
 
-\[
-\kappa:=\frac{2e\,r}{\eta-\theta}.
-\]
+## B3.1.9 Fronteira do resultado
 
-Então
+B3.1 fornece partições hierárquicas, identidade pai/filhos, invariância de gauge, monotonia,
+densidade e cauda de bloco. Não fornece independência de filhos, lei efetiva sob condicionamento
+de fronteira, acoplamento de condições de contorno, contração entre escalas, mistura,
+decaimento de correlações ou lacuna espectral. A monotonia apenas propaga a existência de
+algum filho ruim; não é contração.
 
-\[
-\boxed{
-\mu_\beta(D_\ell(x;U)\geq\eta)
-\leq {6\ell^4\choose m}r^m
-\leq\kappa^m.
-}
-\tag{B3.1.7b}
-\]
+B3.2 permanece fechado até o revisor congelar B2 e B3.1. B3.4 (contração) e B3.5
+(decaimento uniforme em L) continuam lacunas laranjas.
 
-Se \(\kappa<1\), como \(m>3(\eta-\theta)\ell^4\), obtemos a forma exponencial
-
-\[
-\boxed{
-\mu_\beta(D_\ell(x;U)\geq\eta)
-\leq
-\exp\!\left(
--3(\eta-\theta)\log(1/\kappa)\,\ell^4
-\right).
-}
-\tag{B3.1.7c}
-\]
-
-As estimativas são uniformes no ponto \(x\) e, sob as hipóteses uniformes de G6.4,
-uniformes no lado do toro \(L\).
-
-## B3.1.8. Alcance exato do resultado
-
-O resultado acima prova tipicidade de blocos bons, desde que \(\kappa<1\). Ele não prova:
-
-- independência ou quase-independência de blocos;
-- uma lei efetiva para variáveis de bloco;
-- estabilidade da lei sob condicionamento em fronteiras;
-- contração de uma atualização entre escalas;
-- mistura uniforme, decaimento de correlações ou lacuna espectral.
-
-A desigualdade é uma cota de probabilidade **não condicionada** para um bloco. Ela não é uma
-cota de Dobrushin, não é um acoplamento entre condições de fronteira e não fornece um
-coeficiente de contração.
-
-**Portanto, B3.1 fecha apenas as definições e a consequência de tipicidade de bloco.**
-B3.2 (lei efetiva) não deve ser iniciado antes de o revisor congelar B2 e B3.1. B3.4 e B3.5
-continuam lacunas matemáticas laranjas.
-
----
-
-## Registro de status proposto
-
-| Item | Entrega neste arquivo | Estado após esta entrega |
-|---|---|---|
-| B2 — \`PeierlsNotEnough\` | Medida artificial explicitamente gauge-invariante; defeitos nulos; covariância de Polyakov igual a 1; fronteira com a medida de Wilson | 🟡 aguardando revisão independente |
-| B3.1 — definições multiescala | Notação \(L/\ell\), blocos como subconjuntos do toro, limiar \(d_p\geq\theta\), média de bloco e cauda de bloco | 🟡 aguardando revisão independente |
-| Lean | Nenhuma declaração nova | não iniciado, conforme regra de aprovação prévia |
-| B3.2 | Não iniciado | ⚪ |
-
-**Perguntas específicas para o revisor:** conferir a construção de B2 (especialmente gauge-invariância
-da lei e telescopagem da linha de Polyakov); conferir a inclusão (B3.1-count), a aplicação de
-Peierls para subconjuntos arbitrários e as constantes \(m\), \(\kappa\) e o expoente
-\(3(\eta-\theta)\). Qualquer divergência de notação ou hipótese deve ser corrigida antes de
-formalização Lean.
+| Item | Estado |
+|---|---|
+| B2 | 🟡 aguardando revisão |
+| B3.1 | 🟡 aguardando revisão |
+| Lean novo de B2/B3.1 | ⚪ não iniciado |
+| B3.2 | ⚪ não iniciado |
+| B3.4 / B3.5 | 🟠 lacunas matemáticas |
