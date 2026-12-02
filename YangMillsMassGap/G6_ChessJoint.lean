@@ -46,6 +46,7 @@ variable {L : ℕ} [NeZero L] {N : ℕ}
 
 /-! ## 1. Arithmetic -/
 
+omit [NeZero L] in
 /-- Doubling turns congruences mod `N` into congruences mod `L = 2N`. -/
 theorem dbl_congr (hLN : L = 2 * N) {u v : ℕ} (h : (u : ZMod N) = (v : ZMod N)) :
     2 * (u : ZMod L) = 2 * (v : ZMod L) := by
@@ -99,15 +100,15 @@ def cform (i j : ℕ) (x δ : ZMod L) : ZMod L :=
   if (i + j) % 2 = 0 then 2 * (j : ZMod L) - 2 * (i : ZMod L) + x
   else 2 * ((i + j + 1 : ℕ) : ZMod L) - 1 - x - δ
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem copy1_dir1 (κ : Fin 4) (i j : ℕ) (p : Plaquette (Torus4D L)) :
     (copy1 κ i j p).dir1 = p.dir1 := rfl
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem copy1_dir2 (κ : Fin 4) (i j : ℕ) (p : Plaquette (Torus4D L)) :
     (copy1 κ i j p).dir2 = p.dir2 := rfl
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem copy1_site_self (κ : Fin 4) (i j : ℕ) (p : Plaquette (Torus4D L)) :
     (copy1 κ i j p).site κ = cform i j (p.site κ) ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) := by
   show (if (i + j) % 2 = 0 then
@@ -130,11 +131,11 @@ theorem copy1_site_apply (ν : Fin 4) (i j : ℕ) (p : Plaquette (Torus4D L)) (�
   · rw [if_neg h]
     exact copy1_site_ne h i j p
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem copy_dir1 (α γ : Fin 4 → ℕ) (p : Plaquette (Torus4D L)) : (copy α γ p).dir1 = p.dir1 :=
   rfl
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem copy_dir2 (α γ : Fin 4 → ℕ) (p : Plaquette (Torus4D L)) : (copy α γ p).dir2 = p.dir2 :=
   rfl
 
@@ -143,9 +144,7 @@ omit [NeZero N] in
 theorem copy_site (α γ : Fin 4 → ℕ) (p : Plaquette (Torus4D L)) (κ : Fin 4) :
     (copy α γ p).site κ = cform (α κ) (γ κ) (p.site κ) ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) := by
   simp only [copy, copy1_site_apply, copy1_dir1, copy1_dir2]
-  first
-    | (fin_cases κ <;> simp)
-    | (fin_cases κ <;> simp +decide)
+  fin_cases κ <;> simp
 
 /-! ## 3. Cells indexed by `ZMod N` -/
 
@@ -153,12 +152,15 @@ theorem copy_site (α γ : Fin 4 → ℕ) (p : Plaquette (Torus4D L)) (κ : Fin 
 def cellMap (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) : Plaquette (Torus4D L) :=
   copy (fun _ => 0) (fun κ => (γ κ).val) p
 
+omit [NeZero L] [NeZero N] in
 theorem cellMap_dir1 (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) :
     (cellMap γ p).dir1 = p.dir1 := rfl
 
+omit [NeZero L] [NeZero N] in
 theorem cellMap_dir2 (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) :
     (cellMap γ p).dir2 = p.dir2 := rfl
 
+omit [NeZero N] in
 theorem cellMap_site (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) (κ : Fin 4) :
     (cellMap γ p).site κ = cform 0 (γ κ).val (p.site κ) ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) :=
   copy_site _ _ p κ
@@ -167,6 +169,7 @@ theorem cellMap_site (γ : Fin 4 → ZMod N) (p : Plaquette (Torus4D L)) (κ : F
 def mirror (κ : Fin 4) (a : ZMod N) (γ : Fin 4 → ZMod N) : Fin 4 → ZMod N :=
   Function.update γ κ (2 * a - 1 - γ κ)
 
+omit [NeZero N] in
 theorem mirror_apply_self (κ : Fin 4) (a : ZMod N) (γ : Fin 4 → ZMod N) :
     mirror κ a γ κ = 2 * a - 1 - γ κ := by
   rw [mirror, Function.update_self]
@@ -273,13 +276,14 @@ open Classical in
 def cell0 (T : Finset (Plaquette (Torus4D L))) : Finset (Plaquette (Torus4D L)) :=
   T.filter (InCell (fun _ => 0))
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 open Classical in
 theorem mem_cell0 {T : Finset (Plaquette (Torus4D L))} {q : Plaquette (Torus4D L)} :
     q ∈ cell0 T ↔ q ∈ T ∧ InCell (fun _ => 0) q := by
   unfold cell0
   exact Finset.mem_filter
 
+omit [NeZero L] [NeZero N] in
 theorem cellMap_injective (γ : Fin 4 → ZMod N) : Function.Injective (cellMap (L := L) γ) :=
   copy_injective _ _
 
@@ -301,6 +305,7 @@ theorem PhiF_nonneg (β θ : ℝ) (g : (Fin 4 → ZMod N) → Finset (Plaquette 
     0 ≤ PhiF β θ g :=
   measureReal_nonneg
 
+omit [NeZero L] in
 theorem realize_eq_union (P : (Fin 4 → ZMod N) → Prop) [DecidablePred P]
     (g : (Fin 4 → ZMod N) → Finset (Plaquette (Torus4D L))) :
     realize g = blockU P g ∪ blockU (fun γ => ¬ P γ) g := by
@@ -457,6 +462,7 @@ def projC {X : Type*} (m : ℕ) (j : Fin 4 → ZMod N) (g : (Fin 4 → ZMod N) �
     (γ : Fin 4 → ZMod N) : X :=
   g (fun κ => if κ.val < m then j κ else γ κ)
 
+omit [NeZero N] in
 theorem step_proj {X : Type*} (m : ℕ) (hm : m < 4) (g : (Fin 4 → ZMod N) → X)
     (j : Fin 4 → ZMod N) (t : ZMod N) :
     (fun γ => projC m j g (Function.update γ ⟨m, hm⟩ t)) =

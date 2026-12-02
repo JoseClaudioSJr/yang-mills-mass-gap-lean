@@ -230,7 +230,7 @@ theorem measureReal_badOf_trans {β : ℝ} (θ : ℝ) (a : Torus4D L)
   rw [hset, measureReal_def, measureReal_def,
     ← Measure.map_apply (measurable_transConfig a) (measurableSet_badOf θ S), ymMeasure_trans]
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 theorem transPlaq_injective (a : Torus4D L) : Function.Injective (transPlaq a) :=
   (transPlaqEquiv a).injective
 
