@@ -962,3 +962,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.copy_inCell
 #print axioms YangMillsMassGap.G6.slabPos_unique
 #print axioms YangMillsMassGap.G6.card_orbitOf
+#print axioms YangMillsMassGap.G6.Chess1D.refl_mem_iff
+#print axioms YangMillsMassGap.G6.Chess1D.prod_sym
+#print axioms YangMillsMassGap.G6.Chess1D.hseq_spec
+#print axioms YangMillsMassGap.G6.Chess1D.hseq_const
+#print axioms YangMillsMassGap.G6.Chess1D.chess1D
