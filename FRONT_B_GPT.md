@@ -9,7 +9,7 @@ Considere $\Lambda=\mathbb Z/N_t\mathbb Z\times(\mathbb Z/L_s\mathbb Z)^3$, com 
 Tome $g_x\in SU(2)$ independentes com Haar normalizada e, independentemente, uma variável
 central $Z\in\{-1,+1\}$ equiprovável.
 
-Ponha Z em uma única fatia temporal:
+Ponha $Z$ em uma única fatia temporal:
 
 $$
 V_0(t,\mathbf x)=
@@ -30,14 +30,14 @@ $$
 $$
 
 A configuração V é plana. Nas plaquetas temporais-espaciais da fatia t=0, os links temporais
-contribuem Z e Z^{-1}; como Z é central e Z^2=I, o produto é I. Nas outras plaquetas todos
+contribuem $Z$ e $Z^{-1}$; como $Z$ é central e $Z^2=I_2$, o produto é I. Nas outras plaquetas todos
 os links relevantes são I. Logo, em todo o suporte da medida,
 
 $$
 U_p=I_2,\qquad d_p(U)=1-\frac12\operatorname{Re}\operatorname{Tr}(U_p)=0.
 $$
 
-Assim, para theta>0 e todo conjunto não vazio S,
+Assim, para $\theta>0$ e todo conjunto não vazio $S$,
 $\mu_{\mathrm{art}}(d_p\geq\theta\ \forall p\in S)=0$.
 
 Defina a linha de Polyakov
@@ -163,7 +163,7 @@ $$
 \operatorname{dens}_j(U)=\frac{|\mathcal B_j(U)|}{|\mathcal Q_j|}.
 $$
 
-Usamos dens para a densidade; rho fica reservado ao raio da bola de Haar $B_\rho$.
+Usamos dens para a densidade; $\\rho$ fica reservado ao raio da bola de Haar $B_\rho$.
 A monotonia é determinística e não afirma independência dos filhos.
 
 ## B3.1.6 Cota de Peierls formalizada
@@ -212,7 +212,7 @@ K\geq\frac{n(\eta-\theta)}{2-\theta}
 >\frac{n(\eta-\theta)}2,
 $$
 
-com desigualdade estrita porque theta é positivo. Defina
+com desigualdade estrita porque $\\theta>0$. Defina
 
 $$
 m=\left\lfloor\frac{n(\eta-\theta)}2\right\rfloor+1.
