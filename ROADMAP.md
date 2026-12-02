@@ -163,5 +163,5 @@ Isso estabelece a tipicidade dos blocos bons, mas **não** implica mistura, deco
 | `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | preservar; sem rebase automático nem arquivamento antes da revisão matemática |
 | `roadmap` | este documento | PR para revisão |
 | `g5-su2-finite` @ `018e6a1`, `g5-su2-from-setup-ci` @ `8fac135` | rascunhos G5-A de 30/11, superados por `G5A_SU2.lean` no `main` | **arquivados por registro, não apagados** |
-| `g5-su2`, `g5-su2-c2-prep`, `g5-su2-d3-base`, `g5c2-insert`, `g5c2-transfer`, `g5c4-strong-coupling`, `g5c5-strong-coupling`, `setup-ci` | verificados: ancestrais do `main`, 0 commits exclusivos | exclusão autorizada; pendente (a sessão do Claude não tem permissão de apagar refs) |
+| `g5-su2`, `g5-su2-c2-prep`, `g5-su2-d3-base`, `g5c2-insert`, `g5c2-transfer`, `g5c4-strong-coupling`, `g5c5-strong-coupling`, `setup-ci` | verificados: ancestrais do `main`, 0 commits exclusivos | **excluídos em 02/12/2026** (pelo responsável do repositório; conteúdo preservado no `main`) |
 | `g5c3-finite-decay`, `quarantine/g5c3-four-commits-407f94e`, `backup/g5c3-finite-decay-tip-407f94e` | mesmo commit `407f94e` | **quarentena: intocável** |
