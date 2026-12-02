@@ -274,10 +274,11 @@ def cell0 (T : Finset (Plaquette (Torus4D L))) : Finset (Plaquette (Torus4D L)) 
   T.filter (InCell (fun _ => 0))
 
 omit [NeZero N] in
+open Classical in
 theorem mem_cell0 {T : Finset (Plaquette (Torus4D L))} {q : Plaquette (Torus4D L)} :
     q ∈ cell0 T ↔ q ∈ T ∧ InCell (fun _ => 0) q := by
   unfold cell0
-  rw [Finset.mem_filter]
+  exact Finset.mem_filter
 
 theorem cellMap_injective (γ : Fin 4 → ZMod N) : Function.Injective (cellMap (L := L) γ) :=
   copy_injective _ _
