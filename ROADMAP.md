@@ -53,7 +53,8 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
   (`energyGap_of_centered_field_decay`, `massGap_of_centered_field_decay`).
   **Conteúdo exclusivo, não presente no `main`**: elimina a hipótese de densidade de
   `energyGap_of_decay`. O decaimento continua sendo hipótese.
-- **Responsável:** decisão do revisor (rebase + PR, ou arquivar).
+- **Decisão:** preservar o branch (3 commits exclusivos, 103 atrás do `main`, CI verde em 30/11).
+  Sem rebase automático e sem arquivamento antes de uma revisão matemática de `FieldDecay.lean`.
 
 ### Frente A — G6, acoplamento fraco: controle de defeitos — 🟢 (auditoria pendente)
 
@@ -108,14 +109,15 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
 | Item | Situação | Cor |
 |---|---|---|
 | B1 — ferramentas abstratas | texto não recuperado | ⚪ |
-| B2 — `PeierlsNotEnough` | demonstração não recuperada; há um contraexemplo elementar sugerido (medida de holonomia constante: zero defeitos, laços de Polyakov correlacionados) e o contraexemplo físico U(1) (Guth 1980; Fröhlich–Spencer 1982), que exige provar G6.4 para U(1) | ⚪ |
-| B3.1 — escalas e blocos renormalizados | não iniciado | ⚪ |
+| B2 — `PeierlsNotEnough` | contraexemplo de holonomia constante redigido; revisão independente e Lean pendentes. Usa uma medida **artificial** gauge-invariante (zero defeitos, laços de Polyakov correlacionados), **não** a medida de Gibbs de Wilson. O contraexemplo físico U(1) (Guth 1980; Fröhlich–Spencer 1982) é investigação independente, ainda não iniciada | 🟡 |
+| B3.1 — definições multiescala | texto redigido; revisão do Claude pendente; Lean não iniciado | 🟡 |
 | B3.2 — lei efetiva | não iniciado | ⚪ |
 | B3.3 — defeitos em todas as escalas | não iniciado (há só a versão de uma escala, Frente A) | ⚪ |
 | B3.4 — contração entre escalas | **lacuna central** | 🟠 |
 | B3.5 — decaimento uniforme em `L` | depende de B3.4 | 🟠 |
 
-- **Próximo passo:** B3.1 por escrito (GPT), revisão independente (Claude).
+- **Próximo passo:** revisão independente de B3.1 (Claude) antes de qualquer módulo Lean; depois,
+  revisão independente do contraexemplo de B2.
 
 ### Caminho até o enunciado do Clay
 
@@ -135,7 +137,7 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
 |---|---|---|
 | `main` @ `ffb42cb` | G5 concluído | — |
 | `g6-weak-field` @ `9c48703` | Frente A; PR #4 (draft) | auditoria; não fazer merge |
-| `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | revisado: preservar; decisão do revisor |
+| `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | preservar; sem rebase automático nem arquivamento antes da revisão matemática |
 | `roadmap` | este documento | PR para revisão |
 | `g5-su2-finite` @ `018e6a1`, `g5-su2-from-setup-ci` @ `8fac135` | rascunhos G5-A de 30/11, superados por `G5A_SU2.lean` no `main` | **arquivados por registro, não apagados** |
 | `g5-su2`, `g5-su2-c2-prep`, `g5-su2-d3-base`, `g5c2-insert`, `g5c2-transfer`, `g5c4-strong-coupling`, `g5c5-strong-coupling`, `setup-ci` | verificados: ancestrais do `main`, 0 commits exclusivos | exclusão autorizada; pendente (a sessão do Claude não tem permissão de apagar refs) |
