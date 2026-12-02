@@ -116,8 +116,31 @@ apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`
 | B3.4 — contração entre escalas | **lacuna central** | 🟠 |
 | B3.5 — decaimento uniforme em `L` | depende de B3.4 | 🟠 |
 
-- **Próximo passo:** revisão independente de B3.1 (Claude) antes de qualquer módulo Lean; depois,
-  revisão independente do contraexemplo de B2.
+- **Revisão independente (Claude, 02/12/2026):** B2 e B3.1 sem erro matemático. B2: congelável após
+  duas correções editoriais e o registro de que a própria medida `μ` é invariante de gauge. B3.1:
+  não congelável até restaurar as fórmulas perdidas e aplicar três ajustes (notação `N`/`L`;
+  limiar `d_p ≥ θ`, `θ = ε²/4`; blocos são subconjuntos do toro, não "cubos periódicos").
+- **Próximo passo:** GPT restaura B3.1 e corrige B2; revisor decide o congelamento.
+  **B3.2 não deve ser aberto antes disso.**
+
+#### Corolário de Peierls para blocos — 🟡 (aprovado condicionalmente; sem Lean)
+
+Consequência no papel de `peierls_global` (que vale para **qualquer** conjunto `S` de plaquetas,
+sem conexidade) e de B3.1.8. Com `n = 6ℓ⁴`, `θ = ε²/4`, `θ < η < 2`,
+`m = ⌊n(η − θ)/2⌋ + 1` e `κ = 2e·r/(η − θ)` (sem reutilizar a letra `q`, já usada para `q_P`):
+
+`μ_β(Q ruim) ≤ C(n, m)·r^m ≤ κ^m`, e, se `κ < 1`, `μ_β(Q ruim) ≤ exp(−3(η − θ) log(1/κ)·ℓ⁴)`.
+
+Isso estabelece a tipicidade dos blocos bons, mas **não** implica mistura, decorrelação nem lacuna.
+
+#### Testes de fronteira obrigatórios para qualquer critério de mistura da Frente B
+
+| Teste | Enunciado | Situação |
+|---|---|---|
+| U(1) | o critério deve falhar para U(1) em 4D com `β` grande (fase de Coulomb, sem lacuna; Guth 1980, Fröhlich–Spencer 1982), onde os defeitos também são pequenos | aprovado |
+| `N_t` fixo | nenhum argumento baseado só em defeitos pequenos pode provar decaimento uniforme a zero de `⟨P_x P_y⟩` na medida de Wilson periódica (simétrica sob o centro, logo `⟨P_x⟩ = 0` e esse correlacionador é a covariância) com `N_t` fixo e `β` grande (fase desconfinada; Borgs–Seiler 1983). Não afeta o toro simétrico da Frente A | 🟡 proposto |
+
+> **Regra da Frente B:** não confundir concentração de defeitos locais com controle infravermelho.
 
 ### Caminho até o enunciado do Clay
 
