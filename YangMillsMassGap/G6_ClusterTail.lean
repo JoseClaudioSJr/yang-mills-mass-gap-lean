@@ -115,7 +115,7 @@ theorem catalan_le_four_pow (n : ℕ) : catalan n ≤ 4 ^ n :=
 theorem card_ltrees_le' (n : ℕ) : (ltrees n).card ≤ 80 ^ n :=
   (card_ltrees_le n).trans (by
     calc 20 ^ n * catalan n ≤ 20 ^ n * 4 ^ n := Nat.mul_le_mul_left _ (catalan_le_four_pow n)
-      _ = 80 ^ n := by rw [← mul_pow] <;> norm_num)
+      _ = 80 ^ n := by rw [← mul_pow]; norm_num)
 
 variable {L : ℕ} [NeZero L] {N : ℕ} [NeZero N]
 
