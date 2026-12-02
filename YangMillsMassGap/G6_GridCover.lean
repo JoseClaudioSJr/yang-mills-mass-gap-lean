@@ -112,6 +112,16 @@ theorem badOf_anti (θ : ℝ) {A B : Finset (Plaquette (Torus4D L))} (h : A ⊆ 
   simp only [badOf, Set.mem_iInter] at hU ⊢
   exact fun p hp => hU p (h hp)
 
+/-- **Monotonicity of `Φ`**: enlarging the set of plaquettes required to be bad shrinks the
+event, so `0 ≤ Φ(B) ≤ Φ(A)` whenever `A ⊆ B`. -/
+theorem measureReal_badOf_anti {β : ℝ} (hβ : 0 ≤ β) (θ : ℝ)
+    {A B : Finset (Plaquette (Torus4D L))} (h : A ⊆ B) :
+    0 ≤ (ymMeasure (Site := Torus4D L) β).real (badOf θ B) ∧
+      (ymMeasure (Site := Torus4D L) β).real (badOf θ B) ≤
+        (ymMeasure (Site := Torus4D L) β).real (badOf θ A) := by
+  haveI := isProbabilityMeasure_ymMeasure (Site := Torus4D L) hβ
+  exact ⟨measureReal_nonneg, measureReal_mono (badOf_anti θ h)⟩
+
 /-- **From one grid to all plaquettes.** If `Φ(S_r) ≤ q^{|S_r|}` for the five classes
 `S_r = {p ∈ S : p fits grid r}` and `0 ≤ q ≤ 1`, then `Φ(S)^5 ≤ q^{|S|}`. -/
 theorem bad_pow_five_le {β : ℝ} (hβ : 0 ≤ β) (θ : ℝ) (S : Finset (Plaquette (Torus4D L)))
@@ -123,7 +133,7 @@ theorem bad_pow_five_le {β : ℝ} (hβ : 0 ≤ β) (θ : ℝ) (S : Finset (Plaq
   have h0 : 0 ≤ (ymMeasure (Site := Torus4D L) β).real (badOf θ S) := measureReal_nonneg
   have hle : ∀ r : Fin 5, (ymMeasure (Site := Torus4D L) β).real (badOf θ S) ≤
       q ^ (S.filter (Fits (offsets5 r))).card := fun r =>
-    (measureReal_mono (badOf_anti θ (Finset.filter_subset _ _))).trans (hgrid r)
+    (measureReal_badOf_anti hβ θ (Finset.filter_subset _ S)).2.trans (hgrid r)
   have hcard : S.card ≤ ∑ r : Fin 5, (S.filter (Fits (offsets5 r))).card := by
     calc S.card ≤ (Finset.univ.biUnion fun r : Fin 5 => S.filter (Fits (offsets5 r))).card :=
           Finset.card_le_card fun p hp => by
