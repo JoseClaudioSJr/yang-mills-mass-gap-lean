@@ -191,7 +191,7 @@ theorem peierls_grid0 (hLN : L = 2 * N) (hN : N % 2 = 0) (hN2 : 2 ≤ N) {β : �
   have hmono : (ymMeasure (Site := Torus4D L) β).real (badOf (ε ^ 2 / 4) S) ≤
       PhiF β (ε ^ 2 / 4) g := (measureReal_badOf_anti hβ _ hsub).2
   have hjoint := chess_joint hLN hN hN2 hβ (ε ^ 2 / 4) g
-  have hcells : ∏ j : Fin 4 → ZMod N, PhiF β (ε ^ 2 / 4) (fun _ => g j) ≤
+  have hcells : ∏ j : Fin 4 → ZMod N, PhiF β (ε ^ 2 / 4) (fun _ : Fin 4 → ZMod N => g j) ≤
       ∏ j : Fin 4 → ZMod N, (qP β ε ρ ^ (cell0 (g j)).card) ^ (N ^ 4) :=
     Finset.prod_le_prod (fun j _ => PhiF_nonneg _ _ _) fun j _ =>
       orbit_le_q hLN hβ hρ0 hρ (g j)
@@ -204,7 +204,7 @@ theorem peierls_grid0 (hLN : L = 2 * N) (hN : N % 2 = 0) (hN2 : 2 ≤ N) {β : �
     refine (pow_le_pow_iff_left₀ (PhiF_nonneg _ _ _) (pow_nonneg hq0 _)
       (pow_ne_zero 4 (NeZero.ne N))).1 ?_
     calc PhiF β (ε ^ 2 / 4) g ^ (N ^ 4)
-        ≤ ∏ j : Fin 4 → ZMod N, PhiF β (ε ^ 2 / 4) (fun _ => g j) := hjoint
+        ≤ ∏ j : Fin 4 → ZMod N, PhiF β (ε ^ 2 / 4) (fun _ : Fin 4 → ZMod N => g j) := hjoint
       _ ≤ ∏ j : Fin 4 → ZMod N, (qP β ε ρ ^ (cell0 (g j)).card) ^ (N ^ 4) := hcells
       _ = (qP β ε ρ ^ ∑ j : Fin 4 → ZMod N, (cell0 (g j)).card) ^ (N ^ 4) := hprod
       _ ≤ (qP β ε ρ ^ S.card) ^ (N ^ 4) := pow_le_pow_left₀ (pow_nonneg hq0 _) hfin _

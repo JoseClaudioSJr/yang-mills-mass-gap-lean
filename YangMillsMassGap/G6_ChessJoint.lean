@@ -277,7 +277,7 @@ omit [NeZero N] in
 theorem mem_cell0 {T : Finset (Plaquette (Torus4D L))} {q : Plaquette (Torus4D L)} :
     q ∈ cell0 T ↔ q ∈ T ∧ InCell (fun _ => 0) q := by
   unfold cell0
-  exact Finset.mem_filter
+  rw [Finset.mem_filter]
 
 theorem cellMap_injective (γ : Fin 4 → ZMod N) : Function.Injective (cellMap (L := L) γ) :=
   copy_injective _ _
@@ -481,7 +481,7 @@ theorem step_proj {X : Type*} (m : ℕ) (hm : m < 4) (g : (Fin 4 → ZMod N) →
 the template `T` (its copies in all `N^4` cells) is bad. -/
 theorem chess_joint (hLN : L = 2 * N) (hN : N % 2 = 0) (hN2 : 2 ≤ N) {β : ℝ} (hβ : 0 ≤ β)
     (θ : ℝ) (g : (Fin 4 → ZMod N) → Finset (Plaquette (Torus4D L))) :
-    PhiF β θ g ^ (N ^ 4) ≤ ∏ j : Fin 4 → ZMod N, PhiF β θ (fun _ => g j) := by
+    PhiF β θ g ^ (N ^ 4) ≤ ∏ j : Fin 4 → ZMod N, PhiF β θ (fun _ : Fin 4 → ZMod N => g j) := by
   have hcard : Fintype.card (Fin 4 → ZMod N) = N ^ 4 := by
     rw [Fintype.card_fun, ZMod.card, Fintype.card_fin]
   have claim : ∀ m, m ≤ 4 →
