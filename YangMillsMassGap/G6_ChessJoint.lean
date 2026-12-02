@@ -140,7 +140,7 @@ omit [NeZero N] [NeZero L] in
 theorem copy_dir2 (α γ : Fin 4 → ℕ) (p : Plaquette (Torus4D L)) : (copy α γ p).dir2 = p.dir2 :=
   rfl
 
-omit [NeZero N] in
+omit [NeZero N] [NeZero L] in
 /-- **Coordinate `κ` of a copy** only depends on the copy in direction `κ`. -/
 theorem copy_site (α γ : Fin 4 → ℕ) (p : Plaquette (Torus4D L)) (κ : Fin 4) :
     (copy α γ p).site κ = cform (α κ) (γ κ) (p.site κ) ((dl κ p.dir1 p.dir2 : ℕ) : ZMod L) := by
