@@ -943,3 +943,13 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.exists_fits
 #print axioms YangMillsMassGap.G6.bad_pow_five_le
 #print axioms YangMillsMassGap.G6.measureReal_badOf_anti
+#print axioms YangMillsMassGap.G6.inHalf_iff
+#print axioms YangMillsMassGap.G6.halves_disjoint
+#print axioms YangMillsMassGap.G6.halves_cover
+#print axioms YangMillsMassGap.G6.par_of_fits
+#print axioms YangMillsMassGap.G6.reflPlaqAt_bijective
+#print axioms YangMillsMassGap.G6.fits_reflPlaqAt
+#print axioms YangMillsMassGap.G6.inHalf_reflPlaqAt
+#print axioms YangMillsMassGap.G6.inHalf_reflPlaqAt'
+#print axioms YangMillsMassGap.G6.reflPlaqAt_ne
+#print axioms YangMillsMassGap.G6.card_union_reflect
