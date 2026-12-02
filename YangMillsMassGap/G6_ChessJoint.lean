@@ -324,6 +324,7 @@ theorem realize_eq_union (P : (Fin 4 → ZMod N) → Prop) [DecidablePred P]
     · exact ⟨γ, hγ⟩
     · exact ⟨γ, hγ⟩
 
+omit [NeZero L] in
 /-- **Symmetrized pattern = one block and its reflection.** If the mirror exchanges `P` and its
 complement, keeping the cells of `P` and mirroring them realizes `B ∪ r(B)`, `B = blockU P g`. -/
 theorem realize_sym (hLN : L = 2 * N) (hN : N % 2 = 0) (κ : Fin 4) (a : ZMod N)
