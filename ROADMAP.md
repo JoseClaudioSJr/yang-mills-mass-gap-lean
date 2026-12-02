@@ -1,0 +1,142 @@
+# ROADMAP — fonte única da verdade do projeto
+
+Atualizado em 02/12/2026. `main` em `ffb42cb`.
+
+> **Regra permanente.** Um teorema formalizado não é a solução do problema físico ou matemático
+> que o motivou. Nada aqui resolve o problema do Clay (existência de Yang–Mills quântica em 4D
+> **e** lacuna de massa positiva, para todo grupo compacto simples).
+
+## Legenda
+
+| Cor | Significado |
+|---|---|
+| 🟢 Verde | Provado e validado; CI e auditoria de axiomas aprovadas |
+| 🟡 Amarelo | Em construção ou aguardando validação |
+| 🟠 Laranja | Lacuna matemática ainda não resolvida |
+| ⚪ Cinza | Frente futura, ainda não iniciada |
+
+"Auditoria de axiomas aprovada" significa: cada teorema listado em `scripts/Axioms.lean` depende
+apenas de `propext`, `Classical.choice` e `Quot.sound` (sem `sorry`, sem `axiom`).
+
+## Regras de trabalho
+
+1. `main` só avança com autorização explícita do responsável pelo repositório e revisão.
+2. Um responsável por item; ninguém altera branches de outra frente sem autorização.
+3. Toda entrega traz enunciado, hipóteses explícitas e cor.
+4. Nenhuma formalização Lean nova sem aprovação do revisor.
+5. A quarentena é intocável: `g5c3-finite-decay`, `quarantine/*`, `backup/*`.
+6. CI verde não equivale a demonstração matemática aprovada.
+
+## Frentes
+
+### G5 — SU(2) na rede, positividade, operador de transferência, acoplamento forte — 🟢
+
+- **Objetivo:** teoria de Wilson SU(2) em volume finito; positividade por reflexão; operador de
+  transferência; lacuna em volume finito; razão espectral uniforme em acoplamento forte.
+- **Demonstrado:** cinemática SU(2) e Haar (G5-A/B); positividade por reflexão e operador de
+  transferência autoadjunto (G5-C, G5-C2); estado fundamental e ponte "decaimento ⇒ razão
+  espectral" (G5-C3, G5-C4); para `0 ≤ β ≤ 1/100` e todo `L`,
+  `λ₁(L) ≤ 0,99·λ₀(L)` (`G5C5.strong_coupling_uniform_gap`).
+- **Lean:** no `main` (PRs #1, #2, #3).
+- **CI / axiomas:** aprovados no `main`.
+- **Limites:** unidades da rede; acoplamento forte apenas; prefator de covariância depende de `L`;
+  sem limite contínuo.
+- **Próximo passo:** nenhum. Reserva ⚪: ampliar o intervalo de `β` por expansão em clusters.
+
+### Camada axiomática (Wightman / Osterwalder–Schrader) — 🟢 no `main`, 🟡 em `g6-spectral`
+
+- **No `main`:** `EnergyGap ⇔ MassGap` (`Equivalence.lean`); lacuna a partir do decaimento sobre
+  um conjunto total (`Decay.lean`, `energyGap_of_decay`); `ClusteringToGap.lean`. Ver `README.md`.
+- **Em `g6-spectral` (`bb84cd6`, build aprovado, não mesclado):** `FieldDecay.lean`. Prova, a
+  partir dos axiomas W1, que os vetores de campo centrados `ψ_w − ⟨Ω, ψ_w⟩Ω` são totais em `Ω^⊥`
+  (`dense_centeredWords`), e daí a lacuna se cada um decai com a mesma taxa
+  (`energyGap_of_centered_field_decay`, `massGap_of_centered_field_decay`).
+  **Conteúdo exclusivo, não presente no `main`**: elimina a hipótese de densidade de
+  `energyGap_of_decay`. O decaimento continua sendo hipótese.
+- **Responsável:** decisão do revisor (rebase + PR, ou arquivar).
+
+### Frente A — G6, acoplamento fraco: controle de defeitos — 🟢 (auditoria pendente)
+
+- **Responsável:** Claude.
+- **Branch:** `g6-weak-field` @ `9c48703` (63 commits à frente do `main`).
+  **PR #4 (draft), só para auditoria — não fazer merge.**
+- **CI / axiomas:** aprovados na ponta do branch.
+
+| Etapa | Demonstrado (Lean) | Cor |
+|---|---|---|
+| G6.1 | `plaqTerm = ¼‖U_p − 1‖²_F`; aproximação quadrática; gauge axial completo na caixa | 🟢 |
+| G6.2 | concentração em volume finito; lei condicional de bloco e DLR; cota condicional de campo grande | 🟢 |
+| Chessboard 1–4 | invariâncias; positividade por reflexão em toda direção; desigualdade chessboard; cota de uma plaqueta | 🟢 |
+| G6.3 | `chess_step`; 5 grades (4 não bastam); órbitas exatas; chessboard 1D; chessboard conjunto numa grade | 🟢 |
+| G6.4 | `μ_β(todas p ∈ S ruins)^5 ≤ q^{\|S\|}`, `q = e^{−βε²/8}/ν₁(B_ρ)^{64}` | 🟢 |
+| P2 | grau ≤ 20; `≤ 80^m` animais; `μ_β(\|C(p)\| ≥ k) ≤ 80^{k−1} r^k`, `r = q^{1/5}` | 🟢 |
+| P1 | `ν₁(B_ρ) ≥ ρ³/5100` (`0 < ρ ≤ 1`); limiares `βε² > 1536 log(1/ε) + 10752` (G6.4) e `+ 10952` (P2) | 🟢 |
+| I1 | `μ_β(p ruim) ≤ q`; cauda do diâmetro `80^D r^{D+1}`; caixa limpa `≥ 1 − 6ℓ⁴q` | 🟢 |
+
+- **Hipóteses fixas:** toro `(ℤ/L)^4`, `L = 2N`, `N` par, `N ≥ 2`; SU(2); volume finito;
+  constantes independentes de `L`.
+- **Limites:** estimativas clássicas (Peierls / chessboard) verificadas por máquina. Não dão
+  decaimento de correlações, lacuna em acoplamento fraco nem limite contínuo.
+- **Próximo passo:** auditoria do PR #4 pelo revisor.
+
+### I2 — critério condicional de tamanho finito — 🟠 (pausado)
+
+- **Situação:** T_I2 e I2-A sem formalização. Lacunas reais: (A) estados híbridos na atualização
+  sequencial; (B) lei do núcleo integrando a casca ≠ condicional na casca; (C) acoplamento
+  mensurável no quociente de gauge.
+- **Resultado de análise:** a escala em que os defeitos são controlados (`ℓ₀ ≲ e^{β/20}`) é,
+  heuristicamente, muito menor que a escala exigida pela contração (`ℓ₀ ≳ ξ(β) ~ e^{3π²β/11}`).
+  Isso é heurístico, não um teorema de impossibilidade.
+
+### I2a — cota conjunta de blocos ruins — 🟡
+
+- **Responsável:** revisor (derivação); Claude (Lean, se autorizado).
+- **Derivado no papel:** `μ_β(∩_{x∈S} D_x) ≤ p_*^{|S|}`, `p_* = (Mr)^{1/(Γ+1)}` (se `Mr ≤ 1`);
+  cauda de aglomerados de blocos `(4Δ)^{k−1} p_*^k`; lema do caminho
+  `E[∏(a + (D−a)1_{D_x})] ≤ (a + (D−a)p_*)^n`.
+- **Limite:** vale para a medida periódica (G6.4); não sob fronteiras condicionadas.
+- **Próximo passo:** autorização do revisor para Lean (curto, reaproveita G6.4 e P2).
+
+### I3a — regiões boas com aglomerados ruins localizados — 🟡 (pesquisa)
+
+- **Responsável:** revisor.
+- **Proteção obrigatória:** todo critério de mistura proposto deve falhar para U(1) em 4D com
+  `β` grande (fase de Coulomb, sem lacuna); caso contrário está errado.
+
+### Frente B — GPT
+
+| Item | Situação | Cor |
+|---|---|---|
+| B1 — ferramentas abstratas | texto não recuperado | ⚪ |
+| B2 — `PeierlsNotEnough` | demonstração não recuperada; há um contraexemplo elementar sugerido (medida de holonomia constante: zero defeitos, laços de Polyakov correlacionados) e o contraexemplo físico U(1) (Guth 1980; Fröhlich–Spencer 1982), que exige provar G6.4 para U(1) | ⚪ |
+| B3.1 — escalas e blocos renormalizados | não iniciado | ⚪ |
+| B3.2 — lei efetiva | não iniciado | ⚪ |
+| B3.3 — defeitos em todas as escalas | não iniciado (há só a versão de uma escala, Frente A) | ⚪ |
+| B3.4 — contração entre escalas | **lacuna central** | 🟠 |
+| B3.5 — decaimento uniforme em `L` | depende de B3.4 | 🟠 |
+
+- **Próximo passo:** B3.1 por escrito (GPT), revisão independente (Claude).
+
+### Caminho até o enunciado do Clay
+
+| Etapa | Cor |
+|---|---|
+| G6.5 — decaimento de correlações em acoplamento fraco (SU(2), rede) | 🟠 |
+| G6.6 — lacuna do operador de transferência em acoplamento fraco | 🟠 |
+| G7 — limite contínuo com renormalização | 🟠 |
+| G8 — volume infinito e unicidade | 🟠 |
+| G9 — reconstrução da teoria quântica | 🟠 |
+| G10 — correspondência perturbativa / comportamento ultravioleta | ⚪ |
+| G11 — todo grupo compacto simples | ⚪ |
+
+## Branches (inventário de 02/12/2026)
+
+| Branch | Situação | Decisão |
+|---|---|---|
+| `main` @ `ffb42cb` | G5 concluído | — |
+| `g6-weak-field` @ `9c48703` | Frente A; PR #4 (draft) | auditoria; não fazer merge |
+| `g6-spectral` @ `bb84cd6` | conteúdo exclusivo (`FieldDecay.lean`) | revisado: preservar; decisão do revisor |
+| `roadmap` | este documento | PR para revisão |
+| `g5-su2-finite` @ `018e6a1`, `g5-su2-from-setup-ci` @ `8fac135` | rascunhos G5-A de 30/11, superados por `G5A_SU2.lean` no `main` | **arquivados por registro, não apagados** |
+| `g5-su2`, `g5-su2-c2-prep`, `g5-su2-d3-base`, `g5c2-insert`, `g5c2-transfer`, `g5c4-strong-coupling`, `g5c5-strong-coupling`, `setup-ci` | verificados: ancestrais do `main`, 0 commits exclusivos | exclusão autorizada; pendente (a sessão do Claude não tem permissão de apagar refs) |
+| `g5c3-finite-decay`, `quarantine/g5c3-four-commits-407f94e`, `backup/g5c3-finite-decay-tip-407f94e` | mesmo commit `407f94e` | **quarentena: intocável** |
