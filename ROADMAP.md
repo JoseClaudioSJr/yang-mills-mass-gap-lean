@@ -222,12 +222,33 @@ e 2502.14421 (SU(3)). O método combina equações de laço (Schwinger–Dyson, 
 | Positividade por reflexão | planos de sítio, de ligação e diagonais (`x = z`); a Frente A cobre só planos coordenados, no toro finito |
 | Região intermediária | as cotas também se alargam ali (SU(3): superior boa para `λ < 1`, inferior para `λ > 2`) |
 
-**Conclusão:** inviável hoje como formalização do certificado completo (tamanho; ausência de
-certificados e de código; verificação de PSD de 40 blocos 300×300 em racional exato pelo kernel,
-sem `native_decide`, que acrescentaria um axioma fora da auditoria). Versão reduzida possível, mas
-de valor limitado: bootstrap pequeno (Λ = 1) num toro finito, com as equações de laço provadas a
-partir da invariância de Haar — o gargalo seria formalizar essas equações, não o PSD — e cotas
-fracas. Mede só observáveis locais; não aborda a lacuna. ⚪ não iniciado; não proposto.
+**Conclusão da leitura:** inviável hoje como formalização do certificado completo dos artigos.
+
+#### Trilha 3 — Bootstrap verificável: tentativa numérica arquivada (02/12/2026)
+
+Portão 0 (numérico, sem Lean, autorizado pelo revisor). Implementação direta SU(2): equações de laço
+derivadas da invariância de Haar (12 testes de Monte Carlo em 2D/3D sem discrepância significativa —
+evidência de sanidade, não prova), positividade hermitiana e reflexão por sítio (plano `x₁ = 0`).
+
+- **Validação 2D:** os intervalos contêm o valor exato do toro finito em todos os casos testados
+  (`β = 1, 2, 4`; laços até 10 e 12). Referência correta: `Z = Σ_j a_j(β)^{L²}` no toro; `I₂/I₁` é o
+  valor em volume infinito (no toro 2×2, `β = 2`: `0,446145` contra `0,433127`).
+- **4D, `β = 200/87`:** melhor intervalo `[0; 0,72]` (laços até 10; só hermitiana: `[0; 0,74]`), muito
+  acima da largura máxima de 0,02 fixada para aprovação; a cota inferior fica em zero.
+- **Compatibilidade com a Frente A:** a reflexão por ligação formalizada produz matrizes nulas na base
+  de traços simples; a reflexão por sítio usada numericamente não está formalizada.
+- **Limite do teste:** não alcançou o truncamento `Λ = 2` dos trabalhos de referência (laços até 16);
+  não reproduz nem refuta a implementação eficiente de Kazakov–Zheng.
+
+| Item | Decisão |
+|---|---|
+| T3.0 — implementação direta | arquivada (concluída) |
+| T3.1 — verificador LDLᵀ (Portão 1) | não iniciado |
+| T3.2 — bootstrap eficiente (bases adaptadas à simetria, hierarquia KZ) | futuro |
+| T3.3 — certificado racional em Lean | futuro |
+
+Arquivada como tentativa desfavorável, **sem conclusão contra o método geral de bootstrap**. Reabrir só
+com estratégia numérica substancialmente melhor, não apenas mais memória ou tempo de processamento.
 
 ### Caminho até o enunciado do Clay
 
