@@ -92,3 +92,4 @@ import YangMillsMassGap.G6_ChessJoint
 import YangMillsMassGap.G6_Peierls
 import YangMillsMassGap.G6_ClusterTail
 import YangMillsMassGap.G6_HaarBallVolume
+import YangMillsMassGap.G6_DefectScales

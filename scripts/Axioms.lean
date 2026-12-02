@@ -1003,3 +1003,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G6.log_inv_haar_le
 #print axioms YangMillsMassGap.G6.peierls_global_explicit
 #print axioms YangMillsMassGap.G6.cluster_tail_explicit
+#print axioms YangMillsMassGap.G6.single_bad_le_qP
+#print axioms YangMillsMassGap.G6.pathIn_symm
+#print axioms YangMillsMassGap.G6.card_ge_of_far
+#print axioms YangMillsMassGap.G6.cluster_radius_tail
+#print axioms YangMillsMassGap.G6.cluster_diam_tail
+#print axioms YangMillsMassGap.G6.card_boxPlaqs_le
+#print axioms YangMillsMassGap.G6.box_bad_le
+#print axioms YangMillsMassGap.G6.box_clean_ge
+#print axioms YangMillsMassGap.G6.box_clean_of_le
