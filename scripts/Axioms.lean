@@ -827,3 +827,5 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Angle.offd_symm
 #print axioms YangMillsMassGap.Angle.angle_sum
 #print axioms YangMillsMassGap.Angle.generator_sq_ge
+#print axioms YangMillsMassGap.Angle.two_subspace
+#print axioms YangMillsMassGap.Angle.generator_sq_ge_of_angles
