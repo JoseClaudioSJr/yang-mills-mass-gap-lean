@@ -843,3 +843,4 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.mem_update_iff_of_mOut
 #print axioms YangMillsMassGap.G7.linkExp_ae_eq_condExp
 #print axioms YangMillsMassGap.G7.condProj_toLp
+#print axioms YangMillsMassGap.Angle.pair_bound_of_proj

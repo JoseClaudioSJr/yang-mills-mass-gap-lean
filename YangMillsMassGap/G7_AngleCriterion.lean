@@ -347,4 +347,82 @@ theorem inner_sub_nonneg_of_comm {P₁ P₂ : E →L[ℝ] E}
         rw [real_inner_comm, hQ]
     _ = inner ℝ (f - P₁ f) (f - P₂ f) := (inner_sub_proj hidem₁ hsym₁ f (f - P₂ f)).symm
 
+/-! ## Pair bound from the operator norm `‖P₁P₂ − P₀‖ ≤ c` -/
+
+/-- **Pair bound from the angle between the conditional expectations.** Let `P₁`, `P₂`, `P₀` be
+symmetric idempotents with `P₁ P₀ = P₀`, `P₂ P₀ = P₀` (in the application: the conditional
+expectations given the links other than `i`, other than `j`, and other than `{i, j}`). If
+`‖P₁ P₂ u − P₀ u‖ ≤ c ‖u‖` for all `u`, with `0 ≤ c ≤ 1` (for conditional expectations, `c`
+is the maximal conditional correlation of the two links), then for every `f`
+`⟨f − P₁ f, f − P₂ f⟩ ≥ −(c/2)(‖f − P₁ f‖² + ‖f − P₂ f‖²)`, i.e. the pair hypothesis of
+`generator_sq_ge`. Proof: reduce to `P₀ f = 0`, bound `⟨P₁f, P₂f⟩ ≤ c‖P₁f‖‖P₂f‖`, and use
+`‖(1 + c) f − (P₁ f + P₂ f)‖² ≥ 0`. -/
+theorem pair_bound_of_proj {P₁ P₂ P₀ : E →L[ℝ] E}
+    (hid₁ : ∀ u, P₁ (P₁ u) = P₁ u) (hid₂ : ∀ u, P₂ (P₂ u) = P₂ u)
+    (hid₀ : ∀ u, P₀ (P₀ u) = P₀ u)
+    (hs₁ : ∀ u v, inner ℝ (P₁ u) v = inner ℝ u (P₁ v))
+    (hs₂ : ∀ u v, inner ℝ (P₂ u) v = inner ℝ u (P₂ v))
+    (hs₀ : ∀ u v, inner ℝ (P₀ u) v = inner ℝ u (P₀ v))
+    (h₁₀ : ∀ u, P₁ (P₀ u) = P₀ u) (h₂₀ : ∀ u, P₂ (P₀ u) = P₀ u)
+    {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
+    (hD : ∀ u, ‖P₁ (P₂ u) - P₀ u‖ ≤ c * ‖u‖) (f : E) :
+    -(c / 2) * (‖f - P₁ f‖ ^ 2 + ‖f - P₂ f‖ ^ 2) ≤ inner ℝ (f - P₁ f) (f - P₂ f) := by
+  -- reduction to g = f − P₀ f
+  set g := f - P₀ f with hg
+  have hQ₁ : f - P₁ f = g - P₁ g := by
+    rw [hg, map_sub, h₁₀]
+    abel
+  have hQ₂ : f - P₂ f = g - P₂ g := by
+    rw [hg, map_sub, h₂₀]
+    abel
+  have hP₀g : P₀ g = 0 := by rw [hg, map_sub, hid₀, sub_self]
+  rw [hQ₁, hQ₂]
+  -- basic inner products
+  have ea : inner ℝ g (P₁ g) = ‖P₁ g‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq, hs₁, hid₁]
+  have eb : inner ℝ g (P₂ g) = ‖P₂ g‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq, hs₂, hid₂]
+  have ea' : inner ℝ (P₁ g) g = ‖P₁ g‖ ^ 2 := by rw [real_inner_comm, ea]
+  -- the cross term
+  have h0b : inner ℝ (P₁ g) (P₀ (P₂ g)) = 0 := by
+    rw [hs₁, h₁₀, ← hs₀, hP₀g, inner_zero_left]
+  have hab : inner ℝ (P₁ g) (P₂ g) = inner ℝ (P₁ g) (P₁ (P₂ (P₂ g)) - P₀ (P₂ g)) := by
+    rw [inner_sub_right, h0b, sub_zero, ← hs₁, hid₁, hid₂]
+  have ht : inner ℝ (P₁ g) (P₂ g) ≤ c * (‖P₁ g‖ * ‖P₂ g‖) := by
+    rw [hab]
+    calc inner ℝ (P₁ g) (P₁ (P₂ (P₂ g)) - P₀ (P₂ g))
+        ≤ ‖P₁ g‖ * ‖P₁ (P₂ (P₂ g)) - P₀ (P₂ g)‖ := real_inner_le_norm _ _
+      _ ≤ ‖P₁ g‖ * (c * ‖P₂ g‖) := mul_le_mul_of_nonneg_left (hD _) (norm_nonneg _)
+      _ = c * (‖P₁ g‖ * ‖P₂ g‖) := by ring
+  -- expansions
+  have hin : inner ℝ (g - P₁ g) (g - P₂ g)
+      = ‖g‖ ^ 2 - ‖P₂ g‖ ^ 2 - ‖P₁ g‖ ^ 2 + inner ℝ (P₁ g) (P₂ g) := by
+    rw [inner_sub_left, inner_sub_right, inner_sub_right, real_inner_self_eq_norm_sq, eb, ea']
+    ring
+  have hn₁ : ‖g - P₁ g‖ ^ 2 = ‖g‖ ^ 2 - ‖P₁ g‖ ^ 2 := by
+    rw [norm_sub_sq_real, ea]
+    ring
+  have hn₂ : ‖g - P₂ g‖ ^ 2 = ‖g‖ ^ 2 - ‖P₂ g‖ ^ 2 := by
+    rw [norm_sub_sq_real, eb]
+    ring
+  have hgram : 0 ≤ ‖(1 + c) • g - (P₁ g + P₂ g)‖ ^ 2 := sq_nonneg _
+  have hgram' : ‖(1 + c) • g - (P₁ g + P₂ g)‖ ^ 2
+      = (1 + c) ^ 2 * ‖g‖ ^ 2 - 2 * (1 + c) * (‖P₁ g‖ ^ 2 + ‖P₂ g‖ ^ 2)
+        + (‖P₁ g‖ ^ 2 + ‖P₂ g‖ ^ 2 + 2 * inner ℝ (P₁ g) (P₂ g)) := by
+    rw [norm_sub_sq_real, norm_add_sq_real, norm_smul, inner_smul_left, inner_add_right, ea,
+      eb, Real.norm_eq_abs, abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 + c)]
+    simp only [conj_trivial]
+    ring
+  rw [hin, hn₁, hn₂]
+  have hkey : 0 ≤ (1 + c) * (‖g‖ ^ 2 - ‖P₂ g‖ ^ 2 - ‖P₁ g‖ ^ 2 + inner ℝ (P₁ g) (P₂ g)
+      + (c / 2) * ((‖g‖ ^ 2 - ‖P₁ g‖ ^ 2) + (‖g‖ ^ 2 - ‖P₂ g‖ ^ 2))) := by
+    have h1 : 0 ≤ (1 - c) * (c * (‖P₁ g‖ * ‖P₂ g‖) - inner ℝ (P₁ g) (P₂ g)) :=
+      mul_nonneg (by linarith) (by linarith)
+    have h2 : 0 ≤ (1 - c) * (c / 2) * (‖P₁ g‖ - ‖P₂ g‖) ^ 2 :=
+      mul_nonneg (mul_nonneg (by linarith) (by linarith)) (sq_nonneg _)
+    nlinarith [hgram, hgram', h1, h2]
+  have hpos : (0 : ℝ) < 1 + c := by linarith
+  have := (mul_nonneg_iff_of_pos_left hpos).mp hkey
+  linarith
+
 end YangMillsMassGap.Angle
