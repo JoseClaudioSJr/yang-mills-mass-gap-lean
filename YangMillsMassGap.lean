@@ -75,3 +75,4 @@ import YangMillsMassGap.G5C5_SliceDecay
 import YangMillsMassGap.G7_AngleCriterion
 import YangMillsMassGap.G7_PairCommute
 import YangMillsMassGap.G7_Bridge
+import YangMillsMassGap.E8_Machine
