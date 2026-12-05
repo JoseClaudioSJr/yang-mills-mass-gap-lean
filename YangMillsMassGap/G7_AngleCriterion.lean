@@ -377,6 +377,7 @@ theorem pair_bound_of_proj {P₁ P₂ P₀ : E →L[ℝ] E}
     abel
   have hP₀g : P₀ g = 0 := by rw [hg, map_sub, hid₀, sub_self]
   rw [hQ₁, hQ₂]
+  clear_value g
   -- basic inner products
   have ea : inner ℝ g (P₁ g) = ‖P₁ g‖ ^ 2 := by
     rw [← real_inner_self_eq_norm_sq, hs₁, hid₁]
