@@ -853,3 +853,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.blockExp_ae_eq_condExp
 #print axioms YangMillsMassGap.G7.condProj_toLp_block
 #print axioms YangMillsMassGap.G7.mOff_mono
+#print axioms YangMillsMassGap.G7.localEnergy_update_other_abs
+#print axioms YangMillsMassGap.G7.condDensity_sub_le
+#print axioms YangMillsMassGap.G7.abs_linkExp_sub_blockExp_le
+#print axioms YangMillsMassGap.G7.blockExp_linkExp_ae
+#print axioms YangMillsMassGap.G7.pair_bound_bounded
+#print axioms YangMillsMassGap.G7.pair_condProj_bound
