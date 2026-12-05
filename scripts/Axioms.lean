@@ -838,3 +838,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.localEnergy_update_of_noShared
 #print axioms YangMillsMassGap.G7.Zloc_update_of_noShared
 #print axioms YangMillsMassGap.G7.linkExp_comm
+#print axioms YangMillsMassGap.G7.mOut_le
+#print axioms YangMillsMassGap.G7.measurable_linkExp_mOut
+#print axioms YangMillsMassGap.G7.mem_update_iff_of_mOut
+#print axioms YangMillsMassGap.G7.linkExp_ae_eq_condExp
+#print axioms YangMillsMassGap.G7.condProj_toLp
