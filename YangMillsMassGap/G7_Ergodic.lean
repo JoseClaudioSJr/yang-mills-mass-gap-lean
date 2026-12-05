@@ -204,11 +204,11 @@ theorem ae_const_of_condProj_eq {β : ℝ} (hβ : 0 ≤ β) (f : Lp ℝ 2 (ymMea
         refine ⟨fun U => φ n (g U), fun U a => ?_, ?_⟩
         · show φ n (g (Function.update U ℓ a)) = φ n (g U)
           rw [invariant_of_stronglyMeasurable_mOut hgm U a]
-        · refine haar_ac_ym.ae_le ?_
+        · refine (haar_ac_ym (β := β)).ae_le ?_
           filter_upwards [hfg] with U hU
           show φ n ((f : GaugeConfig Site → ℝ) U) = φ n (g U)
           rw [hU])
-    exact ym_ac_haar.ae_le hconst
+    exact (ym_ac_haar (β := β)).ae_le hconst
   have hall := ae_all_iff.2 hn
   obtain ⟨U0, hU0⟩ := hall.exists
   refine ⟨(f : GaugeConfig Site → ℝ) U0, ?_⟩
