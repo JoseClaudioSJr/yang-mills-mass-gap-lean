@@ -833,3 +833,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Angle.gap_on_closure_range
 #print axioms YangMillsMassGap.Angle.heatbathOp_apply
 #print axioms YangMillsMassGap.Angle.heatbath_gap_of_angles
+#print axioms YangMillsMassGap.Angle.inner_sub_proj
+#print axioms YangMillsMassGap.Angle.inner_sub_nonneg_of_comm
+#print axioms YangMillsMassGap.G7.localEnergy_update_of_noShared
+#print axioms YangMillsMassGap.G7.Zloc_update_of_noShared
+#print axioms YangMillsMassGap.G7.linkExp_comm
