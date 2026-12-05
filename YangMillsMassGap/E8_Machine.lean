@@ -113,7 +113,7 @@ theorem one_dim_doubling {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → 
   -- (b) 2q(1-q) ≤ d1
   have hb : 2 * (Rs / S1) * (m / S1) ≤ 1 - S2 / S1 ^ 2 := by
     have e : 2 * (Rs / S1) * (m / S1) = (2 * Rs * m) / S1 ^ 2 := by ring
-    rw [e, le_sub_iff_add_le, div_add_div_same, div_le_one (pow_pos hS1p 2)]
+    rw [e, le_sub_iff_add_le, ← add_div, div_le_one (pow_pos hS1p 2)]
     have hsq1 : S1 ^ 2 = (m + Rs) ^ 2 := by rw [hsplit1]
     nlinarith [hsq1, hsplit2, hs2]
   have h2q : 2 * (Rs / S1) * (1 - Rs / S1) ≤ 2 * Real.log S1 - Real.log S2 := by
