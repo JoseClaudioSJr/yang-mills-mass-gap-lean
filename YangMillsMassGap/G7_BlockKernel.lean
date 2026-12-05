@@ -164,9 +164,22 @@ theorem measurable_blockEnergy (β : ℝ) (B : Finset (Link Site)) :
   exact Measurable.const_mul (Finset.measurable_sum (plaqsMeet B) fun p _ =>
     (continuous_plaqTerm p).measurable.comp (measurable_blockUpd B)) β
 
+theorem measurable_blockUpd_right (B : Finset (Link Site)) (U : GaugeConfig Site) :
+    Measurable fun V : GaugeConfig Site => blockUpd B U V := by
+  refine measurable_pi_lambda _ fun l => ?_
+  by_cases h : l ∈ B
+  · simp only [blockUpd, h, ↓reduceIte]
+    exact measurable_pi_apply l
+  · simp only [blockUpd, h, ↓reduceIte]
+    exact measurable_const
+
 theorem measurable_blockEnergy_left (β : ℝ) (B : Finset (Link Site)) (U : GaugeConfig Site) :
-    Measurable (blockEnergy β B U) :=
-  (measurable_blockEnergy β B).comp measurable_prodMk_left
+    Measurable (blockEnergy β B U) := by
+  have hU : blockEnergy β B U =
+      fun V => β * ∑ p ∈ plaqsMeet B, plaqTerm (blockUpd B U V) p := rfl
+  rw [hU]
+  exact Measurable.const_mul (Finset.measurable_sum (plaqsMeet B) fun p _ =>
+    (continuous_plaqTerm p).measurable.comp (measurable_blockUpd_right B U)) β
 
 theorem measurable_blockIntegrand (β : ℝ) (B : Finset (Link Site)) {F : GaugeConfig Site → ℝ}
     (hF : Measurable F) :
@@ -196,7 +209,8 @@ theorem integrable_blockIntegrand {β : ℝ} (hβ : 0 ≤ β) (B : Finset (Link 
     (U : GaugeConfig Site) :
     Integrable (fun V => Real.exp (-blockEnergy β B U V) * F (blockUpd B U V)) haarConfig :=
   Integrable.of_bound
-    ((measurable_blockIntegrand β B hF).comp measurable_prodMk_left).aestronglyMeasurable C
+    ((Real.measurable_exp.comp (measurable_blockEnergy_left β B U).neg).mul
+      (hF.comp (measurable_blockUpd_right B U))).aestronglyMeasurable C
     (Filter.Eventually.of_forall fun V => by
       rw [Real.norm_eq_abs]
       exact abs_blockIntegrand_le hβ B hC U V)
