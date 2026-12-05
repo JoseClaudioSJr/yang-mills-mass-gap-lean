@@ -40,8 +40,7 @@ theorem localEnergy_update_of_noShared {e f : Link Site} (hef : e ≠ f)
     (hns : NoSharedPlaq e f) (β : ℝ) (U : GaugeConfig Site) (h g : SU2) :
     localEnergy β e (Function.update U f h) g = localEnergy β e U g := by
   unfold localEnergy
-  congr 1
-  refine Finset.sum_congr rfl fun p hp => ?_
+  refine congrArg (fun t => β * t) (Finset.sum_congr rfl fun p hp => ?_)
   have he : e ∈ plaqLinkSet p := by
     simp only [plaqsAt, Finset.mem_filter] at hp
     exact hp.2
@@ -75,7 +74,8 @@ theorem linkExp_comm {β : ℝ} (hβ : 0 ≤ β) {e f : Link Site} (hef : e ≠ 
       rw [← mul_div_assoc, ← integral_const_mul]
       congr 1
       exact integral_congr_ae (ae_of_all _ fun h => by ring)
-    rw [linkExp, linkNum, integral_congr_ae (ae_of_all _ hin), integral_div, div_div]
+    rw [linkExp, linkNum, integral_congr_ae (ae_of_all _ hin), integral_div, div_div,
+      mul_comm (Zloc β f U)]
   -- right side as a double integral (in the other order)
   have hR : linkExp β f (linkExp β e F) U
       = (∫ h, ∫ g, Φ g h ∂haarSU2 ∂haarSU2) / (Zloc β e U * Zloc β f U) := by
@@ -87,8 +87,7 @@ theorem linkExp_comm {β : ℝ} (hβ : 0 ≤ β) {e f : Link Site} (hef : e ≠ 
       rw [← mul_div_assoc, ← integral_const_mul]
       congr 1
       exact integral_congr_ae (ae_of_all _ fun g => by ring)
-    rw [linkExp, linkNum, integral_congr_ae (ae_of_all _ hin), integral_div, div_div,
-      mul_comm (Zloc β f U)]
+    rw [linkExp, linkNum, integral_congr_ae (ae_of_all _ hin), integral_div, div_div]
   -- Fubini
   have hmeas : Measurable fun q : SU2 × SU2 => Φ q.1 q.2 :=
     (((Real.measurable_exp.comp (measurable_localEnergy_left β e U).neg).comp
