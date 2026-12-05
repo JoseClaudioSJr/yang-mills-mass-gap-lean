@@ -49,15 +49,32 @@ theorem measurable_coord_mOut {ℓ l : Link Site} (hl : l ≠ ℓ) :
   (measurable_pi_apply (⟨l, hl⟩ : {l : Link Site // l ≠ ℓ})).comp
     (comap_measurable (restrictOut ℓ))
 
+/-- Extension of an outside configuration by a fixed value on `ℓ`. -/
+def extendOut (ℓ : Link Site) (g₀ : SU2) (r : {l : Link Site // l ≠ ℓ} → SU2) :
+    GaugeConfig Site :=
+  fun l => if h : l = ℓ then g₀ else r ⟨l, h⟩
+
+theorem measurable_extendOut (ℓ : Link Site) (g₀ : SU2) :
+    Measurable (extendOut (Site := Site) ℓ g₀) := by
+  refine measurable_pi_lambda _ fun l => ?_
+  by_cases h : l = ℓ
+  · simp only [extendOut, dif_pos h]
+    exact measurable_const
+  · simp only [extendOut, dif_neg h]
+    exact measurable_pi_apply _
+
+theorem update_eq_extendOut (ℓ : Link Site) (g₀ : SU2) :
+    (fun U : GaugeConfig Site => Function.update U ℓ g₀) =
+      extendOut ℓ g₀ ∘ restrictOut ℓ := by
+  funext U l
+  by_cases h : l = ℓ
+  · simp [extendOut, restrictOut, h]
+  · simp [extendOut, restrictOut, h, Function.update_of_ne h]
+
 theorem measurable_update_mOut (ℓ : Link Site) (g₀ : SU2) :
     Measurable[mOut ℓ] (fun U : GaugeConfig Site => Function.update U ℓ g₀) := by
-  refine measurable_pi_lambda _ fun l => ?_
-  by_cases hl : l = ℓ
-  · subst hl
-    simp only [Function.update_self]
-    exact measurable_const
-  · simp only [Function.update_of_ne hl]
-    exact measurable_coord_mOut hl
+  rw [update_eq_extendOut]
+  exact (measurable_extendOut ℓ g₀).comp (comap_measurable (restrictOut ℓ))
 
 /-- `linkExp β ℓ F` is measurable with respect to the links other than `ℓ`. -/
 theorem measurable_linkExp_mOut (β : ℝ) (ℓ : Link Site) {F : GaugeConfig Site → ℝ}
@@ -99,7 +116,11 @@ theorem linkExp_ae_eq_condExp {β : ℝ} (hβ : 0 ≤ β) (ℓ : Link Site)
     have hΦ : ∀ U g, s.indicator (fun _ => (1 : ℝ)) (Function.update U ℓ g) =
         s.indicator (fun _ => (1 : ℝ)) U := by
       intro U g
-      simp only [Set.indicator_apply, mem_update_iff_of_mOut hs U g]
+      by_cases hU : U ∈ s
+      · have h' : Function.update U ℓ g ∈ s := (mem_update_iff_of_mOut hs U g).mpr hU
+        simp [Set.indicator_apply, hU, h']
+      · have h' : Function.update U ℓ g ∉ s := fun h => hU ((mem_update_iff_of_mOut hs U g).mp h)
+        simp [Set.indicator_apply, hU, h']
     have hD : ∀ V, |s.indicator (fun _ => (1 : ℝ)) V| ≤ 1 := by
       intro V
       by_cases hV : V ∈ s <;> simp [hV]
