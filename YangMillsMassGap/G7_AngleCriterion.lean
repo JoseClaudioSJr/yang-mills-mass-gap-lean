@@ -143,4 +143,84 @@ theorem generator_sq_ge {ι : Type*} [DecidableEq ι] (s : Finset ι) (P : ι �
   rw [hneg, norm_neg]
   exact angle_sum s (fun i => f - P i f) c S hpair hsymm hrow
 
+/-! ## Two-subspace lemma (pair bound from the angle) -/
+
+/-- **Two-subspace lemma (elementary form).** Let `A`, `B` be symmetric operators and `R` an
+orthogonal projection whose range lies in both "ranges" (`A ∘ R = R`, `B ∘ R = R`); in the
+application `A = I − P i`, `B = I − P j` and `R` projects onto the functions left invariant by
+both complements. If the angle bound `⟨A g, B g⟩ ≥ −c ‖A g‖ ‖B g‖` holds on `ker R`
+(`c` = cosine of the Friedrichs angle), then for every `f`
+`⟨A f, B f⟩ ≥ −(c/2)(‖A f‖² + ‖B f‖²)`. -/
+theorem two_subspace {A B R : E →L[ℝ] E}
+    (hA : ∀ u v, inner ℝ (A u) v = inner ℝ u (A v))
+    (hB : ∀ u v, inner ℝ (B u) v = inner ℝ u (B v))
+    (hR : ∀ u v, inner ℝ (R u) v = inner ℝ u (R v))
+    (hRR : ∀ u, R (R u) = R u)
+    (hAR : ∀ u, A (R u) = R u) (hBR : ∀ u, B (R u) = R u)
+    {c : ℝ} (hc : 0 ≤ c)
+    (hang : ∀ g, R g = 0 → -(c * (‖A g‖ * ‖B g‖)) ≤ inner ℝ (A g) (B g))
+    (f : E) :
+    -(c / 2) * (‖A f‖ ^ 2 + ‖B f‖ ^ 2) ≤ inner ℝ (A f) (B f) := by
+  have hRg : R (f - R f) = 0 := by rw [map_sub, hRR, sub_self]
+  have hdec : f = R f + (f - R f) := by abel
+  have hAf : A f = R f + A (f - R f) := by
+    calc A f = A (R f + (f - R f)) := by rw [← hdec]
+      _ = R f + A (f - R f) := by rw [map_add, hAR]
+  have hBf : B f = R f + B (f - R f) := by
+    calc B f = B (R f + (f - R f)) := by rw [← hdec]
+      _ = R f + B (f - R f) := by rw [map_add, hBR]
+  have o1 : inner ℝ (R f) (A (f - R f)) = 0 := by
+    rw [← hA (R f) (f - R f), hAR, hR, hRg, inner_zero_right]
+  have o2 : inner ℝ (R f) (B (f - R f)) = 0 := by
+    rw [← hB (R f) (f - R f), hBR, hR, hRg, inner_zero_right]
+  have o1' : inner ℝ (A (f - R f)) (R f) = 0 := by
+    rw [real_inner_comm, o1]
+  have hAn : ‖A f‖ ^ 2 = ‖R f‖ ^ 2 + ‖A (f - R f)‖ ^ 2 := by
+    rw [hAf, norm_add_sq_real, o1]
+    ring
+  have hBn : ‖B f‖ ^ 2 = ‖R f‖ ^ 2 + ‖B (f - R f)‖ ^ 2 := by
+    rw [hBf, norm_add_sq_real, o2]
+    ring
+  have hin : inner ℝ (A f) (B f)
+      = ‖R f‖ ^ 2 + inner ℝ (A (f - R f)) (B (f - R f)) := by
+    rw [hAf, hBf, inner_add_left, inner_add_right, inner_add_right, o2, o1',
+      real_inner_self_eq_norm_sq]
+    ring
+  have hg := hang (f - R f) hRg
+  rw [hin, hAn, hBn]
+  nlinarith [hg, mul_nonneg hc (sq_nonneg (‖A (f - R f)‖ - ‖B (f - R f)‖)),
+    sq_nonneg ‖R f‖, mul_nonneg hc (sq_nonneg ‖R f‖)]
+
+/-- **Heat-bath quadratic gap from pairwise angles.** Combines `two_subspace` (with
+`A = I − P i`, `B = I − P j` and a projection `R i j` onto functions invariant under both
+complements) and `generator_sq_ge`: angle constants `c i j ≥ 0`, symmetric, with off-diagonal
+row sums `≤ S`, give `(1 − S) · (−⟨f, L f⟩) ≤ ‖L f‖²`. -/
+theorem generator_sq_ge_of_angles {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (P : ι → E →L[ℝ] E)
+    (hidem : ∀ i, (P i).comp (P i) = P i)
+    (hsym : ∀ i u v, inner ℝ (P i u) v = inner ℝ u (P i v))
+    (R : ι → ι → E →L[ℝ] E)
+    (hRsym : ∀ i j u v, inner ℝ (R i j u) v = inner ℝ u (R i j v))
+    (hRR : ∀ i j u, R i j (R i j u) = R i j u)
+    (hPRi : ∀ i j u, P i (R i j u) = 0) (hPRj : ∀ i j u, P j (R i j u) = 0)
+    (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j)
+    (hang : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ g, R i j g = 0 →
+      -(c i j * (‖g - P i g‖ * ‖g - P j g‖)) ≤ inner ℝ (g - P i g) (g - P j g))
+    (hsymm : ∀ i j, c i j = c j i) (S : ℝ)
+    (hrow : ∀ i ∈ s, ∑ j ∈ s, offd c i j ≤ S) (f : E) :
+    (1 - S) * (-inner ℝ f (∑ i ∈ s, (P i f - f))) ≤ ‖∑ i ∈ s, (P i f - f)‖ ^ 2 := by
+  refine generator_sq_ge s P hidem hsym c S f ?_ hsymm hrow
+  intro i hi j hj hij
+  have hsA : ∀ k u v, inner ℝ ((ContinuousLinearMap.id ℝ E - P k) u) v
+      = inner ℝ u ((ContinuousLinearMap.id ℝ E - P k) v) := by
+    intro k u v
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, inner_sub_left,
+      inner_sub_right, hsym]
+  have key := two_subspace (A := ContinuousLinearMap.id ℝ E - P i)
+    (B := ContinuousLinearMap.id ℝ E - P j) (R := R i j)
+    (hsA i) (hsA j) (hRsym i j) (hRR i j)
+    (fun u => by simp [hPRi]) (fun u => by simp [hPRj]) (hc i j)
+    (fun g hg => by simpa using hang i hi j hj hij g hg) f
+  simpa using key
+
 end YangMillsMassGap.Angle
