@@ -111,7 +111,7 @@ theorem condDensity_le_of_energy {β : ℝ} (hβ : 0 ≤ β) (e : Link Site) {U 
       Real.exp δ * Real.exp (-localEnergy β e U' g) := by
     rw [← Real.exp_add]
     refine Real.exp_le_exp.2 ?_
-    have := (abs_le.1 (hδ g)).2
+    have := (abs_le.1 (hδ g)).1
     linarith
   have h2 : Zloc β e U' ≤ Real.exp δ * Zloc β e U := by
     unfold Zloc
@@ -121,7 +121,7 @@ theorem condDensity_le_of_energy {β : ℝ} (hβ : 0 ≤ β) (e : Link Site) {U 
     show Real.exp (-localEnergy β e U' g') ≤ Real.exp δ * Real.exp (-localEnergy β e U g')
     rw [← Real.exp_add]
     refine Real.exp_le_exp.2 ?_
-    have := (abs_le.1 (hδ g')).1
+    have := (abs_le.1 (hδ g')).2
     linarith
   rw [condDensity, condDensity, ← mul_div_assoc, div_le_div_iff₀ hZ hZ']
   calc Real.exp (-localEnergy β e U g) * Zloc β e U'
@@ -141,16 +141,12 @@ theorem condDensity_sub_le {β : ℝ} (hβ : 0 ≤ β) {e f : Link Site} (hef : 
     (U : GaugeConfig Site) (h' g : SU2) :
     |condDensity β e U g - condDensity β e (Function.update U f h') g| ≤
       (Real.exp (4 * β * sharedCard e f) - 1) * condDensity β e (Function.update U f h') g := by
-  have hU : U = Function.update (Function.update U f h') f (U f) := by
-    rw [Function.update_idem, Function.update_eq_self]
+  have hδ2 : ∀ g, |localEnergy β e (Function.update U f h') g - localEnergy β e U g| ≤
+      2 * β * sharedCard e f := fun g => localEnergy_update_other_abs hβ hef U h' g
   have hδ1 : ∀ g, |localEnergy β e U g - localEnergy β e (Function.update U f h') g| ≤
       2 * β * sharedCard e f := fun g => by
     rw [abs_sub_comm]
-    exact localEnergy_update_other_abs hβ hef U h' g
-  have hδ2 : ∀ g, |localEnergy β e (Function.update U f h') g - localEnergy β e U g| ≤
-      2 * β * sharedCard e f := fun g => by
-    have := localEnergy_update_other_abs hβ hef (Function.update U f h') (U f) g
-    rwa [← hU] at this
+    exact hδ2 g
   have a1 := condDensity_le_of_energy hβ e hδ1 g
   have a2 := condDensity_le_of_energy hβ e hδ2 g
   have h4 : 2 * (2 * β * (sharedCard e f : ℝ)) = 4 * β * sharedCard e f := by ring
@@ -367,11 +363,10 @@ theorem blockExp_linkExp_ae {β : ℝ} (hβ : 0 ≤ β) {B : Finset (Link Site)}
   exact h1.trans (h2.trans (h3.trans h4.symm))
 
 theorem norm_condProj_le {β : ℝ} {m : MeasurableSpace (GaugeConfig Site)}
-    (hm : m ≤ (inferInstance : MeasurableSpace (GaugeConfig Site)))
-    (u : Lp ℝ 2 (ymMeasure (Site := Site) β)) :
+    (hm : m ≤ MeasurableSpace.pi) (u : Lp ℝ 2 (ymMeasure (Site := Site) β)) :
     ‖Gibbs.condProj (μ := ymMeasure β) hm u‖ ≤ ‖u‖ := by
-  show ‖((condExpL2 ℝ ℝ hm u : lpMeas ℝ ℝ m 2 (ymMeasure β)) : Lp ℝ 2 (ymMeasure β))‖ ≤ ‖u‖
-  exact norm_condExpL2_le hm u
+  have h := norm_condExpL2_le (𝕜 := ℝ) hm u
+  exact h
 
 /-- **Pair bound for bounded measurable functions.** -/
 theorem pair_bound_bounded {β : ℝ} (hβ : 0 ≤ β) {e f : Link Site} (hef : e ≠ f)
