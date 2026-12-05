@@ -824,3 +824,6 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G5C5.cylConn_abs_le
 #print axioms YangMillsMassGap.G5C5.strong_coupling_clustering
 #print axioms YangMillsMassGap.G5C5.strong_coupling_uniform_gap
+#print axioms YangMillsMassGap.Angle.offd_symm
+#print axioms YangMillsMassGap.Angle.angle_sum
+#print axioms YangMillsMassGap.Angle.generator_sq_ge
