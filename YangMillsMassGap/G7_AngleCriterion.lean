@@ -223,4 +223,96 @@ theorem generator_sq_ge_of_angles {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (fun g hg => by simpa using hang i hi j hj hij g hg) f
   simpa using key
 
+/-! ## Spectral step: `H² ≥ γ H` gives a gap on the closure of the range -/
+
+/-- **Gap on the range.** For a symmetric positive operator `H` with `γ⟨Hu,u⟩ ≤ ‖Hu‖²` for all
+`u` (the quadratic-form version of `H² ≥ γ H`) and `γ ≥ 0`, every `f = H g` satisfies
+`γ ‖f‖² ≤ ⟨H f, f⟩`. Proof: positivity of `H` at `H g − γ g`. -/
+theorem gap_on_range {H : E →L[ℝ] E}
+    (hsym : ∀ u v, inner ℝ (H u) v = inner ℝ u (H v))
+    (hpos : ∀ u, 0 ≤ inner ℝ (H u) u) {γ : ℝ} (hγ : 0 ≤ γ)
+    (hsq : ∀ u, γ * inner ℝ (H u) u ≤ ‖H u‖ ^ 2) (g : E) :
+    γ * ‖H g‖ ^ 2 ≤ inner ℝ (H (H g)) (H g) := by
+  have h0 := hpos (H g - γ • g)
+  have e1 : inner ℝ (H (H g)) g = ‖H g‖ ^ 2 := by
+    rw [hsym, real_inner_self_eq_norm_sq]
+  have e2 : inner ℝ (H g) (H g) = ‖H g‖ ^ 2 := real_inner_self_eq_norm_sq _
+  have hexp : inner ℝ (H (H g - γ • g)) (H g - γ • g)
+      = inner ℝ (H (H g)) (H g) - 2 * γ * ‖H g‖ ^ 2 + γ ^ 2 * inner ℝ (H g) g := by
+    rw [map_sub, map_smul]
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
+      e1, e2]
+    ring
+  rw [hexp] at h0
+  have hs := hsq g
+  have hs' : γ * (γ * inner ℝ (H g) g) ≤ γ * ‖H g‖ ^ 2 := mul_le_mul_of_nonneg_left hs hγ
+  nlinarith [h0, hs']
+
+/-- **Gap on the closure of the range** (= `(ker H)ᗮ` for a symmetric bounded `H` on a Hilbert
+space): `γ ‖f‖² ≤ ⟨H f, f⟩`. -/
+theorem gap_on_closure_range {H : E →L[ℝ] E}
+    (hsym : ∀ u v, inner ℝ (H u) v = inner ℝ u (H v))
+    (hpos : ∀ u, 0 ≤ inner ℝ (H u) u) {γ : ℝ} (hγ : 0 ≤ γ)
+    (hsq : ∀ u, γ * inner ℝ (H u) u ≤ ‖H u‖ ^ 2) {f : E}
+    (hf : f ∈ closure (Set.range H)) :
+    γ * ‖f‖ ^ 2 ≤ inner ℝ (H f) f := by
+  have hclosed : IsClosed {u : E | γ * ‖u‖ ^ 2 ≤ inner ℝ (H u) u} :=
+    isClosed_le (continuous_const.mul (continuous_norm.pow 2))
+      (H.continuous.inner continuous_id)
+  have hsub : Set.range H ⊆ {u : E | γ * ‖u‖ ^ 2 ≤ inner ℝ (H u) u} := by
+    rintro _ ⟨g, rfl⟩
+    exact gap_on_range hsym hpos hγ hsq g
+  exact closure_minimal hsub hclosed hf
+
+/-- The heat-bath operator `H = ∑ᵢ (I − P i)` (minus the generator). -/
+def heatbathOp {ι : Type*} (s : Finset ι) (P : ι → E →L[ℝ] E) : E →L[ℝ] E :=
+  ∑ i ∈ s, (ContinuousLinearMap.id ℝ E - P i)
+
+theorem heatbathOp_apply {ι : Type*} (s : Finset ι) (P : ι → E →L[ℝ] E) (f : E) :
+    heatbathOp s P f = ∑ i ∈ s, (f - P i f) := by
+  simp [heatbathOp, ContinuousLinearMap.sum_apply]
+
+/-- **Uniform gap of the heat-bath dynamics from pairwise angles.** Under the hypotheses of
+`generator_sq_ge_of_angles` and `S ≤ 1`, the heat-bath operator `H = ∑ᵢ (I − P i)` satisfies
+`(1 − S) ‖f‖² ≤ ⟨H f, f⟩` on the closure of its range (the orthogonal complement of its kernel).
+For SU(2) Wilson in d = 4 the reports give `S = 18 c` with `c ≤ tanh β` (or `c ≤ B(β)`), hence a
+gap for `β ≤ 0.161`; those pair bounds are not formalized here. -/
+theorem heatbath_gap_of_angles {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (P : ι → E →L[ℝ] E)
+    (hidem : ∀ i, (P i).comp (P i) = P i)
+    (hsym : ∀ i u v, inner ℝ (P i u) v = inner ℝ u (P i v))
+    (R : ι → ι → E →L[ℝ] E)
+    (hRsym : ∀ i j u v, inner ℝ (R i j u) v = inner ℝ u (R i j v))
+    (hRR : ∀ i j u, R i j (R i j u) = R i j u)
+    (hPRi : ∀ i j u, P i (R i j u) = 0) (hPRj : ∀ i j u, P j (R i j u) = 0)
+    (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j)
+    (hang : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ g, R i j g = 0 →
+      -(c i j * (‖g - P i g‖ * ‖g - P j g‖)) ≤ inner ℝ (g - P i g) (g - P j g))
+    (hsymm : ∀ i j, c i j = c j i) (S : ℝ) (hS : S ≤ 1)
+    (hrow : ∀ i ∈ s, ∑ j ∈ s, offd c i j ≤ S) {f : E}
+    (hf : f ∈ closure (Set.range (heatbathOp s P))) :
+    (1 - S) * ‖f‖ ^ 2 ≤ inner ℝ (heatbathOp s P f) f := by
+  have hH : ∀ u, heatbathOp s P u = -∑ i ∈ s, (P i u - u) := by
+    intro u
+    rw [heatbathOp_apply, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => (neg_sub _ _).symm
+  have hin : ∀ u, inner ℝ (heatbathOp s P u) u = -inner ℝ u (∑ i ∈ s, (P i u - u)) := by
+    intro u
+    rw [hH, inner_neg_left, real_inner_comm]
+  have hHsym : ∀ u v, inner ℝ (heatbathOp s P u) v = inner ℝ u (heatbathOp s P v) := by
+    intro u v
+    rw [heatbathOp_apply, heatbathOp_apply, sum_inner, inner_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [inner_sub_left, inner_sub_right, hsym]
+  have hpos : ∀ u, 0 ≤ inner ℝ (heatbathOp s P u) u := by
+    intro u
+    rw [hin]
+    exact Block.dirichlet_nonneg s P hidem hsym u
+  have hsq : ∀ u, (1 - S) * inner ℝ (heatbathOp s P u) u ≤ ‖heatbathOp s P u‖ ^ 2 := by
+    intro u
+    rw [hin, hH, norm_neg]
+    exact generator_sq_ge_of_angles s P hidem hsym R hRsym hRR hPRi hPRj c hc hang hsymm S
+      hrow u
+  exact gap_on_closure_range hHsym hpos (by linarith) hsq hf
+
 end YangMillsMassGap.Angle

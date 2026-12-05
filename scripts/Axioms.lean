@@ -829,3 +829,7 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.Angle.generator_sq_ge
 #print axioms YangMillsMassGap.Angle.two_subspace
 #print axioms YangMillsMassGap.Angle.generator_sq_ge_of_angles
+#print axioms YangMillsMassGap.Angle.gap_on_range
+#print axioms YangMillsMassGap.Angle.gap_on_closure_range
+#print axioms YangMillsMassGap.Angle.heatbathOp_apply
+#print axioms YangMillsMassGap.Angle.heatbath_gap_of_angles
