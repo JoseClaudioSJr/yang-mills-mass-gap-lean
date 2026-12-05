@@ -315,4 +315,36 @@ theorem heatbath_gap_of_angles {ι : Type*} [DecidableEq ι] (s : Finset ι)
       hrow u
   exact gap_on_closure_range hHsym hpos (by linarith) hsq hf
 
+/-! ## Commuting pairs: angle constant zero -/
+
+/-- For a symmetric idempotent `P`, `⟨x − P x, y⟩ = ⟨x − P x, y − P y⟩`. -/
+theorem inner_sub_proj {P : E →L[ℝ] E} (hid : ∀ u, P (P u) = P u)
+    (hs : ∀ u v, inner ℝ (P u) v = inner ℝ u (P v)) (x y : E) :
+    inner ℝ (x - P x) y = inner ℝ (x - P x) (y - P y) := by
+  rw [inner_sub_right (x - P x) y (P y)]
+  have h0 : inner ℝ (x - P x) (P y) = 0 := by
+    rw [← hs, map_sub, hid, sub_self, inner_zero_left]
+  rw [h0, sub_zero]
+
+/-- **Commuting pairs.** If two symmetric idempotents commute (e.g. the conditional expectations
+of two links that share no plaquette), then `⟨f − P₁ f, f − P₂ f⟩ = ‖(I − P₂)(I − P₁) f‖² ≥ 0`:
+the pair bound of `generator_sq_ge` holds with angle constant `0`. -/
+theorem inner_sub_nonneg_of_comm {P₁ P₂ : E →L[ℝ] E}
+    (hidem₁ : ∀ u, P₁ (P₁ u) = P₁ u) (hidem₂ : ∀ u, P₂ (P₂ u) = P₂ u)
+    (hsym₁ : ∀ u v, inner ℝ (P₁ u) v = inner ℝ u (P₁ v))
+    (hsym₂ : ∀ u v, inner ℝ (P₂ u) v = inner ℝ u (P₂ v))
+    (hcomm : ∀ u, P₁ (P₂ u) = P₂ (P₁ u)) (f : E) :
+    0 ≤ inner ℝ (f - P₁ f) (f - P₂ f) := by
+  have hQ : (f - P₂ f) - P₁ (f - P₂ f) = (f - P₁ f) - P₂ (f - P₁ f) := by
+    simp only [map_sub, hcomm]
+    abel
+  calc (0 : ℝ) ≤ ‖(f - P₁ f) - P₂ (f - P₁ f)‖ ^ 2 := sq_nonneg _
+    _ = inner ℝ ((f - P₁ f) - P₂ (f - P₁ f)) ((f - P₁ f) - P₂ (f - P₁ f)) :=
+        (real_inner_self_eq_norm_sq _).symm
+    _ = inner ℝ ((f - P₁ f) - P₂ (f - P₁ f)) (f - P₁ f) :=
+        (inner_sub_proj hidem₂ hsym₂ (f - P₁ f) (f - P₁ f)).symm
+    _ = inner ℝ (f - P₁ f) ((f - P₂ f) - P₁ (f - P₂ f)) := by
+        rw [real_inner_comm, hQ]
+    _ = inner ℝ (f - P₁ f) (f - P₂ f) := (inner_sub_proj hidem₁ hsym₁ f (f - P₂ f)).symm
+
 end YangMillsMassGap.Angle
