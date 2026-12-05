@@ -79,3 +79,4 @@ import YangMillsMassGap.G7_BlockKernel
 import YangMillsMassGap.G7_PairBound
 import YangMillsMassGap.G7_StrongCoupling
 import YangMillsMassGap.G7_ExactNeighbors
+import YangMillsMassGap.G7_Ergodic
