@@ -62,7 +62,7 @@ theorem rect_axis0 {F : ℕ → ℕ → ℕ → ℕ → ℝ} (h : RectSpectral F
         0.581*(2*F t b c d - F (2*t) b c d)^2) := by
   by_cases hp : 0 < b ∧ 0 < c ∧ 0 < d
   · exact axis_bounds (h.zero 0 b c d (Or.inl rfl)) (h.axis0 b c d hp.1 hp.2.1 hp.2.2)
-  · apply axis_bounds_zero
+  · apply axis_bounds_zero (f := fun t => F t b c d)
     intro t
     apply h.zero
     omega
@@ -74,7 +74,7 @@ theorem rect_axis1 {F : ℕ → ℕ → ℕ → ℕ → ℝ} (h : RectSpectral F
         0.581*(2*F a t c d - F a (2*t) c d)^2) := by
   by_cases hp : 0 < a ∧ 0 < c ∧ 0 < d
   · exact axis_bounds (h.zero a 0 c d (Or.inr (Or.inl rfl))) (h.axis1 a c d hp.1 hp.2.1 hp.2.2)
-  · apply axis_bounds_zero
+  · apply axis_bounds_zero (f := fun t => F a t c d)
     intro t
     apply h.zero
     omega
@@ -86,7 +86,7 @@ theorem rect_axis2 {F : ℕ → ℕ → ℕ → ℕ → ℝ} (h : RectSpectral F
         0.581*(2*F a b t d - F a b (2*t) d)^2) := by
   by_cases hp : 0 < a ∧ 0 < b ∧ 0 < d
   · exact axis_bounds (h.zero a b 0 d (Or.inr (Or.inr (Or.inl rfl)))) (h.axis2 a b d hp.1 hp.2.1 hp.2.2)
-  · apply axis_bounds_zero
+  · apply axis_bounds_zero (f := fun t => F a b t d)
     intro t
     apply h.zero
     omega
@@ -98,7 +98,7 @@ theorem rect_axis3 {F : ℕ → ℕ → ℕ → ℕ → ℝ} (h : RectSpectral F
         0.581*(2*F a b c t - F a b c (2*t))^2) := by
   by_cases hp : 0 < a ∧ 0 < b ∧ 0 < c
   · exact axis_bounds (h.zero a b c 0 (Or.inr (Or.inr (Or.inr rfl)))) (h.axis3 a b c hp.1 hp.2.1 hp.2.2)
-  · apply axis_bounds_zero
+  · apply axis_bounds_zero (f := fun t => F a b c t)
     intro t
     apply h.zero
     omega
