@@ -22,12 +22,13 @@ theorem positive_eigenvalue_real (T : E →L[ℂ] E)
     rw [he, inner_smul_right, hself, mul_one]
   have hn := hp.re_inner_nonneg_right v
   rw [hc] at hn
-  have hs : inner ℂ (T v) v = c := by
-    rw [hp.isSymmetric v v, hc]
-  have hconj : star c = c := by
-    rw [← hc, inner_conj_symm, hs, hc]
+  have hs : inner ℂ (T v) v = inner ℂ v (T v) :=
+    hp.inner_left_eq_inner_right v v
+  have hleft : inner ℂ (T v) v = (starRingEnd ℂ) c := by
+    rw [he, inner_smul_left, hself, mul_one]
+  rw [hleft, hc] at hs
   refine ⟨hn, ?_⟩
-  have hi := congrArg Complex.im hconj
+  have hi := congrArg Complex.im hs
   change -c.im = c.im at hi
   linarith
 
