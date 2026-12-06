@@ -870,3 +870,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.torus_strong_coupling_gap_exact
 #print axioms YangMillsMassGap.G7.exact_window
 #print axioms YangMillsMassGap.G7.torus_strong_coupling_gap_exact_explicit
+#print axioms YangMillsMassGap.G7.haar_ae_const_of_invariant
+#print axioms YangMillsMassGap.G7.ae_const_of_condProj_eq
+#print axioms YangMillsMassGap.G7.ker_heatbath_const
+#print axioms YangMillsMassGap.G7.mem_closure_range_of_integral_zero
+#print axioms YangMillsMassGap.G7.strong_coupling_gap_mean_zero
+#print axioms YangMillsMassGap.G7.torus_gap_mean_zero
+#print axioms YangMillsMassGap.G7.torus_gap_mean_zero_explicit
