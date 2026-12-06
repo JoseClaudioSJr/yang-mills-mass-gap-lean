@@ -1,9 +1,16 @@
 name: CI
 
 on:
+  # Branch pushes are covered by their pull request; build pushes to main only.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+
+# A newer commit on the same PR (or ref) cancels the run still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
