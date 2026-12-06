@@ -77,6 +77,7 @@ import YangMillsMassGap.G7_PairCommute
 import YangMillsMassGap.G7_Bridge
 import YangMillsMassGap.E8_Machine
 import YangMillsMassGap.M1_SpectralBridge
+import YangMillsMassGap.E8_Gap
 import YangMillsMassGap.G7_BlockKernel
 import YangMillsMassGap.G7_PairBound
 import YangMillsMassGap.G7_StrongCoupling
