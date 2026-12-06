@@ -24,9 +24,11 @@ theorem eigen_power (T : E →L[ℂ] E) (v : E) (c : ℂ)
 theorem eigen_trace_term (T : E →L[ℂ] E) (v : E) (c : ℝ)
     (hv : ‖v‖ = 1) (he : T v = (c : ℂ) • v) (n : ℕ) :
     inner ℂ v ((T ^ n) v) = ((c ^ n : ℝ) : ℂ) := by
-  rw [eigen_power T v (c : ℂ) he n, inner_smul_right, inner_self_one hv, mul_one]
-  push_cast
-  rfl
+  have hself : inner ℂ v v = 1 := by
+    rw [inner_self_eq_norm_sq_to_K, hv]
+    simp
+  rw [eigen_power T v (c : ℂ) he n, inner_smul_right, hself, mul_one]
+  push_cast <;> rfl
 
 /-- Convert a convergent complex basis trace into a real spectral sum.
 The basis need not be indexed by natural numbers and may contain a kernel. -/
