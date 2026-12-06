@@ -48,8 +48,10 @@ theorem exists_complete_eigenbasis (T : E →L[ℂ] E)
   have hspan : (Submodule.span ℂ (Set.range v))ᗮ = ⊥ := by
     apply le_antisymm _ bot_le
     intro x hx
-    have hxi (i : ι) : inner ℂ (v i) x = 0 :=
-      Submodule.inner_right_of_mem_orthogonal (Submodule.subset_span ⟨i,rfl⟩) hx
+    have hxi (i : ι) : inner ℂ (v i) x = 0 := by
+      have hi : v i ∈ Set.range v := ⟨i, rfl⟩
+      have hj : v i ∈ Submodule.span ℂ (Set.range v) := Submodule.subset_span hi
+      exact Submodule.inner_right_of_mem_orthogonal hj hx
     have hxK (c : ℂ) : x ∈ (K c)ᗮ := by
       refine (Submodule.mem_orthogonal _ _).2 (fun y hy => ?_)
       let f : K c →L[ℂ] ℂ := (innerSL ℂ x).comp (K c).subtypeL
@@ -67,7 +69,7 @@ theorem exists_complete_eigenbasis (T : E →L[ℂ] E)
       exact inner_eq_zero_symm.mp hz
     have hmem : x ∈ (⨆ c, K c)ᗮ := by
       rw [← Submodule.iInf_orthogonal]
-      exact Submodule.mem_iInf.2 hxK
+      exact (Submodule.mem_iInf (fun c => (K c)ᗮ)).2 hxK
     have hd : (⨆ c, K c)ᗮ = ⊥ := compact_eigenspaces_dense T hc hs
     rwa [hd] at hmem
   let B := HilbertBasis.mkOfOrthogonalEqBot hortho hspan
