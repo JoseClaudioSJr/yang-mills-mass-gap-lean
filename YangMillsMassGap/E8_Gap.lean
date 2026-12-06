@@ -141,28 +141,27 @@ theorem sqrt_mul_eq_sech {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   have hs0 : s ≠ 0 := hsa.ne'
   have hr0 : r ≠ 0 := hsb.ne'
   field_simp
-  ring
 
-theorem trace_sq_eq {n : Type*} [Fintype n] (H : Matrix n n ℝ) :
+theorem trace_sq_eq {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℝ) :
     trace (H ^ 2) = ∑ x, ∑ z, H x z * H z x := by
-  simp only [sq, trace, diag, mul_apply]
+  simp only [sq, Matrix.trace, Matrix.diag, Matrix.mul_apply]
 
-theorem trace_pow_four {n : Type*} [Fintype n] (H : Matrix n n ℝ) :
+theorem trace_pow_four {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℝ) :
     trace (H ^ 4) = ∑ x, ∑ w, ∑ y, ∑ z, H x z * H z y * H y w * H w x := by
   have e : H ^ 4 = H * H * H * H := by
     rw [show (4 : ℕ) = 1 + 1 + 1 + 1 from rfl, pow_succ, pow_succ, pow_succ, pow_one]
   rw [e]
-  simp only [trace, diag, mul_apply, Finset.sum_mul]
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Finset.sum_mul]
 
 /-- Replica densities `p = (H_xz H_yw)²/(Tr H²)²` and `q = (H_xw H_yz)²/(Tr H²)²`. -/
-def pRep {n : Type*} [Fintype n] (H : Matrix n n ℝ) (x w y z : n) : ℝ :=
+def pRep {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℝ) (x w y z : n) : ℝ :=
   (H x z * H y w) ^ 2 / trace (H ^ 2) ^ 2
-def qRep {n : Type*} [Fintype n] (H : Matrix n n ℝ) (x w y z : n) : ℝ :=
+def qRep {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℝ) (x w y z : n) : ℝ :=
   (H x w * H y z) ^ 2 / trace (H ^ 2) ^ 2
 
 /-- **Hellinger identity**: for a symmetric matrix with positive entries,
 `Tr H⁴/(Tr H²)² = Σ (p+q)/2 · sech(½ log(p/q))`. -/
-theorem hellinger_identity {n : Type*} [Fintype n] (H : Matrix n n ℝ)
+theorem hellinger_identity {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℝ)
     (hsym : ∀ i j, H i j = H j i) (hpos : ∀ i j, 0 < H i j) [Nonempty n] :
     trace (H ^ 4) / trace (H ^ 2) ^ 2 =
       ∑ x, ∑ w, ∑ y, ∑ z, (pRep H x w y z + qRep H x w y z) / 2 /
@@ -197,7 +196,7 @@ theorem hellinger_identity {n : Type*} [Fintype n] (H : Matrix n n ℝ)
 
 /-- **Corrected time scale**: for `H = Tᵗ`, the Hellinger quantity is `Z(4t)/Z(2t)²`, i.e. the
 purity of the box of period `2t`. -/
-theorem hellinger_scale {n : Type*} [Fintype n] (T : Matrix n n ℝ) (t : ℕ) :
+theorem hellinger_scale {n : Type*} [Fintype n] [DecidableEq n] (T : Matrix n n ℝ) (t : ℕ) :
     trace ((T ^ t) ^ 4) / trace ((T ^ t) ^ 2) ^ 2 =
       trace (T ^ (2 * (2 * t))) / trace (T ^ (2 * t)) ^ 2 := by
   rw [← pow_mul, ← pow_mul, show t * 4 = 2 * (2 * t) by ring, show t * 2 = 2 * t by ring]
