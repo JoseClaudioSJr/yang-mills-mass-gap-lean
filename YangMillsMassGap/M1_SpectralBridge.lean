@@ -43,8 +43,7 @@ theorem prefix_pos {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
 
 theorem prefix_tendsto {x : ℕ → ℝ} (hs : Summable x) :
     Tendsto (pfx x) atTop (𝓝 (∑' j, x j)) := by
-  simpa [pfx, Function.comp_def] using
-    hs.tendsto_sum_tsum_nat.comp (tendsto_add_atTop_nat 1)
+  exact hs.tendsto_sum_tsum_nat.comp (tendsto_add_atTop_nat 1)
 
 theorem tsum_pos_of_head {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
     (h0 : 0 < x 0) (hs : Summable x) : 0 < ∑' j, x j := by
