@@ -18,7 +18,7 @@ theorem purity_append {S Q x : ℝ}
   apply (div_le_div_iff₀ (pow_pos hSX 2) (pow_pos hS 2)).2
   nlinarith only [hA, hB]
 
-def prefix (x : ℕ → ℝ) (n : ℕ) : ℝ := ∑ j ∈ range (n+1), x j
+def pfx (x : ℕ → ℝ) (n : ℕ) : ℝ := ∑ j ∈ range (n+1), x j
 def defect (S Q : ℝ) : ℝ := 2 * Real.log S - Real.log Q
 
 theorem defect_eq_neg_log {S Q : ℝ} (hS : 0 < S) (hQ : 0 < Q) :
@@ -28,22 +28,22 @@ theorem defect_eq_neg_log {S Q : ℝ} (hS : 0 < S) (hQ : 0 < Q) :
   ring
 
 theorem prefix_succ (x : ℕ → ℝ) (n : ℕ) :
-    prefix x (n+1) = prefix x n + x (n+1) := by
-  unfold prefix
+    pfx x (n+1) = pfx x n + x (n+1) := by
+  unfold pfx
   rw [sum_range_succ]
 
 theorem head_le_prefix {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j) (n : ℕ) :
-    x 0 ≤ prefix x n := by
-  unfold prefix
+    x 0 ≤ pfx x n := by
+  unfold pfx
   exact single_le_sum (f := x) (fun j _ => hx j) (by simp)
 
 theorem prefix_pos {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
-    (h0 : 0 < x 0) (n : ℕ) : 0 < prefix x n :=
+    (h0 : 0 < x 0) (n : ℕ) : 0 < pfx x n :=
   lt_of_lt_of_le h0 (head_le_prefix hx n)
 
 theorem prefix_tendsto {x : ℕ → ℝ} (hs : Summable x) :
-    Tendsto (prefix x) atTop (𝓝 (∑' j, x j)) := by
-  simpa [prefix, Function.comp_def] using
+    Tendsto (pfx x) atTop (𝓝 (∑' j, x j)) := by
+  simpa [pfx, Function.comp_def] using
     hs.tendsto_sum_tsum_nat.comp (tendsto_add_atTop_nat 1)
 
 theorem tsum_pos_of_head {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
@@ -63,7 +63,7 @@ theorem summable_pow_succ {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
 
 theorem prefix_defect_mono {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
     (h0 : 0 < x 0) (hord : Antitone x) :
-    Monotone (fun n => defect (prefix x n) (prefix (fun j => x j^2) n)) := by
+    Monotone (fun n => defect (pfx x n) (pfx (fun j => x j^2) n)) := by
   apply monotone_nat_of_le_succ
   intro n
   have hs := prefix_pos hx h0 n
@@ -72,8 +72,8 @@ theorem prefix_defect_mono {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
   have hs' := prefix_pos hx h0 (n+1)
   have hq' := prefix_pos (x := fun j => x j^2)
     (fun j => sq_nonneg (x j)) (pow_pos h0 2) (n+1)
-  have hqx : x (n+1) * prefix x n ≤ prefix (fun j => x j^2) n := by
-    unfold prefix
+  have hqx : x (n+1) * pfx x n ≤ pfx (fun j => x j^2) n := by
+    unfold pfx
     rw [mul_sum]
     apply sum_le_sum
     intro j hj
@@ -81,11 +81,11 @@ theorem prefix_defect_mono {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
     have hh := mul_le_mul_of_nonneg_right (hord hj') (hx j)
     simpa [pow_two] using hh
   have hp := purity_append hs (hx (n+1)) hqx
-  have hp' : prefix (fun j => x j^2) (n+1) / (prefix x (n+1))^2 ≤
-      prefix (fun j => x j^2) n / (prefix x n)^2 := by
+  have hp' : pfx (fun j => x j^2) (n+1) / (pfx x (n+1))^2 ≤
+      pfx (fun j => x j^2) n / (pfx x n)^2 := by
     simpa only [prefix_succ] using hp
-  change defect (prefix x n) (prefix (fun j => x j^2) n) ≤
-    defect (prefix x (n+1)) (prefix (fun j => x j^2) (n+1))
+  change defect (pfx x n) (pfx (fun j => x j^2) n) ≤
+    defect (pfx x (n+1)) (pfx (fun j => x j^2) (n+1))
   rw [defect_eq_neg_log hs hq, defect_eq_neg_log hs' hq']
   have hl := Real.log_le_log (div_pos hq' (pow_pos hs' 2)) hp'
   linarith
@@ -99,14 +99,14 @@ theorem defect_tendsto {s q : ℕ → ℝ} {S Q : ℝ}
 
 theorem prefix_sub {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
     (h0 : 0 < x 0) (hord : Antitone x) (n : ℕ) :
-    0 ≤ defect (prefix x n) (prefix (fun j => x j^2) n) := by
+    0 ≤ defect (pfx x n) (pfx (fun j => x j^2) n) := by
   classical
   let j0 : Fin (n+1) := ⟨0, Nat.zero_lt_succ n⟩
   have hh := E8.one_dim_sub (fun j : Fin (n+1) => x j)
     (fun j => hx j) j0 (fun j => hord (Nat.zero_le (j : ℕ))) h0
-  have e1 : (∑ j : Fin (n+1), x j) = prefix x n :=
+  have e1 : (∑ j : Fin (n+1), x j) = pfx x n :=
     Fin.sum_univ_eq_sum_range x (n+1)
-  have e2 : (∑ j : Fin (n+1), x j^2) = prefix (fun j => x j^2) n :=
+  have e2 : (∑ j : Fin (n+1), x j^2) = pfx (fun j => x j^2) n :=
     Fin.sum_univ_eq_sum_range (fun j => x j^2) (n+1)
   rw [e1, e2] at hh
   unfold defect
@@ -114,16 +114,16 @@ theorem prefix_sub {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
 
 theorem prefix_doubling {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
     (h0 : 0 < x 0) (hord : Antitone x) (n : ℕ)
-    (hd : defect (prefix x n) (prefix (fun j => x j^2) n) ≤ 0.07) :
-    defect (prefix (fun j => x j^2) n) (prefix (fun j => x j^4) n) ≤
-      0.581 * defect (prefix x n) (prefix (fun j => x j^2) n)^2 := by
+    (hd : defect (pfx x n) (pfx (fun j => x j^2) n) ≤ 0.07) :
+    defect (pfx (fun j => x j^2) n) (pfx (fun j => x j^4) n) ≤
+      0.581 * defect (pfx x n) (pfx (fun j => x j^2) n)^2 := by
   classical
   let j0 : Fin (n+1) := ⟨0, Nat.zero_lt_succ n⟩
-  have e1 : (∑ j : Fin (n+1), x j) = prefix x n :=
+  have e1 : (∑ j : Fin (n+1), x j) = pfx x n :=
     Fin.sum_univ_eq_sum_range x (n+1)
-  have e2 : (∑ j : Fin (n+1), x j^2) = prefix (fun j => x j^2) n :=
+  have e2 : (∑ j : Fin (n+1), x j^2) = pfx (fun j => x j^2) n :=
     Fin.sum_univ_eq_sum_range (fun j => x j^2) (n+1)
-  have e4 : (∑ j : Fin (n+1), x j^4) = prefix (fun j => x j^4) n :=
+  have e4 : (∑ j : Fin (n+1), x j^4) = pfx (fun j => x j^4) n :=
     Fin.sum_univ_eq_sum_range (fun j => x j^4) (n+1)
   have hd' : 2 * Real.log (∑ j : Fin (n+1), x j) -
       Real.log (∑ j : Fin (n+1), x j^2) ≤ 0.07 := by
@@ -153,15 +153,15 @@ theorem one_dim_infinite {x : ℕ → ℝ} (hx : ∀ j, 0 ≤ x j)
   refine ⟨ge_of_tendsto hlim (Eventually.of_forall (prefix_sub hx h0 hord)), ?_⟩
   intro hd
   have hmono := prefix_defect_mono hx h0 hord
-  have hbound : ∀ n, defect (prefix x n) (prefix (fun j => x j^2) n) ≤
+  have hbound : ∀ n, defect (pfx x n) (pfx (fun j => x j^2) n) ≤
       defect (∑' j, x j) (∑' j, x j^2) := by
     intro n
     apply ge_of_tendsto hlim
     filter_upwards [eventually_ge_atTop n] with m hm
     exact hmono hm
-  have hfinite : ∀ n, defect (prefix (fun j => x j^2) n)
-      (prefix (fun j => x j^4) n) ≤
-        0.581 * defect (prefix x n) (prefix (fun j => x j^2) n)^2 :=
+  have hfinite : ∀ n, defect (pfx (fun j => x j^2) n)
+      (pfx (fun j => x j^4) n) ≤
+        0.581 * defect (pfx x n) (pfx (fun j => x j^2) n)^2 :=
     fun n => prefix_doubling hx h0 hord n (le_trans (hbound n) hd)
   exact le_of_tendsto_of_tendsto hlim2
     (tendsto_const_nhds.mul (hlim.pow 2)) (Eventually.of_forall hfinite)
