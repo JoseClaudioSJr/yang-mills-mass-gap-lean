@@ -852,3 +852,10 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.E8.seed_le_D
 #print axioms YangMillsMassGap.E8.E8_D_step
 #print axioms YangMillsMassGap.E8.E8_iterate
+#print axioms YangMillsMassGap.E8.ratio_le
+#print axioms YangMillsMassGap.E8.spectral_ratio
+#print axioms YangMillsMassGap.E8.E8_gap
+#print axioms YangMillsMassGap.E8.sqrt_mul_eq_sech
+#print axioms YangMillsMassGap.E8.trace_pow_four
+#print axioms YangMillsMassGap.E8.hellinger_identity
+#print axioms YangMillsMassGap.E8.hellinger_scale
