@@ -864,3 +864,9 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.strong_coupling_gap
 #print axioms YangMillsMassGap.G7.torus_strong_coupling_gap
 #print axioms YangMillsMassGap.G7.torus_strong_coupling_gap_explicit
+#print axioms YangMillsMassGap.G7.finite_core
+#print axioms YangMillsMassGap.G7.sharedCard_le_one
+#print axioms YangMillsMassGap.G7.torus_row_sum_exact
+#print axioms YangMillsMassGap.G7.torus_strong_coupling_gap_exact
+#print axioms YangMillsMassGap.G7.exact_window
+#print axioms YangMillsMassGap.G7.torus_strong_coupling_gap_exact_explicit
