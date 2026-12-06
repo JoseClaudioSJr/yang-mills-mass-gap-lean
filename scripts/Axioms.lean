@@ -844,3 +844,12 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.linkExp_ae_eq_condExp
 #print axioms YangMillsMassGap.G7.condProj_toLp
 #print axioms YangMillsMassGap.Angle.pair_bound_of_proj
+#print axioms YangMillsMassGap.G7.wilsonAction_blockUpd
+#print axioms YangMillsMassGap.G7.Zblock_bounds
+#print axioms YangMillsMassGap.G7.haarConfig_resample_block
+#print axioms YangMillsMassGap.G7.integral_resample_block
+#print axioms YangMillsMassGap.G7.dlr_block
+#print axioms YangMillsMassGap.G7.dlr_mul_block
+#print axioms YangMillsMassGap.G7.blockExp_ae_eq_condExp
+#print axioms YangMillsMassGap.G7.condProj_toLp_block
+#print axioms YangMillsMassGap.G7.mOff_mono
