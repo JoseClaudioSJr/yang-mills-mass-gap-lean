@@ -119,6 +119,7 @@ theorem unordered_infinite {ι : Type*} (x : ι → ℝ)
     apply le_of_tendsto_of_tendsto l2 (tendsto_const_nhds.mul l1)
     apply Eventually.of_forall
     intro s
+    show ∑ i ∈ s, x i^2 ≤ x j * ∑ i ∈ s, x i
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => by nlinarith [hx i, hmax i]
   have htail : (∑' i, x i^2)-x j^2 ≤ ((∑' i, x i)-x j)^2 := by
