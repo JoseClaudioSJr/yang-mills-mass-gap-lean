@@ -859,3 +859,8 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.blockExp_linkExp_ae
 #print axioms YangMillsMassGap.G7.pair_bound_bounded
 #print axioms YangMillsMassGap.G7.pair_condProj_bound
+#print axioms YangMillsMassGap.Angle.heatbath_gap_of_pairs
+#print axioms YangMillsMassGap.G7.condProj_mOut_mOff
+#print axioms YangMillsMassGap.G7.strong_coupling_gap
+#print axioms YangMillsMassGap.G7.torus_strong_coupling_gap
+#print axioms YangMillsMassGap.G7.torus_strong_coupling_gap_explicit
