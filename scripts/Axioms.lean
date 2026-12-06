@@ -844,6 +844,14 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.linkExp_ae_eq_condExp
 #print axioms YangMillsMassGap.G7.condProj_toLp
 #print axioms YangMillsMassGap.Angle.pair_bound_of_proj
+#print axioms YangMillsMassGap.E8.core_real
+#print axioms YangMillsMassGap.E8.one_dim_doubling
+#print axioms YangMillsMassGap.E8.spectral_doubling
+#print axioms YangMillsMassGap.E8.spectral_sub
+#print axioms YangMillsMassGap.E8.E8_step
+#print axioms YangMillsMassGap.E8.seed_le_D
+#print axioms YangMillsMassGap.E8.E8_D_step
+#print axioms YangMillsMassGap.E8.E8_iterate
 #print axioms YangMillsMassGap.G7.wilsonAction_blockUpd
 #print axioms YangMillsMassGap.G7.Zblock_bounds
 #print axioms YangMillsMassGap.G7.haarConfig_resample_block
