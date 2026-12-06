@@ -80,3 +80,4 @@ import YangMillsMassGap.M1_SpectralBridge
 import YangMillsMassGap.M1_RectangularTrace
 import YangMillsMassGap.M1_E8Integration
 import YangMillsMassGap.M1_GenericKernelTrace
+import YangMillsMassGap.M1_GenericCyclicTrace
