@@ -122,7 +122,7 @@ def kOp {k : X × X → ℝ} (hk : Measurable k) {C : ℝ} (hC : ∀ p, |k p| �
 
 theorem coeFn_kOp {k : X × X → ℝ} (hk : Measurable k) {C : ℝ}
     (hC : ∀ p, |k p| ≤ C) (f : H X) :
-    ⇑(kOp hk hC f) =ᵐ[sHaar (L := L)] applyK k f :=
+    ⇑(kOp hk hC f) =ᵐ[(volume : Measure X)] applyK k f :=
   (memLp_applyK hk hC f).coeFn_toLp
 
 /-- Composition of kernels: `(k₁ ⋆ k₂)(V, V'') = ∫ k₁(V, V') k₂(V', V'') dV'`. -/
@@ -135,7 +135,7 @@ theorem measurable_kcomp {k₁ k₂ : X × X → ℝ} (hk₁ : Measurable k₁)
       k₁ (q.1.1, q.2) * k₂ (q.2, q.1.2) :=
     (hk₁.comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)).mul
       (hk₂.comp (measurable_snd.prodMk (measurable_snd.comp measurable_fst)))
-  have h := hF.stronglyMeasurable.integral_prod_right' (ν := sHaar (L := L))
+  have h := hF.stronglyMeasurable.integral_prod_right' (ν := (volume : Measure X))
   exact h.measurable
 
 theorem abs_kcomp_le {k₁ k₂ : X × X → ℝ} {C₁ C₂ : ℝ} (hC₁ : ∀ p, |k₁ p| ≤ C₁)
@@ -244,7 +244,7 @@ def krow {k : X × X → ℝ} (hk : Measurable k) {C : ℝ} (hC : ∀ p, |k p| �
 
 theorem coeFn_krow {k : X × X → ℝ} (hk : Measurable k) {C : ℝ}
     (hC : ∀ p, |k p| ≤ C) (x : X) :
-    ⇑(krow hk hC x) =ᵐ[sHaar (L := L)] fun y => (k (x, y) : ℂ) :=
+    ⇑(krow hk hC x) =ᵐ[(volume : Measure X)] fun y => (k (x, y) : ℂ) :=
   (memLp_krow hk hC x).coeFn_toLp
 
 /-- `(T_k f)(x) = ⟪k_x, f⟫`. -/
@@ -278,7 +278,7 @@ theorem norm_krow_le {k : X × X → ℝ} (hk : Measurable k) {C : ℝ}
 
 theorem measurable_rowSq {k : X × X → ℝ} (hk : Measurable k) :
     Measurable fun x : X => ∫ y, k (x, y) ^ 2 ∂(volume : Measure X) := by
-  have h := (hk.pow_const 2).stronglyMeasurable.integral_prod_right' (ν := sHaar (L := L))
+  have h := (hk.pow_const 2).stronglyMeasurable.integral_prod_right' (ν := (volume : Measure X))
   exact h.measurable
 
 /-- `⟪s_x, k_x⟫ = ∫ k(x, y) s(x, y) dy`. -/
