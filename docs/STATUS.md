@@ -1,0 +1,34 @@
+# Project status (DRAFT, not yet public)
+
+*Last updated: 2026-12-15. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
+
+**What this project is NOT.** It is not a solution of the Yang–Mills mass gap problem. It is a reduction of that problem to one explicit finite-volume inequality, the "seed", together with formal (Lean 4) verification of the reduction. The seed is open, and we believe it contains the core difficulty of the problem.
+
+*Note: several formal components listed below currently live in working trees outside this repository; links to their sources will be added as they are consolidated here.*
+
+## Legend
+- ✅ **Proved and audited.** Independent audit done, and machine-checked where stated.
+- 🔶 **Proved, audit pending.** Paper proof exists but is not yet independently audited.
+- ⏳ **In verification.**
+- 🧱 **Open.**
+
+## Components
+
+| Component | Status | Notes |
+|---|---|---|
+| Bridge: seed ⇒ mass gap (conditional theorem) | ✅ Lean 4, standard axioms only (propext, Classical.choice, Quot.sound) | The theorem is conditional on the seed. Vacuum uniqueness is per phase, not globally. |
+| Physical sectors and amplification (E8 machine, PURE-1/2/3) | ✅ Lean 4 | Seed D_ret(L) ≤ 0.008 ⇒ electric and neutral targets at scale 4L. |
+| Seed holds at strong coupling (Wilson SU(2), β ≤ 0.6246, large L) | ✅ paper, audited | Strong coupling only. It says nothing about the continuum trajectory. |
+| Existence of the continuum object used by the bridge | ⏳ | Independent rebuild in progress. Open caveats: non-triviality of the limit, and vacuum uniqueness per phase. |
+| Strong-coupling polymer endpoint (SC-R) | 🔶 | |
+| Weak-coupling one-loop block computations (BAR chain) | ✅ numerics reproduced; one auxiliary coercivity lemma proved | Auxiliary tools only, not a step toward the seed by themselves. |
+| **The seed on the continuum trajectory** | 🧱 **OPEN** | See SEED_CHALLENGE.md. |
+
+## Known limitations (read before citing)
+1. The seed at the coupling relevant for the continuum construction is open. All strong-coupling results are at fixed lattice spacing.
+2. Non-triviality of the continuum limit is not proved inside the existence component. It is delegated to a contract that ultimately depends on the seed.
+3. "Compiles in Lean" means the formal statements are proved. It does not by itself mean the formal statements match the physical problem; see the notes on statement fidelity.
+4. Monte Carlo data, where mentioned, is never used as proof.
+
+## How to contribute
+Work on the seed (SEED_CHALLENGE.md) is the most valuable contribution. Reports of errors in any ✅ item are equally welcome.

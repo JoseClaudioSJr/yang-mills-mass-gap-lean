@@ -1,0 +1,77 @@
+# The Seed Challenge (DRAFT)
+
+*A self-contained finite-volume inequality for 4D SU(2) lattice gauge theory. If it is proved on the relevant coupling trajectory, the formally verified machinery of this project upgrades it to a mass gap statement. It is open.*
+
+## 1. Setting
+- Wilson lattice gauge theory with gauge group SU(2) on a 4D periodic box Λ = L × (2L)³ (time × space).
+- Action β Σ_p (1 − ½ Re Tr U_p), with Haar measure on the links.
+- T is the transfer matrix on the gauge-invariant Hilbert space of the spatial torus (2L)³.
+- Z(t) = Tr T^t is the partition function of the box t × (2L)³.
+
+## 2. The defect
+
+  D_ret(L) = 2 log Z(L) − log Z(2L) = −log Tr(ρ_L²),  where ρ_L = T^L / Tr T^L.
+
+D_ret(L) ≥ 0 is minus the log-purity of the "thermal state" at inverse temperature L.
+
+**Seed:** there exists L ≥ 2 on the relevant trajectory with
+
+  **D_ret(L) ≤ 0.008.**
+
+## 3. What it means (exact reformulation)
+Write the spectrum relative to the vacuum. The vacuum is simple by Perron–Frobenius. Set r_n = e^{−LΔ_n} and R = Σ_{n≥1} r_n. Then exactly
+
+  D_ret = log[(1+R)² / (1 + Σ r_n²)],
+
+and therefore
+
+  log[(1+R)²/(1+R²)] ≤ D_ret ≤ 2 log(1+R).
+
+So the seed holds essentially iff R ≤ 0.00401. The necessary and sufficient thresholds, 0.0040161 and 0.0040080, differ by 0.2%.
+
+**In words:** at temperature T = 1/L, in a spatial box of side 2/T, at most about 0.4% of the thermal weight may sit in excited states. A necessary consequence is L·Δ₁ ≥ 5.517.
+
+## 4. Controls (why this is hard)
+
+| Model | D_ret as L → ∞ |
+|---|---|
+| Free lattice photon (U(1), 2 polarizations, k ≠ 0) | ≈ 1.946 (scale invariant) |
+| Free SU(2) (3 colours, same approximation) | ≈ 5.84 |
+| Target | 0.008 |
+
+- A massless theory has a scale-invariant D_ret of order 1. The seed can therefore only hold at a scale where the theory has developed a gap: a box several correlation lengths wide.
+- No argument that controls only scales where the running coupling is small can certify the seed. (This is a heuristic, conditional on small-volume perturbation theory.)
+- Any argument must fail for 4D U(1) in its Coulomb phase.
+
+## 5. What is known
+- **Strong coupling.** The seed holds for Wilson SU(2) with β ≤ 0.6246, for large L. Audited, on paper.
+- **Weak coupling.** Rigorous multiscale RG (Bałaban's programme) controls the flow only while the effective coupling is small.
+- **The gap.** Between the end of perturbative RG control (effective coupling of order 1) and the entry of strong-coupling polymer expansions there is an intermediate-coupling regime with no known rigorous method.
+
+## 6. Approaches we examined and set aside as shortcuts
+These are reasons for setting them aside, not impossibility proofs.
+- **Extending strong-coupling expansions:** limited radius of convergence.
+- **Computer-assisted finite-volume bounds at the crossover:** of order 10⁶ dimensions, infeasible.
+- **Pointwise Bakry–Émery curvature:** refuted for β ≳ 1/3.
+- **Centre-vortex free energy:** equivalent to confinement, and covers only the electric part.
+- **Loop equations:** rigorous only at strong coupling or large N.
+- **Improving the amplification recurrence D(2L) ≤ 78 D(L)²:** cannot bring the free theory into the basin.
+- **Migdal–Kadanoff bond moving:** the standard argument also "confines" U(1) (Ito–Seiler).
+
+## 7. The concrete open step
+Find a block-spin transformation Φ and a norm on the full effective action such that:
+- for SU(2) effective actions at intermediate coupling, one step of Φ is a strict contraction toward strong coupling, with all generated interactions controlled;
+- the same estimate provably fails for U(1) in the Coulomb phase.
+
+## 8. What a proof would buy
+The formally verified bridge (Lean 4, standard axioms) turns the seed into a mass gap for the object produced by the existence component. Caveats apply; see STATUS.md.
+
+## References
+- Osterwalder–Seiler, Ann. Phys. 110 (1978).
+- Lüscher, Nucl. Phys. B 219 (1983).
+- Guth, Phys. Rev. D 21 (1980).
+- Fröhlich–Spencer, Commun. Math. Phys. 83 (1982).
+- Ito–Seiler, arXiv:0901.4246.
+- Dimock, arXiv:2009.01156.
+
+[VERIFY volume and page numbers of the classical references before publishing.]
