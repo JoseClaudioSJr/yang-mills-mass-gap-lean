@@ -9,7 +9,17 @@ commit `3456e5e`). That construction proves existence (Wightman axioms W0–W3 i
 but **not** a mass gap. This project does not prove one either: it builds the spectral interface a
 future proof would plug into, and keeps a strict record of what is proved.
 
-## Status
+> **Current status (2026-12-15) — start here.**
+> The project has reduced the mass gap question to a single explicit finite-volume inequality,
+> the **seed**, which is **open**. The bridge "seed ⇒ mass gap" is formally verified; the seed
+> itself is believed to contain the core difficulty of the problem. **No proof of the mass gap is claimed.**
+>
+> - [`docs/STATUS.md`](docs/STATUS.md): what is proved, what is pending audit, what is open (strict labels).
+> - [`docs/SEED_CHALLENGE.md`](docs/SEED_CHALLENGE.md): self-contained statement of the open inequality, with controls and the approaches already examined. **Contributions on the seed are the most valuable help.**
+>
+> The table below is the historical record of this repository's earlier phases (up to 2026-12-01).
+
+## Status (historical, up to 2026-12-01)
 
 **G5 (SU(2) lattice gauge theory) — concluded and formalized on `main`** (merge of PR #3, 2026-12-01). The
 chain G5-A → G5-C5 proves, for the SU(2) Wilson action at strong coupling `0 ≤ β ≤ 1/100`, that the
