@@ -1,6 +1,6 @@
 # SC6246: explicit strong-coupling bound on the thermal doubling defect (4D periodic SU(2) Wilson LGT)
 
-Version 1.1, 16 December 2026.
+Version 1.1, 16 December 2026. DOI: [10.5281/zenodo.25303933](https://doi.org/10.5281/zenodo.25303933).
 
 **Statement.** Use the Wilson action exp[-β Σ_p (1 - ½ Re tr U_p)] with β = 4/g² and probability Haar measure, on periodic tori. Define
 
