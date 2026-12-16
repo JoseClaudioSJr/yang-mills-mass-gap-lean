@@ -70,11 +70,9 @@ The formally verified bridge (Lean 4, standard axioms) turns the seed into a mas
 The seed belongs to a family of finite-size criteria built from purities of finite-volume partition functions. The mechanism and its gauge-theory analogue appeared before this project. See [RELATED_WORK.md](RELATED_WORK.md). In particular, the 4Y-M programme (Bhattacharjee et al.) reduces the 4D SU(2) gap to a finite-volume pressure bound that, by an unreviewed paper argument, appears to imply the seed stated here.
 
 ## References
-- Osterwalder–Seiler, Ann. Phys. 110 (1978).
-- Lüscher, Nucl. Phys. B 219 (1983).
-- Guth, Phys. Rev. D 21 (1980).
-- Fröhlich–Spencer, Commun. Math. Phys. 83 (1982).
-- Ito–Seiler, arXiv:0901.4246.
-- Dimock, arXiv:2009.01156.
-
-[VERIFY volume and page numbers of the classical references before publishing.]
+- K. Osterwalder and E. Seiler, Ann. Phys. 110 (1978) 440.
+- M. Lüscher, Nucl. Phys. B 219 (1983) 233.
+- A. H. Guth, Phys. Rev. D 21 (1980) 2291.
+- J. Fröhlich and T. Spencer, Commun. Math. Phys. 83 (1982) 411.
+- K. R. Ito and E. Seiler, *Critical discussion of Tomboulis's approach to the confinement problem*, arXiv:0901.4246 (PoS Confinement8:034, 2008).
+- J. Dimock, *Ultraviolet stability for QED in d=3*, arXiv:2009.01156.
