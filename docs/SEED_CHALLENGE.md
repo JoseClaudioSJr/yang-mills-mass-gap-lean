@@ -18,6 +18,17 @@ D_ret(L) ≥ 0 is minus the log-purity of the "thermal state" at inverse tempera
 
   **D_ret(L) ≤ 0.008.**
 
+**Relaxed target (conditional).** By a theorem of SYLforge ([one-box draft](https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-box.tex), "purity" theorem, rows L ≥ 256 and L ≥ 64), it suffices to show
+
+  **D_ret(L) ≤ 0.058 for some even L ≥ 256**  (or D_ret(L) ≤ 0.055 for some L ≥ 64),
+
+at a scale that is bounded in physical units. That theorem gives exponential decay of the excited weight on all larger tori. Hence D_ret ≤ 0.008 holds at scale about 553L (185L for the second row). The bridge then applies unchanged.
+- This is SYLforge's result, not ours. We checked it ourselves and found no error, but nobody outside the project has reviewed our check, and the theorem is not formalized.
+- The composition with the bridge is a paper argument.
+- The original target 0.008 remains the formal hypothesis of the bridge.
+
+In terms of the reformulation below, the relaxed target allows about 3% of the thermal weight in excited states, against 0.4% for the original. It still requires L·Δ₁ ≳ 3.5.
+
 ## 3. What it means (exact reformulation)
 Write the spectrum relative to the vacuum. The vacuum is simple by Perron–Frobenius. Set r_n = e^{−LΔ_n} and R = Σ_{n≥1} r_n. Then exactly
 
@@ -37,7 +48,7 @@ So the seed holds essentially iff R ≤ 0.00401. The necessary and sufficient th
 |---|---|
 | Free lattice photon (U(1), 2 polarizations, k ≠ 0) | ≈ 1.946 (scale invariant) |
 | Free SU(2) (3 colours, same approximation) | ≈ 5.84 |
-| Target | 0.008 |
+| Target | 0.008 (relaxed, conditional: 0.058 at L ≥ 256) |
 
 - A massless theory has a scale-invariant D_ret of order 1. The seed can therefore only hold at a scale where the theory has developed a gap: a box several correlation lengths wide.
 - No argument that controls only scales where the running coupling is small can certify the seed. (This is a heuristic, conditional on small-volume perturbation theory.)
@@ -45,6 +56,7 @@ So the seed holds essentially iff R ≤ 0.00401. The necessary and sufficient th
 
 ## 5. What is known
 - **Strong coupling.** The seed holds for Wilson SU(2) with β ≤ 0.6246, for large L. Audited, on paper.
+- **Strong coupling, other work.** H. T. Rajabu (12 Dec 2026) proves log R_t = D_ret(t) < 0.022 for β ≤ 0.45 and t ≥ 460 on periodic tori. That meets the relaxed target in that range.
 - **Weak coupling.** Rigorous multiscale RG (Bałaban's programme) controls the flow only while the effective coupling is small.
 - **The gap.** Between the end of perturbative RG control (effective coupling of order 1) and the entry of strong-coupling polymer expansions there is an intermediate-coupling regime with no known rigorous method.
 
