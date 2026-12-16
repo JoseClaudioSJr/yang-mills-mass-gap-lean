@@ -19,7 +19,7 @@
 | Bridge: seed ⇒ mass gap (conditional theorem) | ✅ Lean 4, standard axioms only (propext, Classical.choice, Quot.sound) | The theorem is conditional on the seed. Vacuum uniqueness is per phase, not globally. |
 | Physical sectors and amplification (E8 machine, PURE-1/2/3) | ✅ Lean 4 | Seed D_ret(L) ≤ 0.008 ⇒ electric and neutral targets at scale 4L. |
 | Seed holds at strong coupling (Wilson SU(2), β ≤ 0.6246, large L) | ✅ paper, audited | Strong coupling only. It says nothing about the continuum trajectory. |
-| Existence of the continuum object used by the bridge | ⏳ | Independent rebuild in progress. Open caveats: non-triviality of the limit, and vacuum uniqueness per phase. |
+| Existence of the continuum object used by the bridge | ⏳ compiles; axioms checked | An independent macOS rebuild of the upstream existence theorem `YangMills.jointExistence` succeeded (rc=0, 18654 jobs). It depends only on propext, Classical.choice and Quot.sound. This is not the official Linux comparator run. Open caveats: non-triviality of the limit, and vacuum uniqueness per phase. |
 | Strong-coupling polymer endpoint (SC-R) | 🔶 | |
 | Weak-coupling one-loop block computations (BAR chain) | ✅ numerics reproduced; one auxiliary coercivity lemma proved | Auxiliary tools only, not a step toward the seed by themselves. |
 | **The seed on the continuum trajectory** | 🧱 **OPEN** | See SEED_CHALLENGE.md. |
