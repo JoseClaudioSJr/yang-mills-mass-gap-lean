@@ -1,0 +1,42 @@
+# Related work and priority
+
+*Last updated 2026-12-16.*
+
+The finite-volume "seed" strategy used in this repository is **not original to this project**. The mechanism, and the idea of applying it to lattice gauge theory, appeared publicly before our work. This page lists the closest work we know of. We make **no priority claim** for the seed idea or for its mechanism.
+
+## Closest work, in chronological order
+
+| Date (2026) | Work | What it contains |
+|---|---|---|
+| 24 Sep (released 6 Oct) | OpenAI Math Release, family 268, *The periodic spin-one Haldane gap* ([openai/math](https://github.com/openai/math), commit `adc7f12`) | A uniform spectral gap from **two initial purities**: ratios of finite-volume partition functions, propagated by a quadratic recursion. The analytic part was re-derived in expository notes by H. Tasaki ([arXiv:2610.34330](https://arxiv.org/abs/2610.34330)). See also [arXiv:2610.17090](https://arxiv.org/abs/2610.17090). |
+| from 17 Oct | D. Bhattacharjee et al., [anaxia-research/4Y-M](https://github.com/anaxia-research/4Y-M) (Lean 4) and Preprints [202611.1282](https://www.preprints.org/manuscript/202611.1282) (v4, 8 Dec) | For four-dimensional SU(2) Yang–Mills, a mass gap in every Wightman continuum limit along the asymptotic-freedom tuning, *given* one finite-volume pressure bound on a box of fixed physical size. That bound is proved at strong coupling. The Lean files cover the finite, algebraic and numerical parts. By the authors' own statement, the continuum limit, reflection positivity and the cluster expansions are not formalized. |
+| 21 Oct | A. Ursachi, *The two-dimensional O(3) sigma model: a volume-uniform mass-gap certificate and the one inequality that remains* ([Research Square rs-11440706](https://www.researchsquare.com/article/rs-11440706/v1)) | Applies the family-268 bootstrap to the 2D O(3) model. It reduces the gap to a doubling defect 4 log Z_{L×L} − log Z_{2L×2L} < 0.2239 at some finite L, and requires the criterion to fail for the gapless controls. Section 14 proposes the gauge-theory analogue: a seed computed on small tori, which must fail for the abelian control. |
+
+Our corresponding steps came later:
+- the four-direction doubling recursion D(2L) ≤ 78 D(L)² (5–6 Dec 2026);
+- the rectangular seed D_ret ≤ 0.008 (13–14 Dec 2026);
+- the formal bridge.
+
+## Background
+
+The general idea is a **finite-size criterion**: a condition checked in a finite box that propagates to a gap in every larger box. It is classical. Examples:
+- S. Knabe, J. Stat. Phys. 52 (1988);
+- R. L. Dobrushin and S. B. Shlosman (complete analyticity, 1985–87);
+- F. Martinelli and E. Olivieri (1994).
+
+For gauge theories, the vortex free energy of G. 't Hooft and of E. T. Tomboulis and L. G. Yaffe is a closely related ratio of partition functions. E. T. Tomboulis ([arXiv:0707.2179](https://arxiv.org/abs/0707.2179)) argued, with an order parameter given by a ratio of two partition functions, that approximate decimations carry SU(2) to strong coupling. K. R. Ito and E. Seiler ([arXiv:0711.4930](https://arxiv.org/abs/0711.4930)) pointed to a missing step. Tomboulis replied in [arXiv:0712.2620](https://arxiv.org/abs/0712.2620). The argument is not generally accepted as a proof.
+
+[VERIFY bibliographic details of the classical references before citing.]
+
+## How this repository relates to that work
+
+These are observations that have **not been externally reviewed**.
+
+- **The quantities are the same kind of object.** Our D_ret(L) = 2 log Z(L×(2L)³) − log Z((2L)⁴) equals −log Tr ρ², a family-268-type purity in one direction. The 4Y-M pressure bound and Ursachi's doubling defect measure the same thing: the weight of excited states in a finite box.
+- **Their hypothesis appears to imply our seed.** Take the cubic window of the 4Y-M hypothesis (B*), and use the elementary bound log Ẑ ≤ D_ret ≤ 2 log Ẑ, where Ẑ is the normalized thermal partition function. Together they give D_ret ≲ 5·10⁻⁷ < 0.008 on the same box. This is a paper argument. Conventions and boundary conditions still have to be checked. The converse holds only after a change of scale and does not cover all the aspect ratios that (B*) needs.
+- **The formal coverage differs.** In this repository, the implication "seed ⇒ mass gap of the Wightman theory" is a Lean theorem. It is stated over the continuum construction published by yang-mills-group (commit `c1bb5a5`) and uses only the standard axioms (see `bridge/`). The strong-coupling results here are on paper only.
+- **Strong coupling.** Our paper result, D_ret < 0.008 for Wilson SU(2) at β ≤ 0.6246 and large L, concerns a range that 4Y-M lists as open for their criterion. That result has not been reviewed by third parties. We have not checked whether it supplies what their argument needs.
+
+None of these works, and not this repository, proves the seed on the weak-coupling trajectory. That is the open problem stated in [SEED_CHALLENGE.md](SEED_CHALLENGE.md).
+
+Corrections to this page are welcome.

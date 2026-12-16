@@ -66,6 +66,9 @@ Find a block-spin transformation Φ and a norm on the full effective action such
 ## 8. What a proof would buy
 The formally verified bridge (Lean 4, standard axioms) turns the seed into a mass gap for the object produced by the existence component. Caveats apply; see STATUS.md.
 
+## Related work
+The seed belongs to a family of finite-size criteria built from purities of finite-volume partition functions. The mechanism and its gauge-theory analogue appeared before this project. See [RELATED_WORK.md](RELATED_WORK.md). In particular, the 4Y-M programme (Bhattacharjee et al.) reduces the 4D SU(2) gap to a finite-volume pressure bound that, by an unreviewed paper argument, appears to imply the seed stated here.
+
 ## References
 - Osterwalder–Seiler, Ann. Phys. 110 (1978).
 - Lüscher, Nucl. Phys. B 219 (1983).

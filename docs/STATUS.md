@@ -29,6 +29,7 @@
 2. Non-triviality of the continuum limit is not proved inside the existence component. It is delegated to a contract that ultimately depends on the seed.
 3. "Compiles in Lean" means the formal statements are proved. It does not by itself mean the formal statements match the physical problem; see the notes on statement fidelity.
 4. Monte Carlo data, where mentioned, is never used as proof.
+5. The finite-volume seed strategy predates this project (OpenAI family 268; Ursachi; Bhattacharjee et al., 4Y-M). See [RELATED_WORK.md](RELATED_WORK.md). No priority is claimed.
 
 ## How to contribute
 Work on the seed (SEED_CHALLENGE.md) is the most valuable contribution. Reports of errors in any ✅ item are equally welcome.
