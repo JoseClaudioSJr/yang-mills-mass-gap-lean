@@ -1,0 +1,35 @@
+# Downstream Lake package for the conditional "seed => mass gap" bridge.
+# It depends on the immutable upstream construction
+#   yang-mills-group/OpenAI-YM-20261104 @ c1bb5a5566b2bad9d593980d470439f815895317 (subdirectory lean/)
+# and modifies no upstream file.
+name = "seed_bridge"
+version = "0.1.0"
+defaultTargets = ["MassGapBridge", "Corridor", "SeedBridge"]
+
+[[require]]
+name = "yang_mills"
+git = "https://github.com/yang-mills-group/OpenAI-YM-20261104.git"
+rev = "c1bb5a5566b2bad9d593980d470439f815895317"
+subDir = "lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "MassGapBridge"
+srcDir = "."
+leanOptions = { autoImplicit = false }
+roots = ["MassGapBridge.BoundaryUniqueness", "MassGapBridge.Contract", "MassGapBridge.EuclideanTransfer", "MassGapBridge.GaugeProjection", "MassGapBridge.HeatCalculus", "MassGapBridge.HeatSemigroup", "MassGapBridge.InsertionCompose", "MassGapBridge.InsertionMoment", "MassGapBridge.InsertionMulti", "MassGapBridge.InsertionPublic", "MassGapBridge.InsertionReflection", "MassGapBridge.InsertionSlab", "MassGapBridge.InsertionWindow", "MassGapBridge.MixedRate", "MassGapBridge.MixedSharp", "MassGapBridge.MultiGap", "MassGapBridge.OSBump", "MassGapBridge.OSDense", "MassGapBridge.OSEuclid", "MassGapBridge.OSHolo", "MassGapBridge.OSSharp", "MassGapBridge.OSShift", "MassGapBridge.OSTotal", "MassGapBridge.OSVector", "MassGapBridge.OSWords", "MassGapBridge.PartialBoundary", "MassGapBridge.PartialExtension", "MassGapBridge.PartialWave", "MassGapBridge.PhaseContinuity", "MassGapBridge.PhaseOS", "MassGapBridge.PhaseTransfer", "MassGapBridge.PhaseUniform", "MassGapBridge.PoissonHalfPlane", "MassGapBridge.PublicReplica", "MassGapBridge.RectangularWilson", "MassGapBridge.RegionGlue", "MassGapBridge.ReplicaExpansion", "MassGapBridge.ReplicaIdentity", "MassGapBridge.ReplicaThermal", "MassGapBridge.ReplicaTrace", "MassGapBridge.ReplicaWilson", "MassGapBridge.SchwartzComplete", "MassGapBridge.ThermalSeed", "MassGapBridge.TransferKernel", "MassGapBridge.VectorTube"]
+
+[[lean_lib]]
+name = "Corridor"
+srcDir = "Corridor"
+leanOptions = { autoImplicit = false }
+roots = ["YangMillsMassGap.Boost", "YangMillsMassGap.Covariance", "YangMillsMassGap.Decay", "YangMillsMassGap.E8_Machine", "YangMillsMassGap.E8_Machine2", "YangMillsMassGap.Equivalence", "YangMillsMassGap.G5A_SU2", "YangMillsMassGap.G5B_Lattice", "YangMillsMassGap.G5B_ProductHaar", "YangMillsMassGap.G5B_SU2Haar", "YangMillsMassGap.G5B_Wilson", "YangMillsMassGap.G5C2_Compact", "YangMillsMassGap.G5C2_EigenTrace", "YangMillsMassGap.G5C2_Gap", "YangMillsMassGap.G5C2_Gauge", "YangMillsMassGap.G5C2_HS", "YangMillsMassGap.G5C2_Insert", "YangMillsMassGap.G5C2_Mul", "YangMillsMassGap.G5C2_Operator", "YangMillsMassGap.G5C2_Partition", "YangMillsMassGap.G5C2_Positivity", "YangMillsMassGap.G5C2_Power", "YangMillsMassGap.G5C2_Trace", "YangMillsMassGap.G5C2_Transfer", "YangMillsMassGap.G5C_Boundary", "YangMillsMassGap.G5C_Doubling", "YangMillsMassGap.G5C_Kernel", "YangMillsMassGap.G5C_Locality", "YangMillsMassGap.G5C_RP", "YangMillsMassGap.G5C_RPCore", "YangMillsMassGap.G5C_Reflection", "YangMillsMassGap.Gap", "YangMillsMassGap.LatticeSymm", "YangMillsMassGap.LemaRPrime", "YangMillsMassGap.PublicBridge", "YangMillsMassGap.R5_Compact", "YangMillsMassGap.R5_Gap", "YangMillsMassGap.R5_HS", "YangMillsMassGap.R5_Operator", "YangMillsMassGap.R5_Partition", "YangMillsMassGap.R5_Positivity", "YangMillsMassGap.R5_Power", "YangMillsMassGap.R5_Trace", "YangMillsMassGap.R5_Transfer", "YangMillsMassGap.R5_Wilson", "YangMillsMassGap.SeedPublic", "YangMillsMassGap.Spectral", "YangMillsMassGap.SpectralTsum"]
+
+[[lean_lib]]
+name = "SeedBridge"
+srcDir = "SeedBridge"
+roots = ["HB095Gap", "HB095Global", "HB095Smear", "HB096CS", "HB096D3", "HB096D3Geo", "HB096D3Mom", "HB096Final", "HB096Mix", "HB096Mom", "HB096Port", "HB096Refl", "HB096Tail", "HB096TailPub", "HB097Family", "HB097Lat", "HB097Limit", "HB097Norm", "HB097OneSided", "HB097P100", "HB097Pair", "HB097Phi", "HB097Place", "HB097Refl", "HB097Seed", "HB097Smear", "HB097SmearPhi", "HB097Split", "HB097Sym", "HB100", "HB100W", "HB104", "HB104Slab", "HB104W", "HB106", "HB106Ref", "HB106Smear", "HB106W", "HB108Thermal", "HB108Word", "HB114Faithful", "HB114Final", "HB114H", "HB114Hhat", "HB114Move", "HB114Psi", "HB114SeedData", "HB114SeedX", "HB114Tok", "HB114X", "PonteHb095Base", "Pure1", "Pure1E8", "Pure2", "Pure3", "Pure3Center", "Pure3Sectors"]
