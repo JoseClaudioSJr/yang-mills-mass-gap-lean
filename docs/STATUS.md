@@ -1,10 +1,10 @@
-# Project status (DRAFT, not yet public)
+# Project status
 
-*Last updated: 2026-12-15. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
+*Last updated: 2026-12-16. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
 
 **What this project is NOT.** It is not a solution of the Yang–Mills mass gap problem. It is a reduction of that problem to one explicit finite-volume inequality, the "seed", together with formal (Lean 4) verification of the reduction. The seed is open, and we believe it contains the core difficulty of the problem.
 
-*Note: several formal components listed below currently live in working trees outside this repository; links to their sources will be added as they are consolidated here.*
+*Formal sources for the bridge, the E8 machine and PURE-1/2/3 are in [`bridge/`](../bridge/README.md), with a verification record in [`bridge/VERIFICATION.md`](../bridge/VERIFICATION.md).*
 
 ## Legend
 - ✅ **Proved and audited.** Independent audit done, and machine-checked where stated.
@@ -16,7 +16,7 @@
 
 | Component | Status | Notes |
 |---|---|---|
-| Bridge: seed ⇒ mass gap (conditional theorem) | ✅ Lean 4, standard axioms only (propext, Classical.choice, Quot.sound) | The theorem is conditional on the seed. Vacuum uniqueness is per phase, not globally. |
+| Bridge: seed ⇒ mass gap (conditional theorem) | ✅ Lean 4, standard axioms only (propext, Classical.choice, Quot.sound); sources in `bridge/` | The theorem is conditional on the seed. Vacuum uniqueness is per phase, not globally. |
 | Physical sectors and amplification (E8 machine, PURE-1/2/3) | ✅ Lean 4 | Seed D_ret(L) ≤ 0.008 ⇒ electric and neutral targets at scale 4L. |
 | Seed holds at strong coupling (Wilson SU(2), β ≤ 0.6246, large L) | ✅ paper, audited | Strong coupling only. It says nothing about the continuum trajectory. |
 | Existence of the continuum object used by the bridge | ⏳ compiles; axioms checked | An independent macOS rebuild of the upstream existence theorem `YangMills.jointExistence` succeeded (rc=0, 18654 jobs). It depends only on propext, Classical.choice and Quot.sound. This is not the official Linux comparator run. Open caveats: non-triviality of the limit, and vacuum uniqueness per phase. |

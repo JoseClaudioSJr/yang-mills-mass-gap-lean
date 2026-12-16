@@ -1,4 +1,4 @@
-# The Seed Challenge (DRAFT)
+# The Seed Challenge
 
 *A self-contained finite-volume inequality for 4D SU(2) lattice gauge theory. If it is proved on the relevant coupling trajectory, the formally verified machinery of this project upgrades it to a mass gap statement. It is open.*
 

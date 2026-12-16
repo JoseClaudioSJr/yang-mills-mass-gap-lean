@@ -1,0 +1,41 @@
+# Verification record for `bridge/`
+
+## What was checked (2026-12-16)
+
+1. **Source fidelity.** Every module is a byte-identical copy of the working file listed in
+   `provenance.json`. The 13 HB-114 files and 21 HB-108 files were compared by SHA-256 against
+   the frozen hash manifests of those rounds. All matched.
+2. **No placeholders.** A text scan of all 151 files finds no `sorry`, `admit`, `axiom`
+   declarations, `native_decide`, `implemented_by` or `@[extern]`. The only match is the word
+   `sorry` inside a comment of `Corridor/YangMillsMassGap/Gap.lean`.
+3. **Fresh compilation of these exact files.**
+   - All 151 modules (`MassGapBridge` 45, `Corridor` 48, `SeedBridge` 58) were compiled from
+     the copies in this folder, in dependency order.
+   - Toolchain: Lean `v4.32.0`. The compile ran against prebuilt oleans of the pinned upstream
+     `yang_mills` (commit `c1bb5a5`) and Mathlib (`81a5d25`).
+   - No previously compiled olean of any module in this folder was reused.
+   - `autoImplicit = false` was used for `MassGapBridge` and `Corridor`, as in `lakefile.toml`.
+   - Result: 151/151 succeeded, 0 failures. Machine: macOS (Apple Silicon).
+4. **Axioms.** `lean scripts/CheckAxioms.lean` against that fresh build printed:
+
+```
+'HB114.bridge_of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HB114.bridge_of_SeedG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HB114.bridge_HB114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure1.rect_seed_to_4L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure1.rect_seed_S1_S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pure3.wilson_S1_S2_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## What was NOT checked yet
+
+- A from-scratch `lake build` of this package on a clean machine, using `lakefile.toml` as
+  written (git dependency on the upstream with `subDir = "lean"`). The lakefile mirrors the
+  configuration under which these modules were originally developed. It has not itself been
+  exercised end to end.
+- The repository CI builds only the root package. It does **not** build `bridge/`.
+- The official Linux comparator was not run.
+- **Statement fidelity.** "Compiles with standard axioms" does not mean the formal statements
+  are the physically correct ones. See the caveats in `README.md` and `docs/STATUS.md`.
+
+Independent rebuilds and reports are welcome.
