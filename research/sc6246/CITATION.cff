@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "An Explicit Strong-Coupling Bound on the Thermal Doubling Defect in Four-Dimensional Periodic SU(2) Wilson Lattice Gauge Theory"
+version: "1.1.0"
+date-released: "2026-12-16"
+authors:
+  - family-names: "da Silva Junior"
+    given-names: "Jose Claudio"
+keywords: ["lattice gauge theory", "SU(2)", "Wilson action", "strong coupling", "Dobrushin comparison", "Ihara-Bass", "computer-assisted proof"]
+license: CC-BY-4.0

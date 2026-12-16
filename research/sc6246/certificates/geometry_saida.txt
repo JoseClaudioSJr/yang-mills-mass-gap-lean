@@ -1,0 +1,2 @@
+plaquettes checked: 96 all four colors; all color lines straight; BC/D distance <=1
+single-bond coefficients matched through beta^24
