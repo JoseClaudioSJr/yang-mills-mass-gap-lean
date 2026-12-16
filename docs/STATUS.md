@@ -1,6 +1,6 @@
-# Project status (DRAFT, not yet public)
+# Project status
 
-*Last updated: 2026-12-15. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
+*Last updated: 2026-12-16. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
 
 **What this project is NOT.** It is not a solution of the Yang–Mills mass gap problem. It is a reduction of that problem to one explicit finite-volume inequality, the "seed", together with formal (Lean 4) verification of the reduction. The seed is open, and we believe it contains the core difficulty of the problem.
 
