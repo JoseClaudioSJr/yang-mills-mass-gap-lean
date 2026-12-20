@@ -78,6 +78,24 @@ lake env lean scripts/CheckAxiomsSinglePhase.lean
 
 Expected axioms for every listed theorem: `propext`, `Classical.choice`, `Quot.sound`.
 
+`lake-manifest.json` pins the indirect dependencies to the revisions used by the upstream project.
+
+### Check on GitHub's machines
+
+`.github/workflows/bridge.yml` ("Bridge") is a manual workflow that rebuilds this folder from
+source, with the roughly 10,000 upstream modules it imports. It then checks the axioms and runs
+`leanchecker` on every module of this folder. It is split into stages because it does not fit in one
+6-hour job. It calls `lean` directly, with the options from the lakefiles, not `lake build`. The same
+scripts run on any Linux machine with Lean and Python 3.11 or newer:
+
+```sh
+bash scripts/bridge_ci/setup.sh                        # from the repository root
+python3 scripts/bridge_ci/build.py --out /path/oleans  # can be stopped and resumed
+python3 scripts/bridge_ci/check.py /path/oleans 4
+```
+
+Modules of the upstream project are compiled, but `leanchecker` is not run on them.
+
 ## Verification record
 
 See [`VERIFICATION.md`](VERIFICATION.md). It records how these exact files were compiled and
