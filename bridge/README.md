@@ -15,6 +15,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (58 modules) | The HB-095…HB-114 chain ending in the bridge theorems, plus PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors). |
+| `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
 ## Main statements
 
@@ -23,10 +24,17 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 - `HB114.bridge_of_SeedG`: the same statement starting from the seed hypothesis `SeedG g`.
 - `Pure1.rect_seed_to_4L`, `Pure3.wilson_S1_S2_sectors`: `D_ret(L) ≤ 0.008` implies the
   electric and neutral targets at scale `4L`.
+- `YangMills.EX02.su2Gauge_isSimple`: SU(2) is a `GaugeGroup` with `IsSimple`, so the upstream
+  existence theorem is not vacuous. `su2_det_one_iff` identifies the group with the unitary 2×2
+  matrices of determinant 1.
+- `YangMills.EX02.su2_existence_excited`: for SU(2), the upstream construction exists, and every
+  continuum limit it produces has a nonzero state orthogonal to the vacuum whose spectral measure
+  charges `forwardCone \ {0}`. No seed and no mass gap is assumed.
 
 Known caveats:
 - The gap is for the selected phase. Vacuum uniqueness beyond a phase is not proved.
-- Non-triviality of the limit is not proved here.
+- `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
+  is interacting (non-Gaussian).
 
 ## Dependencies (pinned)
 
@@ -43,6 +51,7 @@ cd bridge
 lake exe cache get      # Mathlib cache
 lake build              # also builds the upstream construction (several hours)
 lake env lean scripts/CheckAxioms.lean
+lake env lean scripts/CheckAxiomsEX02.lean
 ```
 
 Expected axioms for every listed theorem: `propext`, `Classical.choice`, `Quot.sound`.
