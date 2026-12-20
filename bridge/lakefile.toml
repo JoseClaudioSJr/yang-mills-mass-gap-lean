@@ -4,7 +4,7 @@
 # and modifies no upstream file.
 name = "seed_bridge"
 version = "0.1.0"
-defaultTargets = ["MassGapBridge", "Corridor", "SeedBridge"]
+defaultTargets = ["MassGapBridge", "Corridor", "SeedBridge", "EX02"]
 
 [[require]]
 name = "yang_mills"
@@ -33,3 +33,8 @@ roots = ["YangMillsMassGap.Boost", "YangMillsMassGap.Covariance", "YangMillsMass
 name = "SeedBridge"
 srcDir = "SeedBridge"
 roots = ["HB095Gap", "HB095Global", "HB095Smear", "HB096CS", "HB096D3", "HB096D3Geo", "HB096D3Mom", "HB096Final", "HB096Mix", "HB096Mom", "HB096Port", "HB096Refl", "HB096Tail", "HB096TailPub", "HB097Family", "HB097Lat", "HB097Limit", "HB097Norm", "HB097OneSided", "HB097P100", "HB097Pair", "HB097Phi", "HB097Place", "HB097Refl", "HB097Seed", "HB097Smear", "HB097SmearPhi", "HB097Split", "HB097Sym", "HB100", "HB100W", "HB104", "HB104Slab", "HB104W", "HB106", "HB106Ref", "HB106Smear", "HB106W", "HB108Thermal", "HB108Word", "HB114Faithful", "HB114Final", "HB114H", "HB114Hhat", "HB114Move", "HB114Psi", "HB114SeedData", "HB114SeedX", "HB114Tok", "HB114X", "PonteHb095Base", "Pure1", "Pure1E8", "Pure2", "Pure3", "Pure3Center", "Pure3Sectors"]
+
+[[lean_lib]]
+name = "EX02"
+srcDir = "."
+roots = ["EX02.SU2", "EX02.Excited", "EX02.JointExcited", "EX02.Final"]

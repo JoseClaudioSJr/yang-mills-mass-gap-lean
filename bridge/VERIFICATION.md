@@ -27,6 +27,19 @@
 'Pure3.wilson_S1_S2_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
+## `EX02` modules (added 2026-12-20)
+
+The four `EX02` modules were added after the check above and are not part of its 151 files.
+- The exact files in this folder were compiled on Linux (arm64), in dependency order, against a
+  complete build of the pinned upstream (`c1bb5a5`): 4/4 succeeded, 0 errors. An earlier macOS
+  compilation also succeeded.
+- They contain no `sorry`, `admit`, `axiom` declarations or `native_decide`.
+- `scripts/CheckAxiomsEX02.lean` reports only `propext`, `Classical.choice` and `Quot.sound` for
+  all six listed theorems.
+- The working files listed in `provenance.json` were recovered from session records after a local
+  data loss, without an earlier hash to compare against. The check above was made on the
+  recovered files.
+
 ## What was NOT checked yet
 
 - A from-scratch `lake build` of this package on a clean machine, using `lakefile.toml` as

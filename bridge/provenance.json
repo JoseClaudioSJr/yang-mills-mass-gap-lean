@@ -156,6 +156,12 @@
   "Pure3Center",
   "Pure3Sectors"
  ],
+ "EX02": [
+  "EX02.SU2",
+  "EX02.Excited",
+  "EX02.JointExcited",
+  "EX02.Final"
+ ],
  "source": {
   "HB095Gap": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Gap.lean",
   "HB095Global": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Global.lean",
@@ -307,6 +313,10 @@
   "YangMillsMassGap.SeedPublic": "YM-bridge/OpenAI-YM-20261104/MassGapBridge/Corridor/YangMillsMassGap/SeedPublic.lean",
   "YangMillsMassGap.Spectral": "YM-bridge/OpenAI-YM-20261104/MassGapBridge/Corridor/YangMillsMassGap/Spectral.lean",
   "YangMillsMassGap.SpectralTsum": "YM-bridge/OpenAI-YM-20261104/MassGapBridge/Corridor/YangMillsMassGap/SpectralTsum.lean",
-  "HB114Audit": "Downloads/YM_corredor_v1/ENVIAR_hb114/src/HB114Audit.lean"
+  "HB114Audit": "Downloads/YM_corredor_v1/ENVIAR_hb114/src/HB114Audit.lean",
+  "EX02.SU2": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/SU2.lean",
+  "EX02.Excited": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Excited.lean",
+  "EX02.JointExcited": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/JointExcited.lean",
+  "EX02.Final": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Final.lean"
  }
 }
