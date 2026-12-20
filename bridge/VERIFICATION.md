@@ -59,7 +59,14 @@ the other bridge modules built from this folder:
 - `HB114Audit.lean`, `scripts/CheckAxioms.lean` and `scripts/CheckAxiomsSinglePhase.lean` report
   only `propext`, `Classical.choice` and `Quot.sound`.
 
-The single-phase proof was written with Claude (Anthropic). Nobody else has audited it yet.
+The single-phase proof was written with Claude (Anthropic). On 2026-12-20 three external AI
+reviewers read it. All three approved it with reservations and found no fatal error or circularity,
+but none of them compiled it, and their coverage differed: only one compared the `HB114Final` split
+with the earlier version, and one did not check the delicate steps in detail.
+
+`MultiCluster.lean` was added after those reviews, following a remark in two of them. It was
+compiled in the same Linux setup with 0 errors, `leanchecker` accepted it, and its theorems use only
+the three standard axioms. It has not been reviewed.
 
 ## What was NOT checked yet
 
