@@ -18,6 +18,17 @@ D_ret(L) ≥ 0 is minus the log-purity of the "thermal state" at inverse tempera
 
   **D_ret(L) ≤ 0.008.**
 
+**Relaxed target (conditional).** By a theorem of SYLforge ([one-box draft](https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-box.tex), "purity" theorem, rows L ≥ 256 and L ≥ 64), it suffices to show
+
+  **D_ret(L) ≤ 0.058 for some even L ≥ 256**  (or D_ret(L) ≤ 0.055 for some L ≥ 64),
+
+at a scale that is bounded in physical units. That theorem gives exponential decay of the excited weight on all larger tori. Hence D_ret ≤ 0.008 holds at scale about 553L (185L for the second row). The bridge then applies unchanged.
+- This is SYLforge's result, not ours. We checked it ourselves and found no error, but nobody outside the project has reviewed our check, and the theorem is not formalized.
+- The composition with the bridge is a paper argument.
+- The original target 0.008 remains the formal hypothesis of the bridge.
+
+In terms of the reformulation below, the relaxed target allows about 3% of the thermal weight in excited states, against 0.4% for the original. It still requires L·Δ₁ ≳ 3.5.
+
 ## 3. What it means (exact reformulation)
 Write the spectrum relative to the vacuum. The vacuum is simple by Perron–Frobenius. Set r_n = e^{−LΔ_n} and R = Σ_{n≥1} r_n. Then exactly
 
@@ -31,13 +42,28 @@ So the seed holds essentially iff R ≤ 0.00401. The necessary and sufficient th
 
 **In words:** at temperature T = 1/L, in a spatial box of side 2/T, at most about 0.4% of the thermal weight may sit in excited states. A necessary consequence is L·Δ₁ ≥ 5.517.
 
+**Electric-flux sectors (SU(2)).** The centre ℤ₂ splits the physical space on the spatial torus into 8 sectors e ∈ (ℤ₂)³. Let Z_e(t) = Tr(P_e T^t), p_el = 1 − Z_0(L)/Z(L), and let D_0 be the defect of the neutral sector alone. Then exactly
+
+  e^{−D_ret} = Σ_e q_e² e^{−D_e},  q_e = Z_e(L)/Z(L),
+
+so D_ret ≤ D_0 − 2 log(1 − p_el). Since the vacuum is neutral, D_0 ≤ D_ret whenever D_ret < log 2. The sector traces sum to the public partition function; this is formalized in Lean in our internal files. Thresholds:
+
+| Target | Sufficient (example split) | Necessary |
+|---|---|---|
+| D_ret ≤ 0.008 | D_0 ≤ 0.0059 and p_el ≤ 0.001 | D_0 ≤ 0.008 and p_el ≤ 0.00401 |
+| D_ret ≤ 0.058 (relaxed) | D_0 ≤ 0.030 and p_el ≤ 1.39% | D_0 ≤ 0.058 and p_el ≤ 2.91% |
+
+The necessary bound on p_el follows from e^{−D_ret} ≤ (1−p_el)² + p_el².
+
+The split does not make the problem easier. The neutral condition is the seed again, up to constants. The electric condition amounts to confinement of electric flux: for every nontrivial temporal twist m, the twisted partition function must satisfy Z_twist(m)/Z ≥ 1 − ε, with ε ≤ 0.0158 for the relaxed split. This is the centre-vortex route (Tomboulis; see the criticism by Ito–Seiler).
+
 ## 4. Controls (why this is hard)
 
 | Model | D_ret as L → ∞ |
 |---|---|
 | Free lattice photon (U(1), 2 polarizations, k ≠ 0) | ≈ 1.946 (scale invariant) |
 | Free SU(2) (3 colours, same approximation) | ≈ 5.84 |
-| Target | 0.008 |
+| Target | 0.008 (relaxed, conditional: 0.058 at L ≥ 256) |
 
 - A massless theory has a scale-invariant D_ret of order 1. The seed can therefore only hold at a scale where the theory has developed a gap: a box several correlation lengths wide.
 - No argument that controls only scales where the running coupling is small can certify the seed. (This is a heuristic, conditional on small-volume perturbation theory.)
@@ -45,6 +71,7 @@ So the seed holds essentially iff R ≤ 0.00401. The necessary and sufficient th
 
 ## 5. What is known
 - **Strong coupling.** The seed holds for Wilson SU(2) with β ≤ 0.6246, for large L. Audited, on paper.
+- **Strong coupling, other work.** H. T. Rajabu (12 Dec 2026) proves log R_t = D_ret(t) < 0.022 for β ≤ 0.45 and t ≥ 460 on periodic tori. That meets the relaxed target in that range.
 - **Weak coupling.** Rigorous multiscale RG (Bałaban's programme) controls the flow only while the effective coupling is small.
 - **The gap.** Between the end of perturbative RG control (effective coupling of order 1) and the entry of strong-coupling polymer expansions there is an intermediate-coupling regime with no known rigorous method.
 
@@ -66,12 +93,14 @@ Find a block-spin transformation Φ and a norm on the full effective action such
 ## 8. What a proof would buy
 The formally verified bridge (Lean 4, standard axioms) turns the seed into a mass gap for the object produced by the existence component. Caveats apply; see STATUS.md.
 
-## References
-- Osterwalder–Seiler, Ann. Phys. 110 (1978).
-- Lüscher, Nucl. Phys. B 219 (1983).
-- Guth, Phys. Rev. D 21 (1980).
-- Fröhlich–Spencer, Commun. Math. Phys. 83 (1982).
-- Ito–Seiler, arXiv:0901.4246.
-- Dimock, arXiv:2009.01156.
+## Related work
+The seed belongs to a family of finite-size criteria built from purities of finite-volume partition functions. The mechanism and its gauge-theory analogue appeared before this project. See [RELATED_WORK.md](RELATED_WORK.md). In particular, the 4Y-M programme (Bhattacharjee et al.) reduces the 4D SU(2) gap to a finite-volume pressure bound that, by an unreviewed paper argument, appears to imply the seed stated here. H. T. Rajabu (12 Dec 2026) bounds the same rectangular ratio on periodic tori, with log R_t = D_ret(t), and proves the seed at strong coupling (β ≤ 0.45). That is fixed coupling, not the weak-coupling trajectory.
 
-[VERIFY volume and page numbers of the classical references before publishing.]
+## References
+- K. Osterwalder and E. Seiler, Ann. Phys. 110 (1978) 440.
+- M. Lüscher, Nucl. Phys. B 219 (1983) 233.
+- A. H. Guth, Phys. Rev. D 21 (1980) 2291.
+- J. Fröhlich and T. Spencer, Commun. Math. Phys. 83 (1982) 411.
+- E. T. Tomboulis, *Confinement for all values of the coupling in four-dimensional SU(2) gauge theory*, arXiv:0707.2179.
+- K. R. Ito and E. Seiler, *Critical discussion of Tomboulis's approach to the confinement problem*, arXiv:0901.4246 (PoS Confinement8:034, 2008).
+- J. Dimock, *Ultraviolet stability for QED in d=3*, arXiv:2009.01156.
