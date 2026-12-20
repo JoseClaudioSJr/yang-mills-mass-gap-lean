@@ -16,7 +16,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 >
 > - [`docs/STATUS.md`](docs/STATUS.md): what is proved, what is pending audit, what is open (strict labels).
 > - [`docs/SEED_CHALLENGE.md`](docs/SEED_CHALLENGE.md): self-contained statement of the open inequality, with controls and the approaches already examined. **Contributions on the seed are the most valuable help.**
-> - [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md): closely related work that predates ours: the OpenAI purity bootstrap, Ursachi's O(3) seed and the 4Y-M programme. The seed idea is **not** original to this project.
+> - [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md): closely related work that predates ours: the OpenAI purity bootstrap, Ursachi's O(3) seed, the 4Y-M programme, Grover, rStation, Rajabu and SYLforge. The seed idea is **not** original to this project.
 >
 > The table below is the historical record of this repository's earlier phases (up to 2026-12-01).
 

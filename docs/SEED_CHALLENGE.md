@@ -50,12 +50,12 @@ so D_ret ≤ D_0 − 2 log(1 − p_el). Since the vacuum is neutral, D_0 ≤ D_r
 
 | Target | Sufficient (example split) | Necessary |
 |---|---|---|
-| D_ret ≤ 0.008 | D_0 ≤ 0.0059 and p_el ≤ 0.001 | D_0 ≤ 0.008 and p_el ≤ 0.0040 |
-| D_ret ≤ 0.058 (relaxed) | D_0 ≤ 0.030 and p_el ≤ 1.4% | D_0 ≤ 0.058 and p_el ≤ 2.9% |
+| D_ret ≤ 0.008 | D_0 ≤ 0.0059 and p_el ≤ 0.001 | D_0 ≤ 0.008 and p_el ≤ 0.00401 |
+| D_ret ≤ 0.058 (relaxed) | D_0 ≤ 0.030 and p_el ≤ 1.39% | D_0 ≤ 0.058 and p_el ≤ 2.91% |
 
 The necessary bound on p_el follows from e^{−D_ret} ≤ (1−p_el)² + p_el².
 
-The split does not make the problem easier. The neutral condition is the seed again, up to constants. The electric condition amounts to confinement of electric flux: for every nontrivial temporal twist m, the twisted partition function must satisfy Z_twist(m)/Z ≥ 1 − ε, with ε ≤ 0.0159 for the relaxed split. This is the centre-vortex route (Tomboulis; see the criticism by Ito–Seiler).
+The split does not make the problem easier. The neutral condition is the seed again, up to constants. The electric condition amounts to confinement of electric flux: for every nontrivial temporal twist m, the twisted partition function must satisfy Z_twist(m)/Z ≥ 1 − ε, with ε ≤ 0.0158 for the relaxed split. This is the centre-vortex route (Tomboulis; see the criticism by Ito–Seiler).
 
 ## 4. Controls (why this is hard)
 
