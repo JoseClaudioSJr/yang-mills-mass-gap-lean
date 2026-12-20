@@ -8,7 +8,7 @@
 
 ## Legend
 - ✅ **Proved and audited.** Independent audit done, and machine-checked where stated.
-- 🔶 **Proved, audit pending.** Paper proof exists but is not yet independently audited.
+- 🔶 **Proved, audit pending.** A proof exists, on paper or in Lean, but it is not yet independently audited.
 - ⏳ **In verification.**
 - 🧱 **Open.**
 
@@ -16,11 +16,12 @@
 
 | Component | Status | Notes |
 |---|---|---|
-| Bridge: seed ⇒ mass gap (conditional theorem) | ✅ Lean 4, standard axioms only (propext, Classical.choice, Quot.sound); sources in `bridge/` | The theorem is conditional on the seed. Vacuum uniqueness is per phase, not globally. |
+| Bridge: seed ⇒ mass gap (conditional theorem) | ✅ Lean 4, standard axioms only (propext, Classical.choice, Quot.sound); sources in `bridge/` | The theorem is conditional on the seed and speaks about the selected phase. The next row covers the other phases. |
+| Seed ⇒ a single phase (conditional theorem) | 🔶 Lean 4, standard axioms only; **not yet independently audited** | Under the seed, there is a choice of growing volumes whose limit has the gaps, clustering correlations and exactly one phase. Not proved for every choice of volumes. The mechanism is due to Bhattacharjee et al. (4Y-M), see [RELATED_WORK.md](RELATED_WORK.md). |
 | Physical sectors and amplification (E8 machine, PURE-1/2/3) | ✅ Lean 4 | Seed D_ret(L) ≤ 0.008 ⇒ electric and neutral targets at scale 4L. |
 | Seed holds at strong coupling (Wilson SU(2), β ≤ 0.6246, large L) | ✅ paper, audited | Strong coupling only. It says nothing about the continuum trajectory. |
 | Relaxed seed threshold: D_ret ≤ 0.058 at some L ≥ 256 suffices (SYLforge "purity" theorem + composition with `SeedData`) | ✅ paper, internally checked; **external result, credited to SYLforge** | Not formalized. Our check has not been reviewed by anyone else. The original 0.008 remains the formal hypothesis of the bridge. See SEED_CHALLENGE.md §2. |
-| Existence of the continuum object used by the bridge (**upstream result, not ours**) | ✅ Lean 4; official comparator accepts it on Linux (arm64) | We re-checked the upstream theorem `YangMills.jointExistence` (commit `c1bb5a5`). On 2026-12-20 the comparator, run with the upstream `Existence` selector, ended with `Lean default kernel accepts the solution`, `Your solution is okay!` and exit status 0. The theorem depends only on propext, Classical.choice and Quot.sound. An earlier macOS rebuild also succeeded. See [Existence check](#existence-check) for how our run differed from the upstream instructions. Vacuum uniqueness is per phase. |
+| Existence of the continuum object used by the bridge (**upstream result, not ours**) | ✅ Lean 4; official comparator accepts it on Linux (arm64) | We re-checked the upstream theorem `YangMills.jointExistence` (commit `c1bb5a5`). On 2026-12-20 the comparator, run with the upstream `Existence` selector, ended with `Lean default kernel accepts the solution`, `Your solution is okay!` and exit status 0. The theorem depends only on propext, Classical.choice and Quot.sound. An earlier macOS rebuild also succeeded. See [Existence check](#existence-check) for how our run differed from the upstream instructions. The upstream theorem alone gives vacuum uniqueness only per phase. |
 | Strong-coupling polymer endpoint (SC-R) | 🔶 | |
 | Weak-coupling one-loop block computations (BAR chain) | ✅ numerics reproduced; one auxiliary coercivity lemma proved | Auxiliary tools only, not a step toward the seed by themselves. |
 | **The seed on the continuum trajectory** | 🧱 **OPEN** | See SEED_CHALLENGE.md. |

@@ -40,6 +40,27 @@ The four `EX02` modules were added after the check above and are not part of its
   data loss, without an earlier hash to compare against. The check above was made on the
   recovered files.
 
+## Single-phase modules and the `HB114Final` split (added 2026-12-20)
+
+Six modules were added (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`), and
+three existing files changed after the 2026-12-16 check:
+- `HB114Final.lean` was split. Its auxiliary lemmas moved, unchanged, to the new `HB114Aux.lean`.
+  In the proof of `feed_HB114`, the seed estimate is now applied at each volume instead of through
+  one large `filter_upwards` term. No theorem statement changed. The old proof ran out of memory
+  on our 12 GB Linux machine; the new file needs less than 1.2 GB.
+- `HB114Faithful.lean` imports `HB114Aux` instead of `HB114Final`. Nothing else changed there.
+- `HB114Audit.lean` and `scripts/CheckAxioms.lean` now also import `HB114Final`.
+
+Checks, on Linux (arm64), Lean `v4.32.0`, against the pinned upstream (`c1bb5a5`) and oleans of
+the other bridge modules built from this folder:
+- The nine modules (the six new ones, `HB114Aux`, `HB114Final`, `HB114Faithful`) compiled with
+  0 errors, and `leanchecker` accepted all nine.
+- They contain no `sorry`, `admit`, `axiom` declarations or `native_decide`.
+- `HB114Audit.lean`, `scripts/CheckAxioms.lean` and `scripts/CheckAxiomsSinglePhase.lean` report
+  only `propext`, `Classical.choice` and `Quot.sound`.
+
+The single-phase proof was written with Claude (Anthropic). Nobody else has audited it yet.
+
 ## What was NOT checked yet
 
 - A from-scratch `lake build` of this package on a clean machine, using `lakefile.toml` as

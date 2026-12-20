@@ -14,7 +14,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 |---|---|
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
-| `SeedBridge` (58 modules) | The HB-095…HB-114 chain ending in the bridge theorems, plus PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors). |
+| `SeedBridge` (65 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`). |
 | `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
 ## Main statements
@@ -22,6 +22,13 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 - `HB114.bridge_of_realizes`: for a run realizing the upstream contract and given seed data, there
   are a refinement and a continuum limit with `HasEnergyGapAt` and `HasMassGapAt` at `gapTarget ℓ`.
 - `HB114.bridge_of_SeedG`: the same statement starting from the seed hypothesis `SeedG g`.
+- `SPhase.singlePhase_of_realizes`, `SPhase.singlePhase_of_SeedG`: under the same seed hypotheses,
+  there is a refinement whose limit has the two gaps and also a single phase: the unselected Wilson
+  correlations cluster, `Character` is a subsingleton, the phase measure is the Dirac mass at the
+  selected phase, and the vacuum is the only state below the gap. The mechanism (the connected
+  correlation of the unselected state dominates the variance between phases) is due to
+  Bhattacharjee et al. (4Y-M, version of 13 Nov 2026, Section 7); see
+  [`docs/RELATED_WORK.md`](../docs/RELATED_WORK.md).
 - `Pure1.rect_seed_to_4L`, `Pure3.wilson_S1_S2_sectors`: `D_ret(L) ≤ 0.008` implies the
   electric and neutral targets at scale `4L`.
 - `YangMills.EX02.su2Gauge_isSimple`: SU(2) is a `GaugeGroup` with `IsSimple`, so the upstream
@@ -32,7 +39,9 @@ and independent auditing. Everything here is meant to be re-checked by machine.
   charges `forwardCone \ {0}`. No seed and no mass gap is assumed.
 
 Known caveats:
-- The gap is for the selected phase. Vacuum uniqueness beyond a phase is not proved.
+- `bridge_of_realizes` and `bridge_of_SeedG` speak only about the selected phase. The single-phase
+  theorems remove that restriction, but only for the refinement they construct (volumes chosen by
+  `lemma_P`), not for every refinement. They have not been independently audited.
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
@@ -52,6 +61,7 @@ lake exe cache get      # Mathlib cache
 lake build              # also builds the upstream construction (several hours)
 lake env lean scripts/CheckAxioms.lean
 lake env lean scripts/CheckAxiomsEX02.lean
+lake env lean scripts/CheckAxiomsSinglePhase.lean
 ```
 
 Expected axioms for every listed theorem: `propext`, `Classical.choice`, `Quot.sound`.
@@ -64,4 +74,5 @@ what remains unchecked (for instance, a from-scratch `lake build` of this packag
 ## Provenance
 
 `provenance.json` maps every module to the working file it was copied from. Module contents are
-byte-identical copies of the audited working versions.
+byte-identical copies of the audited working versions, except for the `HB114Aux` / `HB114Final`
+split and the single-phase modules described in `VERIFICATION.md`.

@@ -138,6 +138,7 @@
   "HB108Thermal",
   "HB108Word",
   "HB114Audit",
+  "HB114Aux",
   "HB114Faithful",
   "HB114Final",
   "HB114H",
@@ -154,7 +155,13 @@
   "Pure2",
   "Pure3",
   "Pure3Center",
-  "Pure3Sectors"
+  "Pure3Sectors",
+  "SPBridge",
+  "SPLat",
+  "SPPhase",
+  "SPPoints",
+  "SPVac",
+  "SinglePhase"
  ],
  "EX02": [
   "EX02.SU2",
@@ -317,6 +324,13 @@
   "EX02.SU2": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/SU2.lean",
   "EX02.Excited": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Excited.lean",
   "EX02.JointExcited": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/JointExcited.lean",
-  "EX02.Final": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Final.lean"
+  "EX02.Final": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Final.lean",
+  "HB114Aux": "split from HB114Final (this repository, 2026-12-20)",
+  "SPBridge": "YM-recuperado/4YM_13_3/lean/SPBridge.lean (header comments edited)",
+  "SPLat": "YM-recuperado/4YM_13_3/lean/SPLat.lean",
+  "SPPhase": "YM-recuperado/4YM_13_3/lean/SPPhase.lean",
+  "SPPoints": "YM-recuperado/4YM_13_3/lean/SPPoints.lean",
+  "SPVac": "YM-recuperado/4YM_13_3/lean/SPVac.lean",
+  "SinglePhase": "YM-recuperado/4YM_13_3/lean/SinglePhase.lean (header comments edited)"
  }
 }
