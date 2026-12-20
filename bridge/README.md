@@ -14,7 +14,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 |---|---|
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
-| `SeedBridge` (65 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`). |
+| `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
 | `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
 ## Main statements
@@ -29,6 +29,10 @@ and independent auditing. Everything here is meant to be re-checked by machine.
   correlation of the unselected state dominates the variance between phases) is due to
   Bhattacharjee et al. (4Y-M, version of 13 Nov 2026, Section 7); see
   [`docs/RELATED_WORK.md`](../docs/RELATED_WORK.md).
+- `SPhase.multiClusters_of_seedData`: under the seed, along volumes taken from the seed, the
+  unselected correlations of any finite family of words (possibly different, each taken directly or
+  as its adjoint) factorize when the words are moved apart in time by integer steps. The `Clusters`
+  statement above is the special case of one word against its own adjoint.
 - `Pure1.rect_seed_to_4L`, `Pure3.wilson_S1_S2_sectors`: `D_ret(L) ≤ 0.008` implies the
   electric and neutral targets at scale `4L`.
 - `YangMills.EX02.su2Gauge_isSimple`: SU(2) is a `GaugeGroup` with `IsSimple`, so the upstream
@@ -41,7 +45,15 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 Known caveats:
 - `bridge_of_realizes` and `bridge_of_SeedG` speak only about the selected phase. The single-phase
   theorems remove that restriction, but only for the refinement they construct (volumes chosen by
-  `lemma_P`), not for every refinement. They have not been independently audited.
+  `lemma_P`), not for every refinement. Three external AI reviews found no fatal error, but none of
+  them compiled the files, so we still treat the independent audit as pending.
+- "A single phase" means that all phases of the constructed hierarchy coincide. Uniqueness of the
+  invariant vacuum *inside* the selected theory is not new: it is already part of the upstream
+  axioms (`W0.uniqueVacuum`). Nothing is proved about other constructions, sequences of
+  volumes not covered by the seed, or other boundary conditions.
+- The clustering statements cover separations by integer time steps only and give no decay rate.
+- The seed may turn out to be unsatisfiable. We have no proof that `SeedData` holds for any
+  realized construction; if it never does, the conditional theorems are vacuous.
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
