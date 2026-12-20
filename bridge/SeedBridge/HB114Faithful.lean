@@ -1,4 +1,4 @@
-import HB114Final
+import HB114Aux
 import HB114SeedX
 
 /-! # HB-114 errata, item 3: the bridge faithful to `SeedG`
