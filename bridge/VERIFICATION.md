@@ -68,13 +68,29 @@ with the earlier version, and one did not check the delicate steps in detail.
 compiled in the same Linux setup with 0 errors, `leanchecker` accepted it, and its theorems use only
 the three standard axioms. It has not been reviewed.
 
+## Complete local rebuild (2026-12-20)
+
+On the author's Linux container (arm64, Lean `v4.32.0`), against upstream modules already compiled
+from `c1bb5a5`:
+- All 162 bridge modules of commit `5f6953b` were compiled starting from an empty directory:
+  162/162, 0 failures. `leanchecker` accepted 162/162.
+- `scripts/bridge_ci/check.py` was then run on the current 163 modules (with `MultiCluster`):
+  it passed. All listed theorems
+  use only the three standard axioms, no forbidden word was found, and `leanchecker` accepted 163/163.
+- The dependencies in `lakefile.toml` were resolved with Lake for the first time. The resulting
+  `lake-manifest.json` agrees with the upstream manifest on every shared package, and the fetched
+  upstream sources match its `SOURCES.sha256`.
+
+This is still the author's machine, so it is not an independent check.
+
 ## What was NOT checked yet
 
-- A from-scratch `lake build` of this package on a clean machine, using `lakefile.toml` as
-  written (git dependency on the upstream with `subDir = "lean"`). The lakefile mirrors the
-  configuration under which these modules were originally developed. It has not itself been
-  exercised end to end.
-- The repository CI builds only the root package. It does **not** build `bridge/`.
+- A build on a clean machine, including the upstream modules. The manual workflow
+  `.github/workflows/bridge.yml` is meant to do this. **It has not been run yet.** Its scripts were
+  tested locally on parts of the build and with injected failures.
+- A complete `lake build` of this package. Lake has resolved the dependencies, but the modules were
+  always compiled by calling `lean` directly.
+- The automatic CI (`ci.yml`) builds only the root package. It does **not** build `bridge/`.
 - No comparator run covers the bridge modules in this folder. The official Linux comparator was
   run on 2026-12-20 for the upstream existence theorem only; see `docs/STATUS.md`.
 - **Statement fidelity.** "Compiles with standard axioms" does not mean the formal statements
