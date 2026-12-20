@@ -1,0 +1,24 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "An Explicit Strong-Coupling Bound on the Thermal Doubling Defect in Four-Dimensional Periodic SU(2) Wilson Lattice Gauge Theory",
+  "version": "1.1.0",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "da Silva Junior, Jose Claudio"
+    }
+  ],
+  "description": "For 4D SU(2) Wilson lattice gauge theory (beta = 4/g^2) on periodic tori we prove |2 log Z(L x (2L)^3) - log Z((2L)^4)| <= 983370240 L^4 exp(-(floor(L/4)-1)/10^5) for 0 <= beta <= 0.6246; hence < 1e-4 for L >= 4e7. As a consequence, the Wilson transfer matrix on the periodic spatial torus (2L)^3 has lattice spectral gap >= 2.1e-6 for all L >= 2^28. Article (CC-BY-4.0), exact-rational certificates, walk-count programs and independent recounts (MIT). Lattice statements at fixed strong coupling; not a continuum or Millennium-problem claim. Developed with extensive AI assistance; not peer reviewed.",
+  "keywords": [
+    "lattice gauge theory",
+    "SU(2)",
+    "Wilson action",
+    "strong coupling",
+    "Dobrushin comparison",
+    "computer-assisted proof"
+  ],
+  "language": "eng",
+  "notes": "Article: CC-BY-4.0. Code: MIT.",
+  "license": "cc-by-4.0"
+}

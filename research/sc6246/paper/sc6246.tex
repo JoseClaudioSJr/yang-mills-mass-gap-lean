@@ -1,0 +1,903 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\theauthor}{Jose Claudio da Silva Junior}
+\newcommand{\paperversion}{1.1 (16 December 2026)}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\depth}{\operatorname{dp}}
+\newcommand{\Dret}{\mathcal{D}}
+\newcommand{\bstar}{\beta_\ast}
+\newcommand{\Ffull}{F_{\mathrm{full}}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\core}{\operatorname{core}}
+
+\title{An Explicit Strong-Coupling Bound on the Thermal Doubling Defect\\ in Four-Dimensional Periodic SU(2) Wilson Lattice Gauge Theory}
+\author{\theauthor}
+\date{Version \paperversion\\[2pt] \small DOI: \href{https://doi.org/10.5281/zenodo.25303933}{10.5281/zenodo.25303933}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For four-dimensional SU(2) lattice gauge theory with the Wilson action $\exp[-\beta\sum_p(1-\tfrac12\operatorname{Re}\tr U_p)]$ ($\beta=4/g^2$) on periodic tori, we study the \emph{thermal doubling defect}
+\[
+\Dret(\beta,L)=2\log Z_{L\times(2L)^3}(\beta)-\log Z_{(2L)^4}(\beta).
+\]
+We prove that $|\Dret(\beta,L)|\le P\,L^4 e^{-(\lfloor L/4\rfloor-1)/10^5}$ with $P=983\,370\,240$ for all $0\le\beta\le 0.6246$ and all integers $L\ge 8$. Consequently $|\Dret(\beta,L)|<10^{-4}$ for every $L\ge4\cdot10^7$ and $|\Dret(\beta,L)|<8.34\times10^{-159}$ for every $L\ge 2^{28}$, uniformly in $0\le\beta\le0.6246$. Through the transfer matrix, this implies that the spectral gap of the Wilson transfer matrix on the periodic spatial torus $(2L)^3$ is at least $2.1\times10^{-6}$ (lattice units) for every $L\ge2^{28}$, with $\liminf\ge2.5\times10^{-6}$. The proof is a Dobrushin-type comparison between the two tori and a common local reference measure. The contraction of the effective specification is obtained from an exact loop-gas representation of the gauge-fixed theory, a cavity (ratio) recursion that exploits the exact positivity of backtracking loops, and non-backtracking walk counts up to length $60$ combined through the Ihara--Bass identity. All load-bearing numerical inequalities are verified in exact rational arithmetic by short programs, which we publish together with hashes and independent recounts. The statements concern lattice quantities at fixed strong coupling. The gap bound holds only for large even cubic spatial tori. They say nothing about weak coupling or the continuum limit, and do not address the Yang--Mills mass gap problem.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\subsection{Model and quantity}
+Let $\Lambda=\Lambda(L_0,L_1,L_2,L_3)=\prod_{\mu=0}^3 \Z/L_\mu\Z$ be a periodic four-dimensional torus. A \emph{link} is a pair $(x,\mu)$ joining $x$ to $x+e_\mu$, and carries $U_{x,\mu}\in SU(2)$. For a plaquette $p=(x;\mu<\nu)$ put $U_p=U_{x,\mu}U_{x+e_\mu,\nu}U_{x+e_\nu,\mu}^{-1}U_{x,\nu}^{-1}$ and
+\[
+E_p=1-\tfrac12\tr U_p\in[0,2].
+\]
+With normalized Haar measure $dU$ on every link, the Wilson partition function and free energy are
+\[
+Z_\Lambda(\beta)=\int \exp\Big(-\beta\sum_p E_p\Big)\prod_{\text{links}} dU,\qquad F_\Lambda(\beta)=\log Z_\Lambda(\beta).
+\]
+This is the standard Wilson action with $\beta=4/g^2$ ($=2N/g^2$ for $N=2$). For an integer $L\ge1$ we define the \emph{thermal doubling defect}
+\begin{equation}\label{eq:D}
+\Dret(\beta,L)=2F_{\Lambda(L,2L,2L,2L)}(\beta)-F_{\Lambda(2L,2L,2L,2L)}(\beta).
+\end{equation}
+In transfer-matrix language (Section~\ref{sec:meaning}), $e^{\Dret}$ compares the thermal partition function of the spatial torus $(2L)^3$ at inverse temperature $L$ with the one at inverse temperature $2L$. The same quantity appears as the ``purity defect'' $\psi_T$ in \cite{BBL26} and as $\log R_t$ in \cite{Raj26b}.
+
+\subsection{Main result}
+Throughout, $\bstar=0.6246$, $\kappa=10^{-5}$, $C_D=10^5$, $C_{BC}=4\cdot10^6$ and
+\[
+P=96\,\bstar\cdot2\,(2C_D+2C_{BC})=983\,370\,240 .
+\]
+
+\begin{theorem}\label{thm:main}
+For every real $\beta$ with $0\le\beta\le\bstar$ and every integer $L\ge 8$,
+\begin{equation}\label{eq:main}
+|\Dret(\beta,L)|\le P\,L^4\,\exp\!\big(-\kappa(\lfloor L/4\rfloor-1)\big).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform}
+Let $L_0=2^{28}$ and $R_0=L_0/4$. For every $0\le\beta\le\bstar$ and every integer $L\ge L_0$,
+\[
+|\Dret(\beta,L)|\le 16\,P\,L_0^4\,2^{-\lfloor (R_0-2)/10^5\rfloor}<8.34\times10^{-159}.
+\]
+In particular $|\Dret(\beta,L)|<0.008$ and $|\Dret(\beta,L)|<1/4097$ in this range.
+\end{corollary}
+
+\begin{corollary}\label{cor:size}
+For every $0\le\beta\le\bstar$ and every integer $L\ge4\cdot10^7$, $|\Dret(\beta,L)|<10^{-4}$.
+\end{corollary}
+\begin{proof}
+Since $\lfloor L/4\rfloor-1\ge L/4-2$, \eqref{eq:main} gives $|\Dret|\le f(L):=PL^4e^{-\kappa(L/4-2)}$. The function $\log f$ has derivative $4/L-\kappa/4<0$ for $L>16/\kappa=1.6\cdot10^6$, so $f$ is decreasing there. The program \texttt{consequences.py} proves $f(4\cdot10^7)<9.37\times10^{-5}$ exactly, using a partial sum of the exponential series as a rational lower bound for $e^{\kappa(L/4-2)}$.
+\end{proof}
+
+\begin{corollary}[Spectral gap on large cubic tori]\label{cor:gap}
+Let $\mathbb T_n$ be the Wilson transfer matrix on the gauge-invariant Hilbert space of the periodic spatial torus $(\Z/n\Z)^3$, and let $\Delta_n=\log(\lambda_0/\lambda_1)$ be its spectral gap. For $0\le\beta\le\bstar$ and every $L\ge2^{28}$, the top eigenvalue of $\mathbb T_{2L}$ is simple and
+\[
+\Delta_{2L}\ \ge\ \frac{\kappa}{4}-\frac{\log(2P)+4\log L+2\kappa}{L}\ \ge\ 2.1\times10^{-6},\qquad \liminf_{L\to\infty}\Delta_{2L}\ge\frac{\kappa}{4}=2.5\times10^{-6}.
+\]
+\end{corollary}
+The proof is in Section~\ref{sec:meaning}. The gap is in lattice units and holds only for the cubic tori of even side $n=2L\ge2^{29}$. It is not a statement about other geometries, about infinite volume, or about the continuum.
+
+The parity of $L$ plays no role. The threshold $1/4097$ is the ``one-cube datum'' of \cite{BBL26}, and $0.008$ is the threshold of a doubling recursion in related work of the author; both programmes try to derive spectral information from a bound of this type at one scale. We do not use or verify those implications here.
+
+\subsection{What the theorem does and does not say}
+\begin{itemize}[leftmargin=*]
+\item It is a statement at \emph{fixed} strong coupling $\beta\le0.6246$, about a \emph{finite-volume} quantity, for tori with $L\ge 2^{28}$. The size threshold is an artefact of the very small decay rate $\kappa=10^{-5}$ that our margins allow. We have not optimized it.
+\item The primary statement is thermal: a bound on $\Dret$ controls the total Boltzmann weight of excited states of the spatial torus $(2L)^3$ at time extent $L$ (Section~\ref{sec:meaning}). Because the bound of Theorem~\ref{thm:main} decays exponentially in $L$, it yields a lattice spectral gap $\ge2.1\times10^{-6}$ for the transfer matrices of all large even cubic tori (Corollary~\ref{cor:gap}). This gap is tiny, and it is obtained only on that sequence of volumes.
+\item It says nothing about weak coupling, the continuum limit, or the Clay Millennium problem on the Yang--Mills mass gap.
+\item The result is not a record for strong-coupling methods in general. Other works give transfer-matrix gaps at larger $\beta$ for different boundary conditions or quantities (Section~\ref{sec:lit}). The only feature we point out is the range $0.45<\beta\le0.6246$ for this particular periodic quantity, obtained at the price of a huge minimal size.
+\end{itemize}
+
+\subsection{Strategy}
+The argument has two layers.
+
+\emph{(i) Reduction to a local comparison.} The derivative identity $\partial_\beta F_\Lambda=-\sum_p\E_\Lambda[E_p]$, translation invariance and the equal plaquette counts reduce \eqref{eq:main} to showing that the mean plaquette energy on each torus differs from that of a fixed \emph{local reference measure} on a box of radius $R=\lfloor L/4\rfloor$ by $O(e^{-\kappa R})$. The same reduction appears in \cite[Lemma 14.26, Cor.~14.29]{BBL26}. We claim no novelty for it.
+
+\emph{(ii) Contraction of the reference measure.} We use a period-two four-colouring of the links (A, B, C, D) in which every plaquette contains one link of each colour, and A-links form straight lines. Inside the box we fix the gauge $A=I$. Then the B- and C-links interact only through a bilinear $O(4)$-type form whose coefficients depend on the D-links. We compare the two measures in two stages:
+\begin{itemize}[leftmargin=*]
+\item the marginals of the D-links, in total variation;
+\item the conditional laws of B and C, in Wasserstein-1, using an explicit single-link transport constant $T=501/2000$.
+\end{itemize}
+The D-marginal is controlled through an exact representation of the B--C integral as a hard-core gas of loops on ``slots'' (Section~\ref{sec:loopgas}). Its cross-derivatives are estimated by a cavity recursion (Section~\ref{sec:cavity}). The key positivity is that a loop whose arc word reduces to the identity has activity $\tr I>0$, independent of $D$. So only loops with a non-empty cyclically reduced core can be negative. Their generating functions are evaluated through a free-group trace identity and the Ihara--Bass formula (Section~\ref{sec:walks}).
+
+\subsection{Computer assistance, verification and status}
+Four kinds of facts are checked by computer:
+\begin{itemize}[leftmargin=*]
+\item walk counts up to length 60 in finite quotients of an explicit 6-regular graph;
+\item exact power sums of explicit rational numbers;
+\item finitely many inequalities between explicit rationals;
+\item an interval-arithmetic bound on two explicit series.
+\end{itemize}
+All are reproducible with the files of Appendix~\ref{app:repro}. The walk counts were reproduced by an independent program with a different algorithm (diagonals modulo three 61-bit primes and Chinese remaindering). The mathematical development, the programs and an internal audit were produced with extensive assistance from AI systems. \textbf{No independent human referee has checked this work.} Section~\ref{sec:limits} lists the points where scrutiny is most needed. The margins are small: the cavity positivity holds with relative slack $2.1\times10^{-4}$.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Quaternions and the chordal metric}
+We identify $SU(2)$ with the unit sphere $S^3\subset\R^4$ of unit quaternions, $U=u_0+u_1\mathbf i+u_2\mathbf j+u_3\mathbf k$. Normalized Haar measure is the normalized surface measure. Then $\tfrac12\tr(U V^{-1})=\langle u,v\rangle$, where $\langle\cdot,\cdot\rangle$ is the Euclidean inner product of $\R^4$. We use the \emph{chordal} metric $|u-v|$ (diameter $2$). Left and right multiplication by unit quaternions and quaternionic conjugation are orthogonal maps of $\R^4$.
+
+\begin{lemma}\label{lem:lip}
+Let $X,Y$ be fixed unit quaternions and $\epsilon\in\{\pm1\}$. The map $u\mapsto\tfrac12\tr(XU^{\epsilon}Y)$ is $1$-Lipschitz for the chordal metric. Consequently $E_p$ is $1$-Lipschitz in each of its four links separately, and $|E_p(U)-E_p(U')|\le\sum_{\ell\in p}|u_\ell-u'_\ell|$.
+\end{lemma}
+\begin{proof}
+By cyclicity, $\tfrac12\tr(XU^\epsilon Y)=\tfrac12\tr(U^\epsilon (YX))=\langle u^{\epsilon},w\rangle$ with $w$ the unit quaternion $(YX)^{-1}$, using $\tfrac12\tr(AB^{-1})=\langle a,b\rangle$. The map $u\mapsto u^{-1}=\bar u$ is an isometry, and $|\langle u,w\rangle-\langle u',w\rangle|\le|u-u'|$. The last claim follows by changing one link at a time.
+\end{proof}
+
+\subsection{A period-two four-colouring}\label{sec:colouring}
+For $x\in\Z^4$ let $\pi(x)=\sum_i (x_i\bmod 2)2^i\in\{0,\dots,15\}$. Let
+\[
+\mathrm{dir}=(0,0,2,3,3,1,2,1,1,2,1,3,3,2,0,0),\qquad \mathrm{sh}=(0,3,5,6).
+\]
+The link $(x,\mu)$ receives colour $c\in\{0,1,2,3\}=\{A,B,C,D\}$ if and only if $\mathrm{dir}[\pi(x)\oplus\mathrm{sh}[c]]=\mu$, where $\oplus$ is bitwise XOR.
+
+\begin{lemma}\label{lem:colour}
+This defines a colouring of all links of $\Z^4$, invariant under translations by $(2\Z)^4$, with the following properties:
+\begin{enumerate}[label=(\alph*)]
+\item at every vertex $x$ and for every colour $c$ there is exactly one outgoing link $(x,\mu)$ of colour $c$ and exactly one incoming link $(x-e_\nu,\nu)$ of colour $c$, and $\mu=\nu$. Hence the links of each colour form straight lines;
+\item every plaquette has one link of each colour;
+\item the base points of the B-, C- and D-links of any plaquette are at $\ell^\infty$-distance at most $1$ from each other.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All three properties depend only on $\pi(x)$. They are checked exhaustively for the $16$ vertices and $96$ plaquettes of the unit cell by \texttt{geometry.py} (Appendix~\ref{app:repro}).
+\end{proof}
+
+Colouring, distances and depths below always refer to lifted coordinates in a box. The colouring therefore never has to be defined globally on a torus.
+
+\subsection{Two elementary comparison tools}
+\begin{lemma}\label{lem:tv}
+Let $\nu_0$ be a probability measure, and let $d\mu_1\propto e^{V}d\nu_0$ and $d\mu_2\propto e^{V+\Delta}d\nu_0$ with $V,\Delta$ bounded measurable. Then $\|\mu_1-\mu_2\|_{\TV}\le\tfrac14\osc(\Delta)$, where $\osc(\Delta)=\sup\Delta-\inf\Delta$.
+\end{lemma}
+\begin{proof}
+Let $\mu_s\propto e^{V+s\Delta}$. For a measurable set $E$, $\frac{d}{ds}\mu_s(E)=\mathrm{Cov}_{\mu_s}(\mathbf 1_E,\Delta)$. With $c$ the midpoint of the range of $\Delta$,
+\[
+|\mathrm{Cov}(\mathbf 1_E,\Delta)|=|\E[(\mathbf 1_E-\mu_s(E))(\Delta-c)]|\le 2\mu_s(E)(1-\mu_s(E))\cdot\tfrac12\osc(\Delta)\le\tfrac14\osc(\Delta).
+\]
+Integrate over $s\in[0,1]$.
+\end{proof}
+
+The next proposition is a one-sided Dobrushin comparison theorem. Versions of it are in \cite{Dob70,RvH14}. We include a self-contained proof of the form we need.
+
+\begin{proposition}[One-sided comparison]\label{prop:comparison}
+Let $I$ be finite, and for $i\in I$ let $(X_i,d_i)$ be a compact metric space of diameter $\le\delta_i$. Here $d_i$ is either a continuous metric or the discrete metric $\mathbf 1_{x\ne y}$. Let $\mu,\nu$ be probability measures on $X=\prod X_i$ with regular conditional laws (``kernels'') $\mu_i(\cdot\mid x_{-i})$ and $\nu_i(\cdot\mid x_{-i})$. Write $W_i$ for the Wasserstein-1 distance on $X_i$ with cost $d_i$ (for the discrete metric, total variation). Assume
+\begin{align*}
+W_i(\nu_i(\cdot\mid x),\nu_i(\cdot\mid y))&\le\sum_{j\ne i}c_{ij}\,d_j(x_j,y_j)\quad\text{for all }x,y,\\
+W_i(\mu_i(\cdot\mid x),\nu_i(\cdot\mid x))&\le b_i\quad\text{for all }x,
+\end{align*}
+with $c_{ij},b_i\ge0$. Assume moreover that the kernels are given by densities with respect to a fixed reference measure that are continuous in $(x_i,x_{-i})$, or (discrete metric) measurable. Then there is a coupling $\Pi$ of $\mu$ and $\nu$ and a vector $e^\ast$ with
+\[
+\E_\Pi d_i(X_i,Y_i)\le e_i^\ast,\qquad e^\ast\le b+c\,e^\ast\quad\text{componentwise}.
+\]
+\end{proposition}
+\begin{proof}
+Let $N=|I|$. For each $i$ choose a measurable map $(x,y)\mapsto K_i^{x,y}$ that assigns to $(x,y)$ an optimal coupling of $\mu_i(\cdot\mid x_{-i})$ and $\nu_i(\cdot\mid y_{-i})$. For continuous costs such a measurable selection exists by \cite[Cor.~5.22]{Vil09}. For the discrete metric, take the explicit maximal coupling built from the two densities.
+
+Let $\pi_0=\mu\otimes\nu$. Define $\pi_{n+1}$ from $\pi_n$ as follows: pick $i\in I$ uniformly, and resample $(X_i,Y_i)$ from $K_i^{X,Y}$. Since $\mu_i$ and $\nu_i$ are the conditional laws, both marginals stay $\mu$ and $\nu$. Let $e^n_i=\E_{\pi_n}d_i(X_i,Y_i)$. By the triangle inequality for $W_i$,
+\[
+W_i(\mu_i(\cdot\mid X),\nu_i(\cdot\mid Y))\le W_i(\mu_i(\cdot\mid X),\nu_i(\cdot\mid X))+W_i(\nu_i(\cdot\mid X),\nu_i(\cdot\mid Y))\le b_i+\textstyle\sum_jc_{ij}d_j(X_j,Y_j).
+\]
+Hence $e^{n+1}\le(1-\tfrac1N)e^n+\tfrac1N(b+ce^n)$. Summing over $n<M$ gives
+\[
+\bar e^M\le b+c\,\bar e^M+\tfrac NM\delta,\qquad \bar e^M=\tfrac1M\textstyle\sum_{n<M}e^n=\E_{\bar\pi_M}d,\quad \bar\pi_M=\tfrac1M\textstyle\sum_{n<M}\pi_n.
+\]
+The set of couplings of $\mu,\nu$ is weakly compact and the vectors $\bar e^M$ are bounded. Along a subsequence $\bar\pi_M\to\Pi$ and $\bar e^M\to e^\ast$, and $e^\ast\le b+ce^\ast$. Each $d_i$ is lower semicontinuous, so $\E_\Pi d_i\le\liminf\E_{\bar\pi_M}d_i=e_i^\ast$.
+\end{proof}
+
+\begin{lemma}[Maximum principle]\label{lem:maxprinciple}
+Let $I=I_{\rm int}\sqcup I_\partial$ be finite, $c\ge0$ with $\sum_jc_{ij}<1$ for $i\in I_{\rm int}$, and let $e,a,b\ge0$ satisfy
+\begin{itemize}
+\item $e_i\le b_i+\sum_jc_{ij}e_j$ and $a_i\ge b_i+\sum_jc_{ij}a_j$ for $i\in I_{\rm int}$;
+\item $e_i\le a_i$ for $i\in I_\partial$.
+\end{itemize}
+Then $e\le a$.
+\end{lemma}
+\begin{proof}
+$g=e-a$ satisfies $g_i\le\sum_jc_{ij}g_j$ on $I_{\rm int}$ and $g\le0$ on $I_\partial$. If $M=\max g>0$, it is attained at some $i\in I_{\rm int}$, and then $M\le(\sum_jc_{ij})M<M$, a contradiction.
+\end{proof}
+
+%======================================================================
+\section{Reduction to a local estimate}\label{sec:reduction}
+%======================================================================
+
+\begin{lemma}[Derivative identity]\label{lem:deriv}
+$\Dret(\cdot,L)$ is real analytic, $\Dret(0,L)=0$, and
+\[
+\partial_\beta\Dret(\beta,L)=-16L^4\sum_{o}\big(\epsilon_o(\Lambda_1)-\epsilon_o(\Lambda_2)\big),
+\]
+where $\Lambda_1=\Lambda(L,2L,2L,2L)$, $\Lambda_2=\Lambda(2L,2L,2L,2L)$, the sum runs over the six plaquette orientations $o=\{\mu<\nu\}$, and $\epsilon_o(\Lambda)=\E_{\Lambda,\beta}[E_p]$ for any plaquette $p$ of orientation $o$.
+\end{lemma}
+\begin{proof}
+$Z_\Lambda$ is an integral of an entire function of $\beta$ over a compact space and is positive, so $F_\Lambda$ is analytic with $F_\Lambda(0)=0$ and $F'_\Lambda=-\sum_p\E[E_p]$. Translations of the torus preserve the measure and permute the plaquettes of each orientation, so $\E[E_p]$ depends only on the orientation. Each orientation has $|\Lambda|$ plaquettes, with $|\Lambda_1|=8L^4$ and $|\Lambda_2|=16L^4$.
+\end{proof}
+
+\subsection{The local box and the reference measure}\label{sec:box}
+Fix an orientation $o$ and a plaquette $p_0$ of orientation $o$ in $\Lambda\in\{\Lambda_1,\Lambda_2\}$. Use its base point as origin. Let $R=\lfloor L/4\rfloor\ge2$ and $\mathsf B=[-R,R]^4\cap\Z^4$. Every side of $\Lambda$ is at least $L\ge 2R+4$, so the box together with all plaquettes meeting it embeds injectively into $\Lambda$. We work in the lifted coordinates of $\mathsf B$ and colour links by Lemma~\ref{lem:colour}.
+
+A link is \emph{interior} if both endpoints are in $\mathsf B$. Its \emph{depth} is $\depth(\ell)=R-\|\mathrm{base}(\ell)\|_\infty\ge0$. If $\depth(\ell)\ge1$, all six plaquettes containing $\ell$ have all their vertices in $\mathsf B$. All links of those plaquettes have depth $\ge\depth(\ell)-1$. All links of $p_0$ have depth $\ge R-1$. The distance between links is the $\ell^\infty$-distance of their base points, so $|\depth(\ell)-\depth(\ell')|\le\dist(\ell,\ell')$.
+
+\emph{Conditioning and gauge fixing.} Let $\omega$ denote the values of all non-interior links and of all interior A-links. By Lemma~\ref{lem:colour}(a), the interior A-links form disjoint straight segments inside $\mathsf B$. Hence there is a gauge transformation $g:\mathsf B\to SU(2)$, depending measurably on $\omega$, with $g_xU_{x,\mu}g_{x+e_\mu}^{-1}=I$ for every interior A-link: set $g=I$ at the first vertex of each segment and propagate along it. Extend $g$ by $I$ outside $\mathsf B$. Applying $g$ to the whole configuration preserves the Wilson weight. Since $g$ depends only on conditioned variables, Haar invariance shows the following. The conditional law of the transformed interior B-, C- and D-links given $\omega$ is the probability measure
+\[
+\mu_\omega\ \propto\ \prod_{p\cap\mathrm{int}\neq\emptyset}e^{-\beta E_p}\ \prod_{\ell\ \mathrm{int},\,B,C,D}dU_\ell,
+\]
+in which interior A-links equal $I$ and the other non-interior links take the transformed (fixed) values. The observable $E_{p_0}$ is gauge invariant. So $\E_\Lambda[E_{p_0}]=\E\big[\E_{\mu_\omega}[E_{p_0}]\big]$, the outer expectation over $\omega$.
+
+\emph{Reference measure.} Let $\nu=\nu_R$ be the probability measure on interior B, C, D links given by
+\[
+\nu\ \propto\ \prod_{p\subset\mathsf B}e^{-\beta E_p}\big|_{A=I}\ \prod dU_\ell,
+\]
+where only plaquettes with all four vertices in $\mathsf B$ appear. It depends on $R$ and $\beta$ only, so it is \emph{the same} for $\Lambda_1$ and $\Lambda_2$.
+
+\begin{proposition}[Local estimate]\label{prop:local}
+For $0\le\beta\le\bstar$, every $\omega$, and $\Lambda\in\{\Lambda_1,\Lambda_2\}$,
+\[
+\big|\E_{\mu_\omega}[E_{p_0}]-\E_\nu[E_{p_0}]\big|\le(2C_{BC}+2C_D)\,e^{-\kappa(R-1)}.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:local}]
+Average over $\omega$ to get $|\epsilon_o(\Lambda)-\E_\nu[E_{p_0}]|\le(2C_{BC}+2C_D)e^{-\kappa(R-1)}$ for both tori, hence $|\epsilon_o(\Lambda_1)-\epsilon_o(\Lambda_2)|\le2(2C_{BC}+2C_D)e^{-\kappa(R-1)}$. By Lemma~\ref{lem:deriv}, for $0\le\beta'\le\bstar$,
+\[
+|\partial_\beta\Dret(\beta',L)|\le 16L^4\cdot6\cdot2(2C_{BC}+2C_D)e^{-\kappa(R-1)}.
+\]
+Integrate from $0$ to $\beta\le\bstar$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:uniform}]
+Since $e^{\kappa\cdot10^5}=e\ge2$, we have $e^{-\kappa(R-1)}\le2^{-\lfloor(R-1)/10^5\rfloor}\le2^{-\lfloor(R-2)/10^5\rfloor}$. Let $2^jL_0\le L<2^{j+1}L_0$ with $j\ge0$. Then $L^4<2^{4j+4}L_0^4$ and $R=\lfloor L/4\rfloor\ge2^jR_0$. Since $(2^j-1)R_0\ge jR_0\ge 4j\cdot10^5$ (as $R_0=2^{26}$),
+\[
+\Big\lfloor\frac{R-2}{10^5}\Big\rfloor\ge\Big\lfloor\frac{R_0-2}{10^5}\Big\rfloor+4j .
+\]
+Hence $PL^4 2^{-\lfloor(R-2)/10^5\rfloor}\le 16PL_0^42^{-\lfloor(R_0-2)/10^5\rfloor}$. The numerical value $8.338\ldots\times10^{-159}$ is computed exactly by \texttt{sc6246.py}.
+\end{proof}
+
+The rest of the paper proves Proposition~\ref{prop:local}.
+
+%======================================================================
+\section{Single-link transport}\label{sec:transport}
+%======================================================================
+
+For $h\in\R^4$ let $\rho_h$ be the probability density on $S^3$ (with respect to Haar measure) proportional to $e^{\langle h,u\rangle}$. Let $W_1$ be the Wasserstein-1 distance for the chordal metric.
+
+\begin{proposition}\label{prop:transport}
+Let $T=501/2000$ and $h_{\max}=6\bstar$. For all $h,h'$ with $|h|,|h'|\le h_{\max}$,
+\[
+W_1(\rho_h,\rho_{h'})\le T|h-h'|.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a Dirichlet bound.} Let $f:S^3\to\R$ be $1$-Lipschitz (chordal), with spherical-harmonic decomposition $f=\sum_{n\ge0}f_n$ in $L^2(\mathrm{Haar})$. Extend $f$ to a $1$-Lipschitz function $\tilde f$ on the unit ball $B^4$ by McShane's formula $\tilde f(x)=\inf_y(f(y)+|x-y|)$ \cite{McS34}. The harmonic extension $Hf=\sum r^nf_n$ minimizes the Dirichlet energy among $H^1(B^4)$ functions with trace $f$. Since $\int_{B^4}|\nabla(r^nY)|^2=n\int_{S^3}Y^2\,d\sigma$ for a degree-$n$ harmonic $Y$, and $|\nabla\tilde f|\le 1$ a.e.,
+\[
+\sum_{n\ge1}n\|f_n\|^2_{L^2(\mathrm{Haar})}=\frac{\int_{B^4}|\nabla Hf|^2}{|S^3|}\le\frac{|B^4|}{|S^3|}=\frac{\pi^2/2}{2\pi^2}=\frac14 .
+\]
+Hence for every $g\in L^2$ with $\int g=0$, by Cauchy--Schwarz,
+\begin{equation}\label{eq:dualnorm}
+\Big|\int fg\,d\mathrm{Haar}\Big|\le\frac12\Big(\sum_{n\ge1}\frac{\|g_n\|^2}{n}\Big)^{1/2}.
+\end{equation}
+
+\emph{Step 2: zonal expansion.} Write $h=re$ with $r=|h|$, $|e|=1$, and $z=r^2/4$. Let $U_n(\cos\theta)=\sin((n+1)\theta)/\sin\theta$. Then $u\mapsto U_n(\langle e,u\rangle)$ is the zonal degree-$n$ harmonic (the character of the spin-$n/2$ representation), and has unit $L^2(\mathrm{Haar})$ norm. The Haar density of $\theta=\arccos\langle e,u\rangle$ is $\frac2\pi\sin^2\theta$, so
+\[
+\int e^{r\cos\theta}U_n\,\tfrac2\pi\sin^2\theta\,d\theta=I_n(r)-I_{n+2}(r)=\tfrac{2(n+1)}{r}I_{n+1}(r).
+\]
+Hence
+\[
+\rho_h=\sum_{n\ge0}(n+1)a_n(r)\,U_n(\langle e,u\rangle),\qquad a_n=\frac{I_{n+1}(r)}{I_1(r)}=z^{n/2}R_n(z),
+\]
+where $R_n=F_n/F_0$ and $F_n(z)=\sum_{k\ge0}\frac{z^k}{k!\,(n+k+1)!}$. Note that $F_n'=F_{n+1}$.
+
+\emph{Step 3: the two directional norms.} For the radial direction, $\partial_r a_n=z^{(n-1)/2}(nR_n+2zR_n')/2$, and \eqref{eq:dualnorm} involves
+\[
+Q_z(z)=\sum_{n\ge1}\frac{(n+1)^2z^{n-1}(nR_n+2zR_n')^2}{4n}.
+\]
+For a unit direction $w\perp e$, the pole moves with speed $1/r$, so $\partial_w\rho_h=\frac1r\sum(n+1)a_n\,\partial_wU_n(\langle e,u\rangle)$, the derivative being taken in $e$. Put $\Phi(e,u)=U_n(\langle e,u\rangle)$. For fixed $e$, $u\mapsto\Phi$ is a degree-$n$ harmonic, so $\int|\nabla_u\Phi|^2du=n(n+2)$ (the Laplace eigenvalue on $S^3$). By the symmetry $\Phi(e,u)=\Phi(u,e)$ and $SO(4)$-invariance, $\int|\nabla_e\Phi|^2du=n(n+2)$ for every $e$. The stabilizer $SO(3)$ of $e$ acts transitively on the unit tangent vectors at $e$, so each of the three tangent directions carries $n(n+2)/3$. This gives
+\[
+Q_x(z)=\sum_{n\ge1}\frac{(n+1)^2z^{n-1}(n+2)R_n^2}{12}.
+\]
+In each degree $n$, the tangential derivative of a zonal function is orthogonal to it (differentiate $\|\Phi(e,\cdot)\|^2=1$). So for a general unit direction $v=\alpha e+\gamma w$ the squared norm is $\alpha^2Q_z+\gamma^2Q_x$. For every unit $v$, \eqref{eq:dualnorm} therefore gives
+\[
+\Big|\int f\,\partial_v\rho_h\Big|\le\tfrac12\max(Q_x,Q_z)^{1/2}.
+\]
+This extends to $h=0$ by continuity.
+
+\emph{Step 4: certificate.} The program \texttt{transporte6246.py} proves $\max(Q_x,Q_z)\le4T^2=0.251001$ for all $0\le z\le z_{\max}=(6\bstar)^2/4=87778161/25000000$. It splits $[0,z_{\max}]$ into $2000$ intervals and evaluates exactly in rationals. It uses lower and upper bounds for $F_n$ (fifteen terms plus a geometric tail, since the term ratios are $\le1/2$) and monotonicity of $F_n$ in $z$. It bounds $R_n$ and $R_n'=(F_{n+1}F_0-F_nF_1)/F_0^2$ by interval corners, and rounds every summand up to the grid $10^{-15}$.
+
+For $n\ge16$ it uses $F_n\le2/(n+1)!$, $F_0\ge1$ and $|R'_n|\le F_n$ (since $F_{n+1}\le F_n$ and $F_1\le F_0$). Both tail summands are then $\le25n z^{n-1}/(n!)^2$, with consecutive ratios $\le1/2$, so the tail is $\le 2\cdot25\cdot16\,z_{\max}^{15}/(16!)^2<10^{-12}$.
+
+The certified maxima are $Q_x\le0.2504393$ and $Q_z\le0.2505125$. (In floating point the exact supremum is $1/4$, attained at $z=0$.)
+
+\emph{Step 5.} For $|h|,|h'|\le h_{\max}$ the segment $h_s=h+s(h'-h)$ stays in the ball. By Kantorovich--Rubinstein duality,
+\[
+W_1(\rho_h,\rho_{h'})=\sup_f\int_0^1\!\!\int f\,\partial_{h'-h}\rho_{h_s}\,ds\le T|h'-h|.\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+At $h=0$ the constant cannot be smaller than $1/4$. Indeed $\partial_v\rho_0=\langle v,u\rangle$ and $f(u)=\langle v,u\rangle$ is $1$-Lipschitz with $\int f\partial_v\rho_0=1/4$. Hence any argument that sums single-link $W_1$-sensitivities over the six plaquettes of a link cannot give a contraction for $\beta\ge2/3$.
+\end{remark}
+
+%======================================================================
+\section{Loop-gas representation of the reference D-marginal}\label{sec:loopgas}
+%======================================================================
+
+\subsection{The B--C graph}
+Under $\nu$ (with $A=I$) consider a plaquette $p\subset\mathsf B$ with links $B_p,C_p,D_p$. By Lemma~\ref{lem:lip} and its proof,
+\[
+\tfrac12\tr U_p=\langle b_p,O_p\,c_p\rangle
+\]
+for a real orthogonal $4\times4$ matrix $O_p=O_p(D_p)$ that depends only on $D_p$. Indeed, for fixed unit quaternions, left and right multiplications and conjugation are orthogonal, and $b\mapsto b^{-1}=\bar b$ is linear.
+
+Let $G=G_R$ be the graph whose vertices are the interior B- and C-links of depth $\ge0$, with one edge for each plaquette $p\subset\mathsf B$, joining $B_p$ and $C_p$. Two distinct plaquettes share at most one link, so $G$ is simple. It is bipartite and has maximal degree $6$. It is a subgraph of the infinite graph $\mathbb G$ obtained in the same way from all of $\Z^4$, which is $6$-regular.
+
+Each edge $p$ carries the \emph{label} $D_p$. Each oriented edge (\emph{arc}) $e$ carries $O_e=O_p$ if it goes from $B_p$ to $C_p$, and $O_e=O_p^{\mathsf T}$ otherwise. A D-link is the label of exactly six edges, that is, twelve arcs. Changing $D_y$ changes $O_e$ only on the twelve arcs labelled $y$. The density of $\nu$ is
+\[
+e^{-\beta|\{p\subset\mathsf B\}|}\exp\Big(\beta\sum_{p}\langle b_p,O_pc_p\rangle\Big).
+\]
+Every plaquette contains exactly one D-link, so there are no direct D--D interactions. The D-marginal of $\nu$ has density with respect to Haar measure proportional to
+\[
+Z_{BC}(D)=\int\exp\Big(\beta\sum_p\langle b_p,O_p(D_p)c_p\rangle\Big)\prod_{v\in G}du_v.
+\]
+
+\subsection{Haar moments and slot weights}
+Let $j_{1,k}$ be the positive zeros of the Bessel function $J_1$ and $p_k=8/j_{1,k}^2$.
+
+\begin{lemma}\label{lem:slots}
+For all $r\ge0$, $a_r:=2^r/(r+1)!=r!\,e_r(p_1,p_2,\dots)$, where $e_r$ is the elementary symmetric function. Moreover $\sum_kp_k=1$ and $\sum_kp_k^2=1/3$. If $G$ is Gaussian $N(0,\frac14I_4)$ in $\R^4$ and $P$ is a homogeneous polynomial of degree $2r$, then $\int_{S^3}P\,d\mathrm{Haar}=a_r\,\E[P(G)]$.
+\end{lemma}
+\begin{proof}
+$|G|^2=\frac14\chi^2_4$ is independent of $G/|G|$, which is Haar distributed, and $\E|G|^{2r}=(r+1)!/2^r$. This proves the last claim.
+
+By the Hadamard product $J_1(y)=\frac y2\prod_k(1-y^2/j_{1,k}^2)$ \cite[10.21.15]{DLMF}, applied at imaginary argument,
+\[
+\sum_{r\ge0}\frac{(2x)^r}{r!(r+1)!}=\frac{2}{y}I_1(y)\Big|_{y^2=8x}=\prod_k(1+p_kx).
+\]
+Comparing coefficients gives $e_r(p)=2^r/(r!(r+1)!)$, so $r!e_r=a_r$. Finally $e_1=1$ and $e_1^2-2e_2=1/3$.
+\end{proof}
+
+Note that $r!\,e_r(p)$ is the sum, over injective assignments of $r$ distinguishable positions to \emph{slots} $k\in\{1,2,\dots\}$, of the product of the weights $p_k$.
+
+\subsection{The representation}
+A \emph{slot} is a pair $s=(v,k)$ with $v\in G$ and $k\ge1$; its weight is $p_{s}=p_k$. A \emph{loop} $\gamma$ is a cyclic sequence $(s_0,\dots,s_{m-1})$ of $m\ge2$ pairwise distinct slots, modulo rotation, whose vertices $v(s_0),\dots,v(s_{m-1}),v(s_0)$ form a closed walk in $G$. Orientation is kept. Write $|\gamma|=m$, $\mathrm{supp}\,\gamma$ for its set of slots, $O_\gamma$ for the product of the $O_e$ along the walk, and
+\[
+w_\gamma=\frac{t^{m}}{2}\tr(O_\gamma)\prod_{s\in\gamma}p_s,\qquad t=\beta/4 .
+\]
+
+\begin{proposition}\label{prop:loopgas}
+For $0\le\beta<2/3$ and all $D$,
+\[
+Z_{BC}(D)=\sum_{\Gamma}\prod_{\gamma\in\Gamma}w_\gamma ,
+\]
+the sum running over all finite families $\Gamma$ of loops with pairwise disjoint supports (including $\Gamma=\emptyset$). The sum converges absolutely.
+\end{proposition}
+\begin{proof}
+\emph{Gaussian identity.} Let $x=(x_v)$ be formal variables and $G_v$ independent $N(0,\frac14I_4)$. Let $A_O$ be the symmetric block matrix with blocks $O_e$ on arcs. As formal power series in $\beta$ with polynomial coefficients in $\sqrt{x}$,
+\[
+\E\exp\Big(\beta\sum_p\sqrt{x_{B_p}x_{C_p}}\langle G_{B_p},O_pG_{C_p}\rangle\Big)=\det\big(I-tX^{1/2}A_OX^{1/2}\big)^{-1/2},\qquad X=\mathrm{diag}(x_vI_4).
+\]
+The factor $t=\beta/4$ comes from the covariance $\frac14 I$, and each edge is counted once in the action. By cyclicity of the trace, the logarithm of the right side is
+\[
+\sum_{m\ge1}\frac{t^m}{2m}\sum_{v_0\to v_1\to\cdots\to v_m=v_0}\tr(O_{v_0v_1}\cdots O_{v_{m-1}v_0})\prod_{a=0}^{m-1}x_{v_a},
+\]
+summed over rooted closed walks.
+
+\emph{From Gaussian to Haar.} Let $\mathcal L$ be the linear map $\prod_vx_v^{r_v}\mapsto\prod_va_{r_v}$. Expand $\exp(\beta\sum\langle b,Oc\rangle)$ and integrate term by term. By Lemma~\ref{lem:slots}, applied at each vertex to the bihomogeneous parts, the coefficient of $\beta^n$ in $Z_{BC}(D)$ is $\mathcal L$ applied to the coefficient of $\beta^n$ on the Gaussian side. Odd moments vanish on both sides.
+
+\emph{Slots.} Apply $\mathcal L$ to $\exp$ of the walk sum, expanded as $\sum_k\frac1{k!}\sum_{(W_1,\dots,W_k)}$ over ordered lists of rooted closed walks. Write each $a_{r_v}$ as a sum over injective slot assignments to the $r_v$ occurrences of $v$ in the list; injectivity holds across all walks of the list. A slot-labelled rooted walk of length $m$ has exactly $m$ distinct rotations, since its slots are distinct, and all have the same weight. Summing over rotations turns $t^m/(2m)$ into $t^m/2$. A list of $k$ slot-disjoint loops determines a family of $k$ distinct loops, each obtained from $k!$ orderings, so $1/k!$ cancels. This proves the identity coefficientwise in $\beta$.
+
+\emph{Convergence.} Relaxing injectivity and using $\sum_kp_k=1$, $|\tr O|\le4$ and degree $\le6$,
+\[
+\sum_\gamma|w_\gamma|\le\sum_{v}\sum_{m\ge2}\frac{4\,t^m6^m}{2m}=2|G|\sum_m\frac{(6t)^m}{m}=-2|G|\log(1-6t)=:W.
+\]
+The absolute sum over families is $\le e^{W}<\infty$ for $6t<1$. So the right side is a convergent power series in $\beta$ on $|\beta|<2/3$, equal coefficientwise to the entire function on the left.
+\end{proof}
+
+\begin{example}
+For one edge ($G$ = two vertices), $Z_{BC}=\E_{\mathrm{Haar}}e^{\beta u_0}=2I_1(\beta)/\beta$. On the Gaussian side, $\det^{-1/2}=(1-t^2x_1x_2)^{-2}=\sum(k+1)t^{2k}(x_1x_2)^k$, and $\mathcal L$ gives $\sum_k(k+1)t^{2k}a_k^2=\sum_k(\beta/2)^{2k}/(k!(k+1)!)=2I_1(\beta)/\beta$. This fixes $t=\beta/4$ independently. It is checked to order $\beta^{24}$ in \texttt{geometry.py}.
+\end{example}
+
+\subsection{Cores and the basic positivity}
+Label each arc $e$ of $\mathbb G$ by a free generator $g_e$ with $g_{\bar e}=g_e^{-1}$, where $\bar e$ is the reverse arc. The \emph{word} of a closed walk is the product of its arc generators. Its \emph{core} $\core(\gamma)$ is the cyclically reduced word, a cyclic sequence of arcs forming a cyclically non-backtracking closed walk of length $\ell(\gamma)\le m$. Equivalently, it is obtained by deleting backtracks $e\bar e$, also cyclically. For a label $y$ let $n_y(\gamma)$ be the number of arcs of the core labelled $y$. Then $\sum_yn_y=\ell$.
+
+\begin{lemma}\label{lem:activity}
+\begin{enumerate}[label=(\alph*)]
+\item $\tr O_\gamma=\tr O_{\core(\gamma)}$. If the core is empty, $O_\gamma=I$ and $w_\gamma=2t^m\prod p_s>0$, independently of $D$.
+\item Always $|w_\gamma|\le\bar w_\gamma:=2t^m\prod_{s\in\gamma}p_s$.
+\item Let $D,D'$ differ only at the label $y$. Then $|w_\gamma(D')-w_\gamma(D)|\le2n_y(\gamma)\bar w_\gamma$. If $D$ is changed independently at two labels $x\ne y$, the mixed difference satisfies $|\Delta_x\Delta_yw_\gamma|\le4n_x(\gamma)n_y(\gamma)\bar w_\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$O_{\bar e}=O_e^{-1}$, so deleting backtracks does not change the product up to conjugation. Also $|\tr M|\le4\|M\|$. Telescoping a product of orthogonal matrices over the $n_y$ core occurrences, with $\|O-O'\|\le2$, gives $\|\Delta_yO_{\core}\|\le2n_y$. Doing this twice gives $\|\Delta_x\Delta_yO_{\core}\|\le4n_xn_y$. Multiply by $\frac{t^m}2\prod p\cdot4$.
+\end{proof}
+
+\subsection{Truncation}\label{sec:trunc}
+For $N,M\ge1$ let $Z_{N,M}(S)$ be the sum of Proposition~\ref{prop:loopgas} restricted to loops of length $\le M$ using only slots $(v,k)$ with $k\le N$, and with supports in a set $S$ of such slots. Weights are not renormalized. All later estimates are proved for these finite gases, with constants independent of $N,M$ and of the box.
+
+\begin{lemma}\label{lem:trunc}
+Let $\delta_N=\sum_{k>N}p_k$, $a=6t<1$, and $W$ as above. Put
+\[
+W_{\rm bad}=2|G|\Big(\delta_N\frac{a}{1-a}+\frac{a^{M+1}}{(M+1)(1-a)}\Big).
+\]
+Then $|Z_{BC}-Z_{N,M}|\le e^WW_{\rm bad}\to0$, uniformly in $D$ and in the interpolation parameters of Section~\ref{sec:cavity}.
+\end{lemma}
+\begin{proof}
+A family omitted by the truncation contains an omitted loop: one using some slot $k>N$ (union bound over the $m$ positions) or of length $>M$. Mark that loop and drop the disjointness constraint for the rest.
+\end{proof}
+
+%======================================================================
+\section{Cavity analysis}\label{sec:cavity}
+%======================================================================
+
+In this section we work with a finite gas: a finite set $\mathcal S$ of slots (with vertices in $G$ and types $k$), a finite set $\mathcal L$ of loops on $\mathcal S$, and real activities $w_\gamma$. For $S\subset\mathcal S$,
+\[
+Z(S)=\sum_{\Gamma\subset\mathcal L,\ \text{disjoint},\ \mathrm{supp}\subset S}\ \prod_{\gamma\in\Gamma}w_\gamma ,\qquad R_s(S)=\frac{Z(S\setminus\{s\})}{Z(S)} .
+\]
+
+\paragraph{Admissible activities.} Fix a finite set $Y$ of labels and parameters $\theta\in[0,1]^Y$. Activities are \emph{admissible} if:
+\begin{enumerate}[label=(H\arabic*)]
+\item for empty-core loops, $w_\gamma=2t^{|\gamma|}\prod p_s>0$ is independent of $\theta$;
+\item for all loops, $|w_\gamma|\le\bar w_\gamma$;
+\item $w_\gamma$ is affine in each $\theta_y$, with $|\partial_{\theta_y}w_\gamma|\le2n_y\bar w_\gamma$ and $|\partial_{\theta_x}\partial_{\theta_y}w_\gamma|\le4n_xn_y\bar w_\gamma$.
+\end{enumerate}
+By Lemma~\ref{lem:activity}, the bilinear interpolation between the four configurations obtained by changing $D_x$ and $D_y$ is admissible with $Y=\{x,y\}$.
+
+\subsection{Positivity}
+Fix $K>0$ and define $H=\sum_kp_ke^{Kp_k}$ and $G_2=\sum_kp_k^2e^{2Kp_k}$.
+
+\begin{lemma}\label{lem:positivity}
+Assume, for every slot $s$,
+\begin{equation}\tag{P}\label{eq:P}
+\sum_{\gamma\ni s,\ \core\gamma\ne\emptyset}\bar w_\gamma\prod_{u\in\gamma\setminus s}e^{Kp_u}\le1-e^{-Kp_s}.
+\end{equation}
+Then for admissible activities and all $S\ni s$: $Z(S)>0$ and $0<R_s(S)\le e^{Kp_s}$. Moreover
+\begin{equation}\label{eq:cavity}
+R_s(S)^{-1}=1+\sum_{\gamma\ni s,\,\mathrm{supp}\subset S}w_\gamma\prod_{j=1}^{m-1}R_{u_j}(S_j),\qquad S_j=S\setminus\{s,u_1,\dots,u_{j-1}\},
+\end{equation}
+where $u_1,\dots,u_{m-1}$ are the other slots of $\gamma$ in a fixed order.
+\end{lemma}
+\begin{proof}
+Splitting families according to whether they use $s$ gives $Z(S)=Z(S\setminus s)+\sum_{\gamma\ni s}w_\gamma Z(S\setminus\mathrm{supp}\gamma)$. Dividing by $Z(S\setminus s)$ and telescoping the ratio $Z(S\setminus\mathrm{supp}\gamma)/Z(S\setminus s)$ yields \eqref{eq:cavity}, once positivity is known for smaller sets.
+
+Induct on $|S|$, starting from $Z(\emptyset)=1$. In \eqref{eq:cavity}, the empty-core terms are $\ge0$ by (H1) and the induction hypothesis. The other terms are bounded below by $-\bar w_\gamma\prod e^{Kp_u}$ by (H2). By \eqref{eq:P}, $R_s^{-1}\ge e^{-Kp_s}>0$.
+\end{proof}
+
+\subsection{Derivatives}
+\begin{lemma}\label{lem:derivatives}
+Under \eqref{eq:P}, for admissible activities, labels $x,y$ and all $S$:
+\begin{align}
+\partial_{\theta_y}\log Z(S)&=\sum_{\gamma}\partial_{\theta_y}w_\gamma\prod_{j\in\gamma}R_j(S'_j),\label{eq:dlogZ}\\
+-\partial_{\theta_y}\log R_s(S)&=R_s(S)\sum_{\gamma\ni s}\Big[\partial_{\theta_y}w_\gamma+w_\gamma\sum_{j=1}^{m-1}\partial_{\theta_y}\log R_{u_j}(S_j)\Big]\prod_{j=1}^{m-1}R_{u_j}(S_j),\label{eq:dlogR}
+\end{align}
+where in \eqref{eq:dlogZ} the product runs over all $m$ slots of $\gamma$ with nested sets $S'_j$. Differentiating \eqref{eq:dlogZ} in $\theta_x$ gives
+\begin{equation}\label{eq:mixed}
+\partial_{\theta_x}\partial_{\theta_y}\log Z=\sum_\gamma\partial_x\partial_yw_\gamma\prod R+\sum_\gamma\partial_xw_\gamma\prod R\sum_{j\in\gamma}\partial_y\log R_j(S'_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\partial Z(S)=\sum_\gamma\partial w_\gamma\,Z(S\setminus\mathrm{supp}\,\gamma)$, and $Z(S\setminus\mathrm{supp}\,\gamma)/Z(S)$ telescopes into a product of $m$ ratios $R$. For \eqref{eq:dlogR}, differentiate \eqref{eq:cavity}. For \eqref{eq:mixed}, use the symmetry of mixed derivatives to put the $x$-derivative on the activity.
+\end{proof}
+
+\subsection{Walk sums}
+For the infinite graph $\mathbb G$, a vertex $v$, a label $x$ and $z,r>0$ define:
+\begin{itemize}[leftmargin=*]
+\item $A_m(v)$: number of closed walks of length $m$ from $v$;
+\item $T_m$: number of closed walks of length $m$ from the root of the $6$-regular tree;
+\item $N_\ell(x)$: number of cyclically non-backtracking closed walks of length $\ell$ whose first arc is labelled $x$.
+\end{itemize}
+Put $A_m=\sup_vA_m(v)$ and $N_\ell=\sup_xN_\ell(x)$. For the box graph $G\subset\mathbb G$ the corresponding counts are smaller, because closed walks of $G$ are closed walks of $\mathbb G$ with the same core. Let $\kappa>0$, $s_\kappa=2\kappa$, let $\hat H\ge H$, and put
+\[
+z=t\hat He^{s_\kappa}.
+\]
+Define, whenever the series converge,
+\begin{gather*}
+\bad=\frac2{\hat H}\sum_m(A_m-T_m)z^m,\qquad \mathsf B=\frac2{\hat H}\sum_m m(A_m-T_m)z^m,\qquad \mathsf J=\frac2{\hat H}\sum_m(m-1)A_mz^m,\\
+\mathsf C=2\sum_{\ell}\ell N_\ell r^\ell,\qquad \Ffull=2\sum_m z^m\!\!\sum_{\substack{W\text{ closed, length }m\\\text{any root}}}\!\! n_x(\core W)\quad(\sup_x),
+\end{gather*}
+where $r$ is related to $z$ by $z=r/(1+5r^2)$, $0<r<1/\sqrt5$. Section~\ref{sec:walks} shows that $\Ffull\le h(r)\,\mathsf C$ with $h=(1+5r^2)/(1-5r^2)$, and evaluates all of these quantities in closed form.
+
+\emph{Distances.} Along a closed walk of length $m$ in $\mathbb G$, any two vertices are joined by a sub-walk of length $\le m/2$. Base points of adjacent vertices differ by at most $1$ in $\ell^\infty$, and a label is at distance $\le1$ from the vertices of its edge (Lemma~\ref{lem:colour}(c)). So all slots and labels of a loop of length $m\ge2$ are within distance $m/2+2\le2m$ of each other, and $e^{\kappa\dist}\le e^{s_\kappa m}$.
+
+\begin{proposition}[Positivity condition]\label{prop:Pcheck}
+If $\bad\le(1-e^{-Kp_{\max}})/p_{\max}$, then \eqref{eq:P} holds for every truncated gas on every box graph.
+\end{proposition}
+\begin{proof}
+Rotate a loop through $s$ so that $s$ comes first. Loops through $s=(v,k)$ then correspond to rooted closed walks from $v$, with slots assigned to the other $m-1$ positions. Relax injectivity and bound $\sum_{\text{slots at a vertex}}p\,e^{Kp}\le H\le\hat H$. The left side of \eqref{eq:P} is
+\[
+\le p_s\sum_m2t^m\hat H^{m-1}\#\{\text{closed walks from }v\text{ with non-empty core}\}\le p_s\,\bad .
+\]
+Closed walks with empty core are exactly those that lift to closed walks of the universal cover, the $6$-regular tree. In $\mathbb G$ there are $T_m$ of them. In a subgraph there are fewer walks with non-empty core. Finally, $(1-e^{-y})/y$ is decreasing, so $(1-e^{-Kp_s})/p_s\ge(1-e^{-Kp_{\max}})/p_{\max}$.
+\end{proof}
+
+\begin{proposition}[Weighted response]\label{prop:response}
+Assume \eqref{eq:P} and $\lambda:=\hat G_2\mathsf J/\hat H<1$, where $\hat G_2\ge G_2$. For a slot $s=(v,k)$ and a label $y$, let $M_s(y)$ be the supremum of $|\partial_{\theta_y}\log R_s(S)|$ over all sets $S\ni s$ and all admissible activities. Then
+\[
+\mathcal R_s:=\sum_ye^{\kappa\dist(v,y)}M_s(y)\le p_ke^{Kp_k}\,d^\ast,\qquad d^\ast=\frac{2\mathsf B}{1-\lambda}.
+\]
+\end{proposition}
+\begin{proof}
+Let $M^{(n)}_s(y)$ be the same supremum over $|S|\le n$; then $M^{(1)}=0$. In \eqref{eq:dlogR} use $R\le e^{Kp}$, (H2), (H3) and the bound $M^{(n-1)}$ on the smaller sets $S_j$. Multiply by $e^{\kappa\dist(v,y)}\le e^{\kappa\dist(v,u_j)}e^{\kappa\dist(u_j,y)}$ and sum over $y$. Since $\sum_yn_y\le\ell\le m$,
+\[
+\mathcal R^{(n)}_s\le e^{Kp_k}\sum_{\gamma\ni s}e^{s_\kappa m}\bar w_\gamma\prod_{u\ne s}e^{Kp_u}\Big[2m\,\mathbf 1_{\core\ne\emptyset}+\sum_{j}\mathcal R^{(n-1)}_{u_j}\Big].
+\]
+Write $\bar w_\gamma=2t^mp_k\prod_{u\ne s}p_u$ and root the loop at $s$. Let $\mathcal W^{(n)}=\sup_u\sum_{k'}p_{k'}e^{Kp_{k'}}\mathcal R^{(n)}_{(u,k')}$. Relaxing injectivity, the $m-1$ free positions contribute $\hat H^{m-1}$; with one position marked they contribute $(m-1)\hat H^{m-2}\mathcal W^{(n-1)}$. Hence
+\[
+\frac{\mathcal R^{(n)}_s}{p_ke^{Kp_k}}\le\sum_m2t^me^{s_\kappa m}\Big[\hat H^{m-1}2m(A_m-T_m)+(m-1)\hat H^{m-2}A_m\mathcal W^{(n-1)}\Big]=2\mathsf B+\frac{\mathsf J}{\hat H}\mathcal W^{(n-1)}.
+\]
+All monomials have $m\ge2$, so replacing $H$ by $\hat H\ge H$ in $\hat H^{m-1}$ and $\hat H^{m-2}$ only increases them. This is why $1/\hat H$ appears ``removed term by term''. Multiplying by $p_k^2e^{2Kp_k}$ and summing over $k$ gives $\mathcal W^{(n)}\le\hat G_2(2\mathsf B+\frac{\mathsf J}{\hat H}\mathcal W^{(n-1)})$. By induction, $\mathcal W^{(n)}\le2\hat G_2\mathsf B/(1-\lambda)$ and $\mathcal R^{(n)}_s/(p_ke^{Kp_k})\le2\mathsf B+\frac{\mathsf J}{\hat H}\cdot\frac{2\hat G_2\mathsf B}{1-\lambda}=d^\ast$. Let $n\to\infty$.
+\end{proof}
+
+\begin{theorem}[Marginal row bound]\label{thm:row}
+Under the assumptions of Proposition~\ref{prop:response}, for every label $x$ of the box graph,
+\[
+\sum_{y\ne x}e^{\kappa\dist(x,y)}\,\frac14\sup\big|\Delta_x\Delta_y\log Z_{BC}\big|\le Q:=\mathsf C+\Ffull\,\frac{\hat G_2}{\hat H}\,\frac{\mathsf B}{1-\lambda},
+\]
+where $\Delta_x\Delta_y$ is the mixed second difference over arbitrary values of $D_x,D_y$, and the supremum is over all D-configurations.
+\end{theorem}
+\begin{proof}
+First take a truncated gas. Write $\Delta_x\Delta_y\log Z=\int_{[0,1]^2}\partial_{\theta_x}\partial_{\theta_y}\log Z\,d\theta$ along the bilinear interpolation, which is admissible. Then use \eqref{eq:mixed}.
+
+\emph{Direct term.} By (H3) and $R\le e^{Kp}$,
+\[
+\frac14\sum_ye^{\kappa\dist}|\cdot|\le\sum_{\gamma:\,n_x\ge1}n_x\Big(\sum_yn_y\Big)\bar w_\gamma e^{s_\kappa m}\prod_{u\in\gamma}e^{Kp_u}.
+\]
+A loop modulo rotation corresponds to $m$ rooted walks with slot labels. Relaxing injectivity, the slot sum is $\le\hat H^m$. So this is $\le\sum_{W}\frac{2z^m}{m}n_x(\core W)\,\ell(\core W)$ over closed walks $W$ with any root. By Lemma~\ref{lem:core} below with $\phi=n_x\ell$, this equals $2\sum_\ell r^\ell\sum_{W'}n_x(W')$, the sum over rooted cyclically non-backtracking closed walks $W'$ of length $\ell$. Rotating a marked $x$-arc to the first position shows $\sum_{W'}n_x(W')=\ell N_\ell(x)$. The direct term is therefore $\le\mathsf C$.
+
+\emph{Indirect term.} Use (H3) for $\partial_xw_\gamma$, $R\le e^{Kp}$, and Proposition~\ref{prop:response} for $\sum_ye^{\kappa\dist(u_j,y)}|\partial_y\log R_j|\le\mathcal R_{u_j}$. The weight $e^{\kappa\dist(x,u_j)}\le e^{s_\kappa m}$ is absorbed. A pair (loop, marked slot $j$) is a rooted walk. Summing $p e^{Kp}\mathcal R$ over the types at the marked position gives $\le\mathcal W\le2\hat G_2\mathsf B/(1-\lambda)$, and the remaining $m-1$ positions give $\hat H^{m-1}$. Hence
+\[
+\frac14\sum_ye^{\kappa\dist}|\cdot|\le\frac14\sum_{W\ \text{rooted}}2n_x(\core W)\cdot2t^me^{s_\kappa m}\hat H^{m-1}\mathcal W=\frac{\mathcal W}{\hat H}\sum_Wn_x z^m=\frac{\mathcal W}{\hat H}\cdot\frac{\Ffull}{2}.
+\]
+This is $\le\Ffull\frac{\hat G_2}{\hat H}\frac{\mathsf B}{1-\lambda}$.
+
+\emph{Limit.} The bounds do not depend on $N,M$ or the box. By Lemma~\ref{lem:positivity}, $Z_{N,M}\ge e^{-K\sum_Sp}\ge e^{-K|G|}$, and by Lemma~\ref{lem:trunc} the same holds for $Z_{BC}$. Hence $|\log Z_{BC}-\log Z_{N,M}|\le e^{K|G|+W}W_{\rm bad}\to0$ uniformly. Every mixed difference converges, the label set is finite, and the inequality passes to the limit. No derivative of the limit is used.
+\end{proof}
+
+\begin{corollary}\label{cor:QD}
+Let $\nu_x(\cdot\mid D_{-x})$ be the conditional law of $D_x$ under the D-marginal of $\nu$, and $c_{xy}=\sup\TV(\nu_x(\cdot\mid D),\nu_x(\cdot\mid D'))$ over $D,D'$ differing only at $y$. Then $\sum_ye^{\kappa\dist(x,y)}c_{xy}\le Q$.
+\end{corollary}
+\begin{proof}
+The density of $\nu_x$ is $\propto Z_{BC}(D)$ as a function of $D_x$. Changing $D_y$ multiplies it by $e^{\Delta_y\log Z_{BC}}$, whose oscillation in $D_x$ is $\le\sup|\Delta_x\Delta_y\log Z_{BC}|$. Apply Lemma~\ref{lem:tv}.
+\end{proof}
+
+%======================================================================
+\section{Walk generating functions}\label{sec:walks}
+%======================================================================
+
+\subsection{The core identity}
+\begin{lemma}\label{lem:core}
+Let $\phi\ge0$ be a function of cyclic arc sequences that is invariant under rotation and supported on cores containing a fixed label. Then, for $0<z<1/6$ and $r=r(z)$,
+\[
+\sum_m\frac{z^m}{m}\sum_{W\in\mathcal W_m}\phi(\core W)=\sum_\ell\frac{r^\ell}{\ell}\sum_{W'\in\mathcal C_\ell}\phi(W'),\]
+\[
+\sum_m z^m\sum_{W\in\mathcal W_m}\phi(\core W)=h(r)\sum_\ell r^\ell\sum_{W'\in\mathcal C_\ell}\phi(W'),
+\]
+where $\mathcal W_m$ are the closed walks of length $m$ in $\mathbb G$ (any root) with non-empty core, and $\mathcal C_\ell$ the rooted cyclically non-backtracking closed walks of length $\ell$.
+\end{lemma}
+\begin{proof}
+\emph{Finite graphs.} Let $G'$ be a finite simple $6$-regular graph with arc set $\mathcal A$. Let $\mathbb F$ be the group generated by $g_e$, $e\in\mathcal A$, with $g_{\bar e}=g_e^{-1}$, and work over $\mathcal R=\Z[\mathbb F][[r]]$. For a matrix $M$ over $\mathcal R$ let $\tr M$ be its trace in $\mathcal R^\natural=\mathcal R/[\mathcal R,\mathcal R]$, i.e.\ formal series over conjugacy classes. Then $\tr(UV)=\tr(VU)$. For $U,V\in I+r\,\mathrm{Mat}(\mathcal R)$, differentiating in $r$ shows $\tr\log(UV)=\tr\log U+\tr\log V$ and $\tr\log(I-PQ)=\tr\log(I-QP)$.
+
+Define
+\begin{itemize}
+\item $X_{e,v}=\mathbf 1_{\mathrm{head}(e)=v}$;
+\item $Y_{v,e}=g_e\mathbf 1_{\mathrm{tail}(e)=v}$;
+\item $J_{e,f}=g_f\mathbf 1_{f=\bar e}$.
+\end{itemize}
+Then $YX=A$ (weighted adjacency), $XY-J=B$ (weighted non-backtracking matrix), $J^2=I$, $YJX=6I$ and $\tr J=0$. Hence
+\[
+I-rB=(I+rJ)\big[I-r(I+rJ)^{-1}XY\big],\qquad I-rY(I+rJ)^{-1}X=\frac{I-rA+5r^2I}{1-r^2},
+\]
+using $(I+rJ)^{-1}=(I-rJ)/(1-r^2)$. Since $I-rA+5r^2I=(1+5r^2)(I-zA)$,
+\[
+\tr\log(I-rB)=\tr\log(I+rJ)+\tr\log(I-zA)+|V(G')|\log\frac{1+5r^2}{1-r^2}.
+\]
+$\tr\log(I+rJ)$ involves only even powers of $J$ (equal to $I$) and $\tr J=0$, so it is supported on the trivial class. In every non-trivial class $c$, therefore,
+\[
+\sum_m\frac{z^m}m[\tr A^m]_c=\sum_\ell\frac{r^\ell}\ell[\tr B^\ell]_c .
+\]
+Here $[\tr A^m]_c$ counts rooted closed walks whose word lies in $c$, i.e.\ whose core is the cyclic sequence $c$, and $[\tr B^\ell]_c$ counts the rooted cyclically non-backtracking closed walks in $c$.
+
+\emph{Transfer to $\mathbb G$.} Fix $m$ and a core $c$ in $\mathbb G$. All closed walks of length $\le m$ with core $c$ stay within $\ell^\infty$-distance $m$ of $c$. Let $G'$ be the quotient of $\mathbb G$ by $(2N\Z)^4$ with $2N>4m+4$, a finite simple $6$-regular graph and a covering of $\mathbb G$. The covering map restricted to this neighbourhood is injective and maps walks with core $c$ bijectively to walks with core $\pi(c)$. So the $z^m$-coefficients agree, and the first identity holds class by class in $\mathbb G$. Multiply by $\phi(c)$ and sum; all terms are non-negative.
+
+\emph{Second identity.} Apply $z\,d/dz$ and use $z\,dr/dz=r\,h(r)$.
+\end{proof}
+
+With $\phi=n_x$, the second identity and the rotation argument give $\Ffull=h\,\mathsf C$ exactly.
+
+\subsection{Ihara--Bass and closed forms}
+Let $H_m$ be the matrix counting non-backtracking walks of length $m$ (no cyclic condition). Then $H_0=I$, $H_1=A$, $H_2=A^2-6I$ and $H_m=AH_{m-1}-5H_{m-2}$ for $m\ge3$, and
+\[
+\sum_mH_mr^m=(1-r^2)(I-rA+5r^2I)^{-1}
+\]
+\cite{Iha66,Bas92}. With $f=(1+5r^2)/(1-r^2)$ this gives $\sum_mA_m(v)z^m=f(r)(1+S(r))$ with $S=\sum_{m\ge1}(H_m)_{vv}r^m$. On the tree $(H_m)_{vv}=0$ for $m\ge1$, so $\sum T_mz^m=f$ \cite{Kes59}, and the tree subtraction is \emph{exact}:
+\[
+\sum_m(A_m-T_m)z^m=f\,S.
+\]
+Put $S_1=rS'$, $f_p=rf'=12r^2/(1-r^2)^2$ and use $z\,d/dz=h\,r\,d/dr$. Then
+\begin{align*}
+\bad&=\frac{2fS}{\hat H},\qquad \mathsf B=\frac{2h(f_pS+fS_1)}{\hat H},\\
+\mathsf J&=\frac{2\big[hf_p(1+S)+f(hS_1-S)-(f-1)\big]}{\hat H},\qquad \Ffull=h\,\mathsf C .
+\end{align*}
+All four are power series in $r$ with non-negative coefficients that are non-decreasing in each $(H_m)_{vv}$. For $\mathsf J$, $hf_p-(f-1)$ has coefficients $12k-6>0$ at $r^{2k}$ ($k\ge1$), and $hS_1-S=\sum_m(mh-1)(H_m)_{vv}r^m$ with $h\ge1$ coefficientwise. So replacing $r$ by an upper bound, and each $(H_m)_{vv}$ and $N_\ell$ by upper bounds, produces upper bounds.
+
+\subsection{Counts and tails}\label{sec:counts}
+The program \texttt{count28\_checked.cpp} computes $A_m$, $N_m$ and $P_{28}$ on the torus quotient of side $30$. For $m\le28$ these counts equal those of $\mathbb G$, because a closed walk of length $m$ moves its base point by at most $m/2<15$ in each coordinate. The program \texttt{count60\_torus16.cpp} computes the same quantities up to $m=60$ on the quotient of side $16$. Since the quotient map is a covering preserving labels and reversal, closed walks, non-backtracking closed walks and cyclically non-backtracking closed walks of $\mathbb G$ inject into those of the quotient. Its counts are therefore \emph{upper bounds}.
+
+For each of the $32$ vertex classes (16 parities $\times$ colours B, C) the diagonal moments $(A^k)_{vv}$ coincide (checked). $(H_m)_{vv}$ is computed from them by the recursion on each graph, never from maxima of separate quantities. The certificate uses exact values for $m\le28$ and quotient majorants for $30\le m\le60$, and checks that the latter dominate the former for $m\le28$.
+
+\emph{Tails.} Let $P_{60}=\max_e\sum_f(B^{30})_{ef}^2$ on the quotient. It dominates the same quantity on $\mathbb G$, because projection adds non-negative entries within fibres. Using $B^{\mathsf T}=\mathcal JB\mathcal J$ ($\mathcal J$ the reversal permutation) and Cauchy--Schwarz, $(B^{60})_{ef}\le P_{60}$. Row sums of $B$ are $5$, so $(B^{60+j})_{ef}\le5^jP_{60}$. A non-backtracking closed walk of length $m$ from $v$ is a pair of first and last arcs at $v$ together with a path in $B^{m-1}$, so $(H_m)_{vv}\le36\cdot5^{m-61}P_{60}$ for $m\ge62$. With $u=25r^2<1$ this gives the tails
+\[
+\sum_{m\ge62}(H_m)_{vv}r^m\le\frac{180P_{60}r^{62}}{1-u},\qquad \sum_{m\ge62}m(H_m)_{vv}r^m\le180P_{60}r^{62}\Big[\frac{62}{1-u}+\frac{2u}{(1-u)^2}\Big],
+\]
+\[
+2\sum_{\ell\ge62}\ell N_\ell r^\ell\le24P_{60}r^{60}\Big[\frac{60u}{1-u}+\frac{2u}{(1-u)^2}\Big].
+\]
+For the last bound, $N_\ell(x)=\sum_{e\text{ labelled }x}(B^\ell)_{ee}$ over $12$ arcs.
+
+\subsection{Slot moments}
+\begin{lemma}\label{lem:moments}
+Let $\sigma_n=\sum_kp_k^n$. With $e_n=2^n/(n!(n+1)!)$, Newton's identities
+\[\sigma_n=\sum_{j=1}^{n-1}(-1)^{j-1}e_j\sigma_{n-j}+(-1)^{n-1}ne_n\]
+give exact rationals; for instance $\sigma_1,\dots,\sigma_6=1,\frac13,\frac16,\frac4{45},\frac{13}{270},\frac{11}{420}$ and $\sigma_8=\frac{1133}{145800}$. Since $\sigma_8<(109/200)^8$, every $p_k\le p_{\max}:=109/200$. For $a\in\{1,2\}$ and $xp_{\max}<14-a$,
+\[
+\sum_kp_k^ae^{xp_k}\le\sum_{j=0}^{12-a}\frac{\sigma_{a+j}x^j}{j!}+\frac{\sigma_{12}p_{\max}x^{13-a}}{(13-a)!}\cdot\frac1{1-xp_{\max}/(14-a)} .
+\]
+\end{lemma}
+\begin{proof}
+Newton's identities hold for the absolutely summable sequence $(p_k)$ as a limit of finite truncations. For the bound, expand the exponential, use $\sigma_{12+d}\le\sigma_{12}p_{\max}^d$, and sum the resulting geometric series.
+\end{proof}
+
+We take $\hat H$ and $\hat G_2$ to be these bounds with $(a,x)=(1,K)$ and $(2,2K)$. The threshold uses $(1-e^{-y})/y\ge1-y/2+y^2/6-y^3/24$ at $y=Kp_{\max}$, valid because the alternating Taylor remainder has the right sign.
+
+%======================================================================
+\section{The rational certificate}\label{sec:certificate}
+%======================================================================
+
+The program \texttt{sc6246.py} uses only Python's \texttt{fractions} module. With $t=\bstar/4$, $K=5339/100000$, $\kappa=10^{-5}$ and the counts above, it carries out the following steps.
+\begin{enumerate}[label=(\roman*)]
+\item It computes $\hat H$, $\hat G_2$ and $z=t\hat H\,\overline{e^{2\kappa}}$, with $\overline{\exp}$ a rational upper bound (Taylor series plus a geometric tail).
+\item It finds a rational $r$ on the grid $10^{-7}$ with $r\ge z(1+5r^2)$ and $r\le0.2<5^{-1/2}$. The map $r\mapsto r/(1+5r^2)$ is increasing there, so $r$ is an upper bound for $r(z)$.
+\item It evaluates $\bad,\mathsf B,\mathsf J,\mathsf C,\Ffull,\lambda,Q$ from the closed forms and the tails.
+\item It asserts every inequality listed below.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+quantity & certified value & requirement\\
+\midrule
+$\hat H$, $\hat G_2$ & $1.018036$, $0.351647$ & --\\
+$6z$ & $0.953817$ & $<1$\\
+$r$ & $0.1866652$ & $25r^2<1$\\
+$\bad$ & $0.05260970$ & $<0.05262072$ (threshold) \\
+$\lambda=\hat G_2\mathsf J/\hat H$ & $0.494735$ & $<1$\\
+$\mathsf B$ & $0.656538$ & --\\
+$\mathsf C$ & $0.606979$ & --\\
+$\Ffull$ & $0.863094$ & --\\
+$Q$ & $0.994363$ & $<Q_D:=999/1000$\\
+$q=6\bstar T$ & $0.9387738$ & $q\,\overline{e^\kappa}<1$\\
+$Q_DC_D+6\cdot\frac{22}7\bstar\,\overline{e^{\kappa}}^2$ & $99\,911.8$ & $<C_D$\\
+$q\,\overline{e^\kappa}(C_{BC}+2C_D)$ & $3\,942\,889.4$ & $<C_{BC}$\\
+$C_D/\overline{e^\kappa}$, $C_{BC}/\overline{e^\kappa}$ & & $>1$, $>2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\overline{e^\kappa}=1/(1-\kappa)\ge e^\kappa$ and $22/7>\pi$. Decimals are informative only; all comparisons are exact.
+
+\begin{lemma}[Monotonicity in $\beta$]\label{lem:mono}
+If the assertions hold at $\bstar$, then the hypotheses of Lemma~\ref{lem:positivity}, Proposition~\ref{prop:response}, Theorem~\ref{thm:row} and the supersolution inequalities of Section~\ref{sec:proof} hold for every $0\le\beta\le\bstar$, with the same $K,\kappa,C_D,C_{BC}$ and $Q_D$.
+\end{lemma}
+\begin{proof}
+$z$ is increasing in $\beta$ and $r(z)$ is increasing. All of $\bad,\mathsf B,\mathsf J,\mathsf C,\Ffull$ are series with non-negative coefficients in $r$. The threshold does not depend on $\beta$. The quantities $q$ and $6\pi\beta$ are increasing in $\beta$. Proposition~\ref{prop:transport} covers all $|h|\le6\bstar$.
+\end{proof}
+
+%======================================================================
+\section{Proof of the local estimate}\label{sec:proof}
+%======================================================================
+
+Fix $\beta\in[0,\bstar]$, the torus, $\omega$, and write $q=6\beta T<1$.
+
+\paragraph{Step 1: B--C couplings at equal D.} Fix D. Compare $\mu_\omega(\cdot\mid D)$ and $\nu(\cdot\mid D)$ on the interior B- and C-links with chordal metrics. For a B- or C-link $\ell$ of depth $\ge1$, both conditional laws are $\rho_h$ with the same field
+\[
+h=\beta\sum_{p\ni\ell}(\text{unit vector built from the C- or B-link and D-link of }p),
+\]
+so $|h|\le6\beta$ (Lemma~\ref{lem:lip}). By Proposition~\ref{prop:transport} and Lemma~\ref{lem:lip}, $\nu$'s kernel has influence $c_{\ell\ell'}\le\beta T$ from each of its six B--C neighbours, with row sum $q<1$, and $b_\ell=0$. For depth-$0$ links take $b_\ell=2$ (the diameter) and $c_{\ell\cdot}=0$. By Proposition~\ref{prop:comparison} there is a coupling with errors $e^\ast$. Let $E_k=\sup\{e^\ast_\ell:\depth(\ell)\ge k\}$. Neighbours have depth $\ge\depth-1$, so $E_k\le qE_{k-1}$ for $k\ge1$ and $E_0\le2$. Hence
+\[
+\E|u_\ell-u'_\ell|\le2q^{\depth(\ell)-1}\qquad(\depth(\ell)\ge1).
+\]
+
+\paragraph{Step 2: the D-sources.} Let $x$ be a D-link of depth $d\ge2$. The conditional density of $D_x$ under the D-marginal of $\mu_\omega$ (resp.\ $\nu$) is $\propto\exp V_\omega(D_x)$ (resp.\ $\exp V(D_x)$), where $V_\omega=\log\int(\text{weight of }\mu_\omega)\,dBC$. The six plaquettes containing $D_x$ lie in $\mathsf B$. Along a unit-speed geodesic $D_x(\tau)$,
+\[
+\partial_\tau(V_\omega-V)=\beta\sum_{p\ni x}\big(\E_{\mu_\omega(\cdot\mid D)}-\E_{\nu(\cdot\mid D)}\big)\big[\langle\dot D_x,\Psi_p(B_p,C_p)\rangle\big]
+\]
+with $\Psi_p$ $1$-Lipschitz in $B_p$ and in $C_p$ separately. $B_p,C_p$ have depth $\ge d-1\ge1$. By Step 1 each plaquette contributes at most $\beta\cdot2\cdot2q^{d-2}$. A geodesic in $S^3$ has length $\le\pi$, so $\osc(V_\omega-V)\le24\pi\beta q^{d-2}$, and by Lemma~\ref{lem:tv} the two kernels differ in total variation by at most
+\[
+b_D(d)=6\pi\beta q^{d-2}.
+\]
+For depth $d\le1$ use $b_D=1$ and influence $0$.
+
+\paragraph{Step 3: coupling of the D-marginals.} Use Proposition~\ref{prop:comparison} with the discrete metric on the D-links. The influences come from Corollary~\ref{cor:QD}, which applies to $\nu$. Lemma~\ref{lem:mono} and the certificate give $\sum_yc_{xy}e^{\kappa\dist(x,y)}\le Q\le Q_D<1$. Let $a_D(x)=C_De^{-\kappa\depth(x)}$. Since $\depth(x)-\depth(y)\le\dist(x,y)$,
+\[
+\sum_yc_{xy}a_D(y)\le Q_D\,a_D(x).
+\]
+Also $b_D(d)\le6\pi\beta e^{2\kappa}(qe^\kappa)^{d-2}e^{-\kappa d}\le6\pi\beta e^{2\kappa}e^{-\kappa d}$ because $qe^\kappa<1$. The certificate gives $Q_DC_D+6\pi\beta e^{2\kappa}\le C_D$, so $a_D$ is a supersolution in the interior, and $a_D\ge C_De^{-\kappa}\ge1$ at depth $\le1$. Lemma~\ref{lem:maxprinciple} gives a coupling $\pi_D$ of the two D-marginals with
+\[
+\pi_D(D_x\ne D'_x)\le C_De^{-\kappa\depth(x)}.
+\]
+
+\paragraph{Step 4: B--C coupling given coupled D.} For each pair $(D,D')$, run the construction of Proposition~\ref{prop:comparison} for $\mu_\omega(\cdot\mid D)$ against $\nu(\cdot\mid D')$, with the measurable kernels chosen there. For finite $M$ the Ces\`aro couplings $\bar\pi_M^{D,D'}$ depend measurably on $(D,D')$. Then $\Pi_M=\int\pi_D(dD,dD')\,\bar\pi^{D,D'}_M$ is a coupling of $\mu_\omega$ and $\nu$.
+
+At a B- or C-link $\ell$ of depth $\ge1$ the two kernels have fields that differ only through the D-links of the six plaquettes of $\ell$. Their $W_1$-distance at equal B--C background is therefore $\le\beta T\sum_{p\ni\ell}|D_p-D'_p|\le2\beta T\sum_{p\ni\ell}\mathbf 1_{D_p\ne D'_p}$. Averaging the inequality of Proposition~\ref{prop:comparison} over $\pi_D$ (it is linear in $b$) and letting $M\to\infty$ along a subsequence, we get a coupling $\Pi$ whose B--C error vector satisfies
+\[
+e_\ell\le\beta T\sum_{\ell'}e_{\ell'}+2\beta T\sum_{p\ni\ell}C_De^{-\kappa\depth(D_p)}
+\]
+in the interior, and $e_\ell\le2$ at depth $0$. The D-marginal of $\Pi$ is still $\pi_D$. Let $a_{BC}(\ell)=C_{BC}e^{-\kappa\depth(\ell)}$. Neighbours have depth $\ge\depth(\ell)-1$, so the right side applied to $a_{BC}$ is $\le qe^\kappa(C_{BC}+2C_D)e^{-\kappa\depth(\ell)}\le a_{BC}(\ell)$ by the certificate. At depth $0$, $a_{BC}\ge2$. Lemma~\ref{lem:maxprinciple} (row sums $q<1$) gives $e_\ell\le C_{BC}e^{-\kappa\depth(\ell)}$.
+
+\paragraph{Step 5: the observable.} With $A=I$, Lemma~\ref{lem:lip} gives $|E_{p_0}-E'_{p_0}|\le|b-b'|+|c-c'|+2\cdot\mathbf 1_{D\ne D'}$ for the links of $p_0$, all of depth $\ge R-1$. Taking $\Pi$-expectations,
+\[
+|\E_{\mu_\omega}E_{p_0}-\E_\nu E_{p_0}|\le(2C_{BC}+2C_D)e^{-\kappa(R-1)}.
+\]
+This proves Proposition~\ref{prop:local}, and with it Theorem~\ref{thm:main}. \qed
+
+%======================================================================
+\section{Normalization, and thermal defect versus spectral gap}\label{sec:meaning}
+%======================================================================
+
+\paragraph{Normalization.} We use $\beta=4/g^2$ and the weight $e^{-\beta\sum(1-\frac12\tr U_p)}$ with probability Haar measure. Both tori in \eqref{eq:D} carry, counted with the factor $2$, the same numbers of sites ($16L^4$), links ($64L^4$) and plaquettes ($96L^4$). Hence $\Dret$ is unchanged if the action is shifted by a constant per plaquette, or if $Z$ is multiplied by a constant per link or per site. In particular the convention $e^{+\beta\sum\frac12\tr U_p}$ of \cite{BBL26,Raj26b} gives the same $\Dret$.
+
+Inside the proof, $\beta$ enters only through:
+\begin{itemize}
+\item the local field $|h|\le6\beta$, from $\frac12\tr=\langle\cdot,\cdot\rangle$ on $S^3$;
+\item $t=\beta/4$, cross-checked on a single edge in the Example of Section~\ref{sec:loopgas};
+\item the source $6\pi\beta$;
+\item the prefactor $96\beta$.
+\end{itemize}
+The certificate uses $t=6246/40000$ and $z_{\max}=(6\cdot0.6246)^2/4$, consistent with these.
+
+\paragraph{Transfer matrix.} For the Wilson action there is a positive self-adjoint transfer matrix $\mathbb T_s$ on the gauge-invariant Hilbert space of a spatial torus $s$ \cite{OS78,Lus77}. In temporal gauge, $Z_{s\times n}=\tr\,\mathbb T_s^n$. Let $\lambda_0\ge\lambda_1\ge\dots$ be its eigenvalues on the spatial torus $(2L)^3$, and
+\[
+E=\sum_{k\ge1}(\lambda_k/\lambda_0)^L,\qquad E_2=\sum_{k\ge1}(\lambda_k/\lambda_0)^{2L}.
+\]
+Then $e^{\Dret}=(1+E)^2/(1+E_2)$. Since $0\le E_2\le\min(E,E^2)$,
+\[
+\log(1+E)\le\Dret(\beta,L)\le2\log(1+E).
+\]
+So $\Dret$ measures the total relative Boltzmann weight of excited states at time extent $L$. This is a thermal quantity, not a spectral gap.
+
+\begin{proof}[Proof of Corollary~\ref{cor:gap}]
+$\mathbb T_n$ is a positive self-adjoint integral operator with continuous kernel on a compact space, restricted to the gauge-invariant subspace \cite{Lus77,OS78}. It is therefore trace class, with eigenvalues $\lambda_0\ge\lambda_1\ge\dots>0$. The torus $\Lambda(L,2L,2L,2L)$ is isometric to $\Lambda(2L,2L,2L,L)$ by permuting axes, so its partition function is $\tr\mathbb T_{2L}^{\,L}$. Similarly $Z_{(2L)^4}=\tr\mathbb T_{2L}^{\,2L}$, which gives the representation of $e^{\Dret}$ above.
+
+By Corollary~\ref{cor:uniform}, $0\le\Dret\le1$ for $L\ge2^{28}$, so $E\le e^{\Dret}-1\le2\Dret$. If $\lambda_1=\lambda_0$ then $E\ge1$, which is impossible; so $\lambda_0$ is simple. Moreover $(\lambda_1/\lambda_0)^L\le E$. Using \eqref{eq:main} and $\lfloor L/4\rfloor-1\ge L/4-2$,
+\[
+L\,\Delta_{2L}\ge-\log(2\Dret)\ge\kappa\Big(\frac L4-2\Big)-\log(2P)-4\log L .
+\]
+Divide by $L$. The function $g(L)=(\log(2P)+4\log L+2\kappa)/L$ is decreasing for $L\ge2^{28}$. The program \texttt{consequences.py} verifies exactly, using $\log2<0.6931472$ and $2P<2^{31}$, that $\kappa/4-g(2^{28})\ge2.13\times10^{-6}$.
+\end{proof}
+
+Several works propose finite-size criteria that turn a single small value of $\Dret$ (or of $E$) at one scale into a gap for all larger volumes and geometries \cite{BBL26}. We do not prove or use such an implication. Beyond Corollary~\ref{cor:gap} we make no claim about infinite-volume gaps, other geometries, or the continuum.
+
+%======================================================================
+\section{Relation to the literature}\label{sec:lit}
+%======================================================================
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Classical strong coupling.} Osterwalder and Seiler \cite{OS78} (see also \cite{Sei82}) proved a mass gap and confinement for lattice gauge theories at sufficiently small $\beta$ by cluster expansions, without explicit large ranges. Dobrushin's uniqueness method \cite{Dob70} and its comparison form \cite{RvH14} are the template of our Section~\ref{sec:proof}. The ratio recursion of Section~\ref{sec:cavity} is a standard tool for hard-core gases \cite{SS05,Wei06}. We use it for a gas of loops with some negative activities.
+\item \emph{Bhattacharjee et al.} \cite{BBL26} (preprint, version of 24 November 2026, not peer reviewed):
+  \begin{itemize}
+  \item they study the same quantity $\psi_T=\Dret(\cdot,T)$, with the same normalization ($\beta_W=4/g^2$);
+  \item they prove the coupling-derivative identity and a local-box comparison \cite[Lemma 14.26, Cor.~14.29]{BBL26};
+  \item they establish $0\le\psi_T\le B(\beta_W,T,q)$ for $\beta_W<\beta_\star=(\sqrt{37}-5)/3\approx0.3609$, for all $T\ge5$, by a weighted Dobrushin comparison on ``stars'' \cite[Thm.~14.32]{BBL26}.
+  \end{itemize}
+  In the same range they also state a gap for periodic spatial cubes. Our reduction (Section~\ref{sec:reduction}) is the same scheme. What differs is the contraction mechanism for the reference measure (Sections~\ref{sec:loopgas}--\ref{sec:walks}), which reaches $\beta\le0.6246$, but only for $L\ge2^{28}$.
+\item \emph{Rajabu} \cite{Raj26b} (v1.0, 12 December 2026, AI-assisted, not peer reviewed):
+  \begin{itemize}
+  \item he considers $R_t=Z((2t)^3,t)^2/Z((2t)^3,2t)$ on periodic tori, so $\log R_t=\Dret(\beta,t)$;
+  \item he proves a transfer-matrix gap uniform in the volume and a bound $\log R_t\le B_b(t)$ for $0\le\beta\le b\le 9/20$, with an explicit start (e.g.\ $\log R_t<0.022$ for $t\ge460$ at $b=0.45$).
+  \end{itemize}
+  His work on free boundary conditions \cite{Raj26a} reports transfer-matrix gaps up to $\beta=0.711$, a different setting at larger $\beta$. On $0\le\beta\le0.45$ his periodic gap ($m_{\rm lat}\ge0.137$ at $b=0.45$, for all spatial sides $\ge5$) is far stronger than our Corollary~\ref{cor:gap}. For the periodic quantity $\Dret$, and for the periodic transfer-matrix gap on large even cubic tori, our results cover the additional range $0.45<\beta\le0.6246$. The price is a much smaller gap ($\ge2.1\times10^{-6}$) and the restriction to sides $\ge2^{29}$ (for $\Dret<10^{-4}$, $L\ge4\cdot10^7$). We have read these works but have not audited them line by line.
+\end{itemize}
+We make no priority claim for the quantity $\Dret$, for the thermal sandwich of Section~\ref{sec:meaning}, or for the reduction of Section~\ref{sec:reduction}.
+
+%======================================================================
+\section{Limitations and points for independent checking}\label{sec:limits}
+%======================================================================
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Small margins.} The positivity condition holds with relative slack $2.1\times10^{-4}$ ($\bad=0.0526097$ against $0.0526207$), and $Q=0.99436<0.999$. Every inequality is exact in rational arithmetic, but a mistake in any majorant would break the result.
+\item \textbf{Response inequality (Proposition~\ref{prop:response}).} The bookkeeping that removes one factor $\hat H$ per monomial (normalizing responses by $p_ke^{Kp_k}$) is the most recent ingredient. If it were rejected, the cruder bound $\hat G_2/\hat H\le\overline{e^{Kp_{\max}}}^2/3$ still certifies $\beta\le0.6243$ (\texttt{sc6246.py --fallback}, $Q=0.99361$).
+\item \textbf{Exactness of the loop gas} (Proposition~\ref{prop:loopgas}). This covers the Haar/Gaussian moment map, global slot injectivity, and the $1/m$ and $1/2$ factors.
+\item \textbf{Equality of the reference for both tori} (Section~\ref{sec:box}), and the measurability in Step 4 of Section~\ref{sec:proof}.
+\item \textbf{Covering majorants} (Section~\ref{sec:counts}) for $30\le m\le60$, and the use of $P_{60}$ in all tails.
+\item \textbf{Size.} The large sizes ($L\ge4\cdot10^7$ for $\Dret<10^{-4}$, $L\ge2^{28}$ for the gap corollary) come from $\kappa=10^{-5}$, which is forced by $Q_D$ close to $1$.
+\item \textbf{Gap corollary.} It relies on the positive transfer matrix of the Wilson action \cite{Lus77,OS78} and on axis symmetry. It holds only for even cubic spatial tori of side $\ge2^{29}$.
+\item \textbf{Status.} The result has had only an AI-assisted internal audit. It has not been formalized in a proof assistant.
+\end{enumerate}
+
+\appendix
+%======================================================================
+\section{Reproduction}\label{app:repro}
+%======================================================================
+The accompanying archive contains \texttt{certificates/} and \texttt{independent\_checks/}, with SHA-256 hashes in \texttt{MANIFEST.sha256}. Python programs use only the standard library and should be run with \texttt{python3 -I}.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+file & role\\
+\midrule
+\texttt{geometry.py} & Lemma~\ref{lem:colour}; single-edge check of $t=\beta/4$\\
+\texttt{transporte6246.py} & Proposition~\ref{prop:transport} ($Q_x,Q_z\le4T^2$)\\
+\texttt{count28\_checked.cpp} & exact $A_m,N_m,P_{28}$, $m\le28$ (torus 30)\\
+\texttt{count44\_torus16.cpp}, \texttt{count60\_torus16.cpp} & majorants up to $44$, $60$ (torus 16; Boost)\\
+\texttt{sc6246.py} & the certificate of Section~\ref{sec:certificate}\\
+\texttt{c60.cpp}, \texttt{n60\_all\_labels.cpp} & independent recount (mod 3 primes)\\
+\texttt{crt60.py}, \texttt{crt\_nall.py} & Chinese remaindering and comparison\\
+\texttt{crosscheck\_float.py} & non-certified floating-point cross-check\\
+\texttt{consequences.py} & Corollaries~\ref{cor:size} and \ref{cor:gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Typical commands:
+\begin{verbatim}
+sha256sum -c MANIFEST.sha256        # macOS: shasum -a 256 -c
+cd certificates
+python3 -I geometry.py
+python3 -I sc6246.py             | diff - saida6246.txt
+python3 -I sc6246.py --fallback  | diff - saida6243_fallback.txt
+python3 -I transporte6246.py     | diff - transporte6246_saida.txt
+python3 -I ../consequences/consequences.py
+g++ -O3 -std=c++17 count28_checked.cpp -o count28
+./count28 > c28.txt 2> m28.txt && diff c28.txt counts28.txt
+cd ../independent_checks
+g++ -O3 -std=c++17 c60.cpp -o c60 -lpthread && ./c60 > c60_out.txt
+python3 -I crt60.py c60_out.txt ../certificates/counts60.txt
+g++ -O3 -std=c++17 n60_all_labels.cpp -o n60 -lpthread && ./n60 > n60_out.txt
+python3 -I crt_nall.py n60_out.txt ../certificates/counts60.txt
+\end{verbatim}
+The certificate runs in well under a second and the transport check in about half a minute. The independent counters take about a minute on a laptop. The printed values of \texttt{sc6246.py} are listed in Section~\ref{sec:certificate}.
+
+\section*{Acknowledgements and AI disclosure}
+This work was developed with extensive assistance from large language model systems, which produced drafts of the arguments, the programs and an internal audit. The author takes responsibility for the content. No human referee has reviewed it.
+
+\begin{thebibliography}{99}
+\bibitem{Bas92} H.~Bass, The Ihara--Selberg zeta function of a tree lattice, \emph{Internat.\ J.\ Math.} 3 (1992) 717--797.
+\bibitem{BBL26} D.~Bhattacharjee, U.~Bhattacharya, J.~M.~Lockwood, T.~Romanov, I.~J.~Sessford, S.~Singha Roy, Proof of the Yang--Mills mass gap $\Delta>0$ under quasi-Lee--Yang channels, preprint, Preprints.org 202611.1282, version of 24 November 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov}, \S10.21.
+\bibitem{Dob70} R.~L.~Dobrushin, Prescribing a system of random variables by conditional distributions, \emph{Theory Probab.\ Appl.} 15 (1970) 458--486.
+\bibitem{Iha66} Y.~Ihara, On discrete subgroups of the two by two projective linear group over $p$-adic fields, \emph{J.\ Math.\ Soc.\ Japan} 18 (1966) 219--235.
+\bibitem{Kes59} H.~Kesten, Symmetric random walks on groups, \emph{Trans.\ Amer.\ Math.\ Soc.} 92 (1959) 336--354.
+\bibitem{Lus77} M.~L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, \emph{Commun.\ Math.\ Phys.} 54 (1977) 283--292.
+\bibitem{McS34} E.~J.~McShane, Extension of range of functions, \emph{Bull.\ Amer.\ Math.\ Soc.} 40 (1934) 837--842.
+\bibitem{OS78} K.~Osterwalder, E.~Seiler, Gauge field theories on a lattice, \emph{Ann.\ Physics} 110 (1978) 440--471.
+\bibitem{Raj26a} H.~T.~Rajabu, Open strands and the centre selection rule: the transfer-matrix gap up to $\beta=0.711$ (Part XI), preprint, 2026; Zenodo, doi:10.5281/zenodo.24436616.
+\bibitem{Raj26b} H.~T.~Rajabu, A uniform transfer gap and a pressure bound for periodic four-dimensional SU(2) Wilson theory, v1.0, 12 December 2026 (Academia.edu).
+\bibitem{RvH14} P.~Rebeschini, R.~van Handel, Comparison theorems for Gibbs measures, \emph{J.\ Stat.\ Phys.} 157 (2014) 234--281.
+\bibitem{SS05} A.~D.~Scott, A.~D.~Sokal, The repulsive lattice gas, the independent-set polynomial, and the Lov\'asz local lemma, \emph{J.\ Stat.\ Phys.} 118 (2005) 1151--1261.
+\bibitem{Sei82} E.~Seiler, \emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}, Lecture Notes in Physics 159, Springer, 1982.
+\bibitem{Vil09} C.~Villani, \emph{Optimal Transport: Old and New}, Springer, 2009.
+\bibitem{Wei06} D.~Weitz, Counting independent sets up to the tree threshold, \emph{Proc.\ STOC 2006}, 140--149.
+\end{thebibliography}
+
+\end{document}

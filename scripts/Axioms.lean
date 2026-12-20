@@ -892,3 +892,19 @@ import YangMillsMassGap
 #print axioms YangMillsMassGap.G7.strong_coupling_gap_mean_zero
 #print axioms YangMillsMassGap.G7.torus_gap_mean_zero
 #print axioms YangMillsMassGap.G7.torus_gap_mean_zero_explicit
+
+-- M1.3: countably infinite spectral bridge
+#print axioms YangMillsMassGap.M1.purity_append
+#print axioms YangMillsMassGap.M1.defect_eq_neg_log
+#print axioms YangMillsMassGap.M1.prefix_succ
+#print axioms YangMillsMassGap.M1.head_le_prefix
+#print axioms YangMillsMassGap.M1.prefix_pos
+#print axioms YangMillsMassGap.M1.prefix_tendsto
+#print axioms YangMillsMassGap.M1.tsum_pos_of_head
+#print axioms YangMillsMassGap.M1.summable_pow_succ
+#print axioms YangMillsMassGap.M1.prefix_defect_mono
+#print axioms YangMillsMassGap.M1.defect_tendsto
+#print axioms YangMillsMassGap.M1.prefix_sub
+#print axioms YangMillsMassGap.M1.prefix_doubling
+#print axioms YangMillsMassGap.M1.one_dim_infinite
+#print axioms YangMillsMassGap.M1.spectral_infinite

@@ -34,7 +34,8 @@
   configuration under which these modules were originally developed. It has not itself been
   exercised end to end.
 - The repository CI builds only the root package. It does **not** build `bridge/`.
-- The official Linux comparator was not run.
+- No comparator run covers the bridge modules in this folder. The official Linux comparator was
+  run on 2026-12-20 for the upstream existence theorem only; see `docs/STATUS.md`.
 - **Statement fidelity.** "Compiles with standard axioms" does not mean the formal statements
   are the physically correct ones. See the caveats in `README.md` and `docs/STATUS.md`.
 
