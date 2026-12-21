@@ -83,11 +83,28 @@ from `c1bb5a5`:
 
 This is still the author's machine, so it is not an independent check.
 
+## Clean build on GitHub's machines (2026-12-20)
+
+The manual workflow `.github/workflows/bridge.yml` ran once, on commit `6543ad7`:
+[run 50633384800](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/runs/50633384800).
+It used GitHub-hosted runners (`ubuntu-24.04`, x86_64, Lean `v4.32.0`). Nothing was reused from
+the author's machine.
+- The build ran from 13:48 to 22:12 UTC, in two stages. All 10,160 modules compiled, with 0 failures:
+  the bridge modules and the upstream modules they import, built from the pinned sources.
+  The later stages found nothing left to build.
+- The final job passed (`BRIDGE CHECK PASSED`). Every theorem listed in `scripts/CheckAxioms*.lean`
+  depends only on `propext`, `Classical.choice` and `Quot.sound`. No forbidden word was found.
+  `leanchecker` accepted 163/163 bridge modules.
+
+This build is independent of the author's machine, on a different architecture. It is not an
+independent reading of the proofs: the workflow and its scripts were written in this repository.
+
 ## What was NOT checked yet
 
-- A build on a clean machine, including the upstream modules. The manual workflow
-  `.github/workflows/bridge.yml` is meant to do this. **It has not been run yet.** Its scripts were
-  tested locally on parts of the build and with injected failures.
+- An independent reading of the proofs, in particular of the imported modules the single-phase
+  theorems rely on (`HB114SeedX`, `HB106`, `HB097`, `EX02`, `SeedPublic`).
+- `leanchecker` on the upstream modules. The workflow compiles them, but does not run
+  `leanchecker` on them.
 - A complete `lake build` of this package. Lake has resolved the dependencies, but the modules were
   always compiled by calling `lean` directly.
 - The automatic CI (`ci.yml`) builds only the root package. It does **not** build `bridge/`.
