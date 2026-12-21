@@ -1,6 +1,6 @@
 # Related work and priority
 
-*Last updated 2026-12-20. Versions and links were re-checked on that date, except the Preprints.org and Academia.edu pages, which block automated access.*
+*Last updated 2026-12-21. Versions and links were re-checked on 2026-12-20, except the Preprints.org and Academia.edu pages, which block automated access. The section "Other recent work" was added on 2026-12-21.*
 
 The finite-volume "seed" strategy used in this repository is **not original to this project**. The mechanism, and the idea of applying it to lattice gauge theory, appeared publicly before our work. This page lists the closest work we know of. We make **no priority claim** for the seed idea or for its mechanism.
 
@@ -39,6 +39,13 @@ References for this section:
 - E. T. Tomboulis and L. G. Yaffe, Commun. Math. Phys. 100 (1985) 313.
 - K. R. Ito and E. Seiler, [arXiv:0901.4246](https://arxiv.org/abs/0901.4246) (PoS Confinement8:034, 2008), a later discussion of the Tomboulis approach.
 
+## Other recent work
+
+These papers do not use a finite-volume seed. We read them on 2026-12-21 from their LaTeX sources, without checking the proofs line by line.
+
+- **H. Shen, *Anisotropic lattice Yang–Mills: mass gap at semi-strong couplings*** ([arXiv:2611.39042](https://arxiv.org/abs/2611.39042), 28 Nov 2026). Wilson SU(N) theory with one coupling β_ij per plane, in a box with free boundary conditions. In four dimensions, β_12 and β_34 may take any value, and the four mixed couplings must satisfy N²β ≤ b_*(4). The conclusion is exponential decay of plaquette correlations, uniform in the volume, and uniqueness of the infinite-volume Gibbs measure. The method decouples the 2D layers, each of which is exactly solvable, and controls the coupling between layers by replicas and a percolation of marked plaquettes. With the explicit constant of the paper, b_*(4) ≈ 2.9·10⁻¹¹, so for SU(2) the mixed couplings must be below about 7·10⁻¹² (our arithmetic). The author notes that the method does not seem to apply when all couplings are large. It does not bear on the seed: the mixed planes stay at strong coupling, and no step uses the non-abelian structure.
+- **A. Shabir, B. E. Gunara and M. Faizal, *Spectral Convergence and Continuum Gap Persistence in Yang–Mills Theory*** ([arXiv:2612.30552](https://arxiv.org/abs/2612.30552), 18 Dec 2026), with Lean files at [aslone186/yang-mills-mass-gap-lean](https://github.com/aslone186/yang-mills-mass-gap-lean) (release v1.0.0). A conditional theorem with six hypotheses: an exact all-scale renormalization construction, control of the tuned trajectory, a decay rate in physical units that is common to all cutoffs and volumes, existence of the continuum limit with the Osterwalder–Schrader axioms, its identification as pure Yang–Mills, and convergence of the Hamiltonian forms with a rank-one vacuum projection. Under these, the reconstructed theory has a unique vacuum and a gap. The Lean files cover the abstract spectral step, from a uniform decay rate on a dense core to a spectral gap and its passage to the limit. We have not compiled them. The authors state that producing the hypotheses for a tuned four-dimensional Wilson family remains open.
+
 ## How this repository relates to that work
 
 These are observations that have **not been externally reviewed**.
@@ -51,6 +58,7 @@ These are observations that have **not been externally reviewed**.
 - **The Rajabu ratio is our seed.** Rajabu's R_t is defined on tori that are periodic in all four directions, with the same Wilson weight. Hence log R_t = D_ret(t) exactly: the torus has hypercubic symmetry, and numerator and denominator have the same numbers of sites, links and plaquettes. His Theorem 2 therefore gives D_ret(t) < 0.008 for β ≤ 0.45 and every t from about 470 on (our arithmetic). That is the seed at strong coupling, stated before ours.
 - **Strong-coupling windows.** Our paper result for the same quantity covers 0.45 < β ≤ 0.6246, but only for L ≥ 2²⁸. In that sense the two results are complementary. It is not a record against Rajabu's free-boundary windows (up to 0.711, and 0.81379 in the 20 Dec supplement), and it gives no uniform transfer gap. It has been audited only internally.
 - **A weaker sufficient threshold.** The SYLforge draft states that a_L = D_ret(L) ≤ 0.058, rather than our 0.008, already gives a gap together with exponential decay of the thermal tail. We checked the argument behind that row (L ≥ 256), including its arithmetic, and found no error. This check is our own and has not been reviewed by anyone else. If the row is correct, our seed holds at scale about 553L. That scale is still bounded in physical units, so the threshold that our bridge needs at the starting scale relaxes from 0.008 to 0.058, with L ≥ 256 lattice units. We have since formalized both rows (L ≥ 256 and L ≥ 64) in Lean, together with the composition (`bridge/Purity`, 2026-12-21). Our proof of the "loss" lemma uses Hölder's inequality between moments instead of the draft's mass rearrangement. The theorem remains SYLforge's.
+- **Shabir–Gunara–Faizal assume more than our bridge.** Their decay hypothesis is a gap in physical units that is uniform over all cutoffs and volumes, which is stronger than our seed, and they assume the existence of the continuum limit and a unique vacuum. Our bridge assumes one finite-volume inequality, takes existence from the upstream construction, and derives the single phase. Their spectral step resembles an internal step of our chain. We see no overlap of results and no priority question. Their repository has the same name as ours, `yang-mills-mass-gap-lean`, under a different owner; the two projects are unrelated.
 
 None of these works, and not this repository, proves the seed on the weak-coupling trajectory. That is the open problem stated in [SEED_CHALLENGE.md](SEED_CHALLENGE.md).
 
