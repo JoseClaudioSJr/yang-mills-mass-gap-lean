@@ -46,7 +46,9 @@ Known caveats:
 - `bridge_of_realizes` and `bridge_of_SeedG` speak only about the selected phase. The single-phase
   theorems remove that restriction, but only for the refinement they construct (volumes chosen by
   `lemma_P`), not for every refinement. Three external AI reviews found no fatal error, but none of
-  them compiled the files, so we still treat the independent audit as pending.
+  them compiled the files. The files have since compiled on GitHub's machines (see
+  `VERIFICATION.md`), but nobody independent has read the proofs, so we still treat the audit as
+  pending.
 - "A single phase" means that all phases of the constructed hierarchy coincide. Uniqueness of the
   invariant vacuum *inside* the selected theory is not new: it is already part of the upstream
   axioms (`W0.uniqueVacuum`). Nothing is proved about other constructions, sequences of
@@ -95,6 +97,9 @@ python3 scripts/bridge_ci/check.py /path/oleans 4
 ```
 
 Modules of the upstream project are compiled, but `leanchecker` is not run on them.
+
+It passed on 2026-12-20 on commit `6543ad7` (run 50633384800): 10,160/10,160 modules compiled,
+standard axioms only, `leanchecker` 163/163. Details are in `VERIFICATION.md`.
 
 ## Verification record
 
