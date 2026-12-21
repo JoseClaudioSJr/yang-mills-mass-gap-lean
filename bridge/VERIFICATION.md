@@ -111,13 +111,26 @@ used the purity theorem as an explicit hypothesis.
 - `scripts/CheckAxiomsPurity.lean`: every listed theorem depends only on `propext`,
   `Classical.choice` and `Quot.sound`.
 - `leanchecker` accepted all 12 modules.
-- **Not yet run on GitHub's machines.** The `Bridge` workflow picks these modules up from
-  `lakefile.toml`; it has not been rerun since they were added.
+- Run on GitHub's machines: see the next section.
+
+## Second clean build on GitHub's machines, with `Purity` (2026-12-21)
+
+The same workflow ran again on the merge commit `1398586`, which adds the `Purity` modules:
+[run 50726392771](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/runs/50726392771). Same runners and versions as the first run; nothing was reused from the author's
+machine or from the first run.
+- The build ran from 04:12 to 09:51 UTC, in two stages. All 10,172 modules compiled (the 10,160
+  of the first run plus the 12 `Purity` modules), with 0 failures. The later stages found nothing
+  left to build.
+- The final job ended at 10:08 UTC and passed (`BRIDGE CHECK PASSED`). Every theorem listed in
+  `scripts/CheckAxioms*.lean`, now including `CheckAxiomsPurity.lean`, depends only on `propext`,
+  `Classical.choice` and `Quot.sound`. No forbidden word was found. `leanchecker` accepted 175/175
+  bridge modules.
+
+As with the first run, this is an independent build, not an independent reading of the proofs.
 
 ## What was NOT checked yet
 
-- An independent reading of the `Purity` modules (nobody else has read them) and a GitHub run that
-  includes them.
+- An independent reading of the `Purity` modules (nobody else has read them).
 - An independent reading of the proofs, in particular of the imported modules the single-phase
   theorems rely on (`HB114SeedX`, `HB106`, `HB097`, `EX02`, `SeedPublic`).
 - `leanchecker` on the upstream modules. The workflow compiles them, but does not run
