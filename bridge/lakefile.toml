@@ -4,7 +4,7 @@
 # and modifies no upstream file.
 name = "seed_bridge"
 version = "0.1.0"
-defaultTargets = ["MassGapBridge", "Corridor", "SeedBridge", "EX02"]
+defaultTargets = ["MassGapBridge", "Corridor", "SeedBridge", "EX02", "Purity"]
 
 [[require]]
 name = "yang_mills"
@@ -38,3 +38,8 @@ roots = ["HB095Gap", "HB095Global", "HB095Smear", "HB096CS", "HB096D3", "HB096D3
 name = "EX02"
 srcDir = "."
 roots = ["EX02.SU2", "EX02.Excited", "EX02.JointExcited", "EX02.Final"]
+
+[[lean_lib]]
+name = "Purity"
+srcDir = "Purity"
+roots = ["SylKey", "SylTime", "SylInf", "SylLoss", "SylBar", "SylSpec", "SylInd", "E7SYL", "SylWilson", "SylBar64", "SylInd64", "SylWilson64"]

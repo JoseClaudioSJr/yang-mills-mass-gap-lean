@@ -15,6 +15,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
+| `Purity` (12 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). |
 | `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
 ## Main statements
@@ -33,6 +34,15 @@ and independent auditing. Everything here is meant to be re-checked by machine.
   unselected correlations of any finite family of words (possibly different, each taken directly or
   as its adjoint) factorize when the words are moved apart in time by integer steps. The `Clusters`
   statement above is the special case of one word against its own adjoint.
+- `SylWilson.sylPurity`, `SylWilson.sylPurity64`: SYLforge's purity theorem, rows `L ≥ 256` and
+  `L ≥ 64`, proved for every gauge group and every `β > 0`. If the four rectangular defects at scale
+  `L ≥ 256` are at most 0.058, then at every scale `S ≥ L` they are at most `2·exp(−S/(100L))`
+  (row `L ≥ 64`: 0.055 and `2·exp(−3S/(100L))`). Credit: SYLforge (one-box draft, commit `6235f22`).
+  Our proof of its "loss" lemma differs from the draft (Hölder between moments instead of a mass
+  rearrangement); the barrier is used without `φ⁻¹`.
+- `SylWilson.bridge_of_relaxed_proved`, `SylWilson.bridge_of_relaxed64_proved`: the bridge from the
+  relaxed seed (`δ ≤ 0.058` with `b₀ ≥ 256`, or `δ ≤ 0.055` with `b₀ ≥ 64`) instead of `δ ≤ 0.008`.
+  The relaxed seed is still open.
 - `Pure1.rect_seed_to_4L`, `Pure3.wilson_S1_S2_sectors`: `D_ret(L) ≤ 0.008` implies the
   electric and neutral targets at scale `4L`.
 - `YangMills.EX02.su2Gauge_isSimple`: SU(2) is a `GaugeGroup` with `IsSimple`, so the upstream
@@ -56,6 +66,8 @@ Known caveats:
 - The clustering statements cover separations by integer time steps only and give no decay rate.
 - The seed may turn out to be unsatisfiable. We have no proof that `SeedData` holds for any
   realized construction; if it never does, the conditional theorems are vacuous.
+- The `Purity` modules have been compiled and checked only on the author's machine, and nobody else
+  has read them.
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
@@ -76,6 +88,7 @@ lake build              # also builds the upstream construction (several hours)
 lake env lean scripts/CheckAxioms.lean
 lake env lean scripts/CheckAxiomsEX02.lean
 lake env lean scripts/CheckAxiomsSinglePhase.lean
+lake env lean scripts/CheckAxiomsPurity.lean
 ```
 
 Expected axioms for every listed theorem: `propext`, `Classical.choice`, `Quot.sound`.
@@ -99,7 +112,8 @@ python3 scripts/bridge_ci/check.py /path/oleans 4
 Modules of the upstream project are compiled, but `leanchecker` is not run on them.
 
 It passed on 2026-12-20 on commit `6543ad7` (run 50633384800): 10,160/10,160 modules compiled,
-standard axioms only, `leanchecker` 163/163. Details are in `VERIFICATION.md`.
+standard axioms only, `leanchecker` 163/163. Details are in `VERIFICATION.md`. The 12 `Purity`
+modules were added later and have not yet been through this workflow.
 
 ## Verification record
 
@@ -110,4 +124,5 @@ what remains unchecked (for instance, a from-scratch `lake build` of this packag
 
 `provenance.json` maps every module to the working file it was copied from. Module contents are
 byte-identical copies of the audited working versions, except for the `HB114Aux` / `HB114Final`
-split and the single-phase modules described in `VERIFICATION.md`.
+split and the single-phase modules described in `VERIFICATION.md`. The `Purity` modules come from
+the author's working folder for this formalization.
