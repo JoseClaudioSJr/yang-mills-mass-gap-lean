@@ -33,7 +33,7 @@ def bridge_modules():
             mods[m] = (src, flags(lib.get("leanOptions", {})))
     mods["HB114Audit"] = (os.path.join(BRIDGE, "SeedBridge"), [])
     listed = {os.path.join(r, m.replace(".", "/") + ".lean") for m, (r, _) in mods.items()}
-    for d in ("MassGapBridge", "Corridor", "SeedBridge", "EX02"):
+    for d in ("MassGapBridge", "Corridor", "SeedBridge", "EX02", "Purity"):
         for base, _, files in os.walk(os.path.join(BRIDGE, d)):
             for f in files:
                 if f.endswith(".lean") and os.path.join(base, f) not in listed:

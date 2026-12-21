@@ -99,8 +99,25 @@ the author's machine.
 This build is independent of the author's machine, on a different architecture. It is not an
 independent reading of the proofs: the workflow and its scripts were written in this repository.
 
+## `Purity` modules: SYLforge's purity theorem (added 2026-12-21)
+
+Twelve modules in `Purity/` prove SYLforge's "purity" theorem (one-box draft, commit `6235f22`),
+rows `L ≥ 256` (`a_L ≤ 0.058`) and `L ≥ 64` (`a_L ≤ 0.055`), for the Wilson free energy of every gauge
+group, and compose it with the bridge (`SylWilson.bridge_of_relaxed_proved`,
+`SylWilson.bridge_of_relaxed64_proved`). `E7SYL.lean` is the earlier composition file, unchanged; it
+used the purity theorem as an explicit hypothesis.
+- Compiled on the author's machine (Docker, Lean `v4.32.0`, Mathlib `81a5d25`) against the bridge
+  oleans of the files in this folder. 12/12 compiled; no forbidden word.
+- `scripts/CheckAxiomsPurity.lean`: every listed theorem depends only on `propext`,
+  `Classical.choice` and `Quot.sound`.
+- `leanchecker` accepted all 12 modules.
+- **Not yet run on GitHub's machines.** The `Bridge` workflow picks these modules up from
+  `lakefile.toml`; it has not been rerun since they were added.
+
 ## What was NOT checked yet
 
+- An independent reading of the `Purity` modules (nobody else has read them) and a GitHub run that
+  includes them.
 - An independent reading of the proofs, in particular of the imported modules the single-phase
   theorems rely on (`HB114SeedX`, `HB106`, `HB097`, `EX02`, `SeedPublic`).
 - `leanchecker` on the upstream modules. The workflow compiles them, but does not run

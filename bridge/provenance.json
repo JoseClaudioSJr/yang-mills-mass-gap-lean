@@ -170,6 +170,20 @@
   "EX02.JointExcited",
   "EX02.Final"
  ],
+ "Purity": [
+  "SylKey",
+  "SylTime",
+  "SylInf",
+  "SylLoss",
+  "SylBar",
+  "SylSpec",
+  "SylInd",
+  "E7SYL",
+  "SylWilson",
+  "SylBar64",
+  "SylInd64",
+  "SylWilson64"
+ ],
  "source": {
   "HB095Gap": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Gap.lean",
   "HB095Global": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Global.lean",
@@ -333,6 +347,18 @@
   "SPPoints": "YM-recuperado/4YM_13_3/lean/SPPoints.lean",
   "SPVac": "YM-recuperado/4YM_13_3/lean/SPVac.lean",
   "SinglePhase": "YM-recuperado/4YM_13_3/lean/SinglePhase.lean (header comments edited)",
-  "MultiCluster": "YM-recuperado/4YM_13_3/lean/MultiCluster.lean (header comment edited)"
+  "MultiCluster": "YM-recuperado/4YM_13_3/lean/MultiCluster.lean (header comment edited)",
+  "SylKey": "YM-recuperado/SYL_formal/lean/SylKey.lean",
+  "SylTime": "YM-recuperado/SYL_formal/lean/SylTime.lean",
+  "SylInf": "YM-recuperado/SYL_formal/lean/SylInf.lean",
+  "SylLoss": "YM-recuperado/SYL_formal/lean/SylLoss.lean",
+  "SylBar": "YM-recuperado/SYL_formal/lean/SylBar.lean",
+  "SylSpec": "YM-recuperado/SYL_formal/lean/SylSpec.lean",
+  "SylInd": "YM-recuperado/SYL_formal/lean/SylInd.lean",
+  "E7SYL": "Downloads/YM_corredor_v1/ENVIAR_e7syl/E7SYL.lean (unchanged)",
+  "SylWilson": "YM-recuperado/SYL_formal/lean/SylWilson.lean",
+  "SylBar64": "YM-recuperado/SYL_formal/lean/SylBar64.lean",
+  "SylInd64": "YM-recuperado/SYL_formal/lean/SylInd64.lean",
+  "SylWilson64": "YM-recuperado/SYL_formal/lean/SylWilson64.lean"
  }
 }

@@ -23,9 +23,9 @@ D_ret(L) ≥ 0 is minus the log-purity of the "thermal state" at inverse tempera
   **D_ret(L) ≤ 0.058 for some even L ≥ 256**  (or D_ret(L) ≤ 0.055 for some L ≥ 64),
 
 at a scale that is bounded in physical units. That theorem gives exponential decay of the excited weight on all larger tori. Hence D_ret ≤ 0.008 holds at scale about 553L (185L for the second row). The bridge then applies unchanged.
-- This is SYLforge's result, not ours. We checked it ourselves and found no error, but nobody outside the project has reviewed our check, and the theorem is not formalized.
-- The composition with the bridge is a paper argument.
-- The original target 0.008 remains the formal hypothesis of the bridge.
+- This is SYLforge's result, not ours.
+- Both rows and their composition with the bridge are now formalized in Lean (`bridge/Purity`, 2026-12-21): `SylWilson.bridge_of_relaxed_proved` takes the relaxed seed (D_ret ≤ 0.058, L ≥ 256) as its only hypothesis, and `bridge_of_relaxed64_proved` the second row. Standard axioms only. Our proof of the "loss" lemma differs from SYLforge's.
+- So far this has been compiled only on the author's machine, and nobody else has read the proofs.
 
 In terms of the reformulation below, the relaxed target allows about 3% of the thermal weight in excited states, against 0.4% for the original. It still requires L·Δ₁ ≳ 3.5.
 
