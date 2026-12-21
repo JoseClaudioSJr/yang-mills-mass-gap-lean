@@ -1,0 +1,15 @@
+{
+  "upload_type": "software",
+  "title": "Yang–Mills mass gap: a Lean 4 reduction to one finite-volume inequality (seed D_ret ≤ 0.058)",
+  "creators": [
+    {"name": "da Silva Junior, José Cláudio", "affiliation": "Independent researcher"}
+  ],
+  "description": "<p>Lean 4 formalization of a <b>conditional</b> reduction of the mass gap problem for four-dimensional SU(2) Yang–Mills theory. It does not solve the Millennium problem.</p><ul><li><b>Bridge.</b> If the finite-volume \"seed\" holds, the continuum object of the yang-mills-group / OpenAI construction (commit c1bb5a5) has a mass gap and a single phase. The single-phase statement holds for a refinement built from the seed.</li><li><b>Relaxed seed.</b> It suffices to show D_ret(L) = 2 log Z(L×(2L)³) − log Z((2L)⁴) ≤ 0.058 for some even L ≥ 256 at a physically bounded scale. This uses the purity theorem of SYLforge (github.com/SYLforge/yang-mills-spectral-tests), which is formalized here with a different proof of one lemma. The theorem is SYLforge's.</li><li><b>Open.</b> The seed itself is not proved on the weak-coupling trajectory.</li></ul><p>Standard axioms only (propext, Classical.choice, Quot.sound), no sorry. GitHub Actions run 50726392771 built 10,172 modules from scratch, and leanchecker accepted 175/175 bridge modules. Nobody outside the project has read the proofs yet. See docs/STATUS.md, docs/SEED_CHALLENGE.md and docs/RELATED_WORK.md. The seed idea is not original to this project.</p><p><b>AI disclosure:</b> the code and documents were produced with substantial help from an AI assistant (Claude, Anthropic). The author takes responsibility for the claims.</p><p>Licences: code MIT; documentation text CC BY 4.0 (docs/LICENSE.md).</p>",
+  "license": "MIT",
+  "keywords": ["Yang-Mills", "mass gap", "lattice gauge theory", "Lean 4", "formal verification", "finite-volume criterion", "SU(2)"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/yang-mills-group/OpenAI-YM-20261104", "relation": "references", "scheme": "url"},
+    {"identifier": "https://github.com/SYLforge/yang-mills-spectral-tests", "relation": "references", "scheme": "url"}
+  ],
+  "notes": "Conditional result. The seed inequality remains open. Labels and limitations are in docs/STATUS.md."
+}

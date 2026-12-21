@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It is a conditional reduction, not a solution of the Yang–Mills mass gap problem."
+title: "Yang–Mills mass gap: a Lean 4 reduction to one finite-volume inequality"
+authors:
+  - family-names: "da Silva Junior"
+    given-names: "José Cláudio"
+type: software
+license: MIT
+repository-code: "https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean"
+keywords:
+  - Yang-Mills
+  - mass gap
+  - lattice gauge theory
+  - Lean 4
+  - formal verification
