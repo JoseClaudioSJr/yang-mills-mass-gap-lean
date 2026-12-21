@@ -29,6 +29,12 @@ D_ret(L) ≥ 0 is minus the log-purity of the "thermal state" at inverse tempera
 
 The original threshold **0.008** remains a valid, stronger target, and proving it for some L ≥ 2, under the same conditions on the trajectory and the scale, also suffices.
 
+**How far can the threshold be relaxed?** These are our own observations (2026-12-21); nobody else has reviewed them.
+- *The purity argument is already at its optimum.* In each step of the induction the three spatial sides grow and the excited weight grows with them, while the time step shrinks it. The barrier condition (`HypC` in `bridge/Purity/SylSpec.lean`) is exactly the infinitesimal balance condition, so it has no slack. The best threshold this argument can give is about **0.0594**, reached as L → ∞, from the fixed point log(1/r) = 3·C(r) with r ≈ 0.03064. The current value 0.058 is within 2.4% of it.
+- *Within the same family of arguments* (growth of the excited weight with the spatial volume, and powers in time), even a cost exactly linear in the volume would give only φ(e⁻³) ≈ **0.0947**. The 3 is the number of spatial directions. That would require new versions of the "cross" and "loss" lemmas.
+- *Absolute ceiling.* No criterion of the form "D_ret(L) ≤ c ⇒ decay", valid for every family with the symmetry and spectral properties used here, can have c ≥ **log 2 ≈ 0.693**. The family Z ≡ 2 (two degenerate vacua) has D_ret = log 2 at every scale and no decay. Between 0.0594 and log 2 the optimal threshold is unknown.
+- *What it is worth.* By a rough numerical estimate (not a proof), 0.058 corresponds to a box of about 1.75 fm and log 2 to about 1.3 fm. Even a threshold near log 2 would leave the seed at weak coupling.
+
 ## 3. What it means (exact reformulation)
 Write the spectrum relative to the vacuum. The vacuum is simple by Perron–Frobenius. Set r_n = e^{−LΔ_n} and R = Σ_{n≥1} r_n. Then exactly
 
