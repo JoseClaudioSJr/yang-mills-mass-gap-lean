@@ -66,8 +66,8 @@ Known caveats:
 - The clustering statements cover separations by integer time steps only and give no decay rate.
 - The seed may turn out to be unsatisfiable. We have no proof that `SeedData` holds for any
   realized construction; if it never does, the conditional theorems are vacuous.
-- The `Purity` modules have been compiled and checked only on the author's machine, and nobody else
-  has read them.
+- Nobody else has read the `Purity` modules yet. They have been compiled and checked on the
+  author's machine and on GitHub's machines (run 50726392771).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
@@ -112,8 +112,9 @@ python3 scripts/bridge_ci/check.py /path/oleans 4
 Modules of the upstream project are compiled, but `leanchecker` is not run on them.
 
 It passed on 2026-12-20 on commit `6543ad7` (run 50633384800): 10,160/10,160 modules compiled,
-standard axioms only, `leanchecker` 163/163. Details are in `VERIFICATION.md`. The 12 `Purity`
-modules were added later and have not yet been through this workflow.
+standard axioms only, `leanchecker` 163/163. It passed again on 2026-12-21 on commit `1398586`
+(run 50726392771), with the 12 `Purity` modules: 10,172/10,172 modules compiled, standard axioms
+only, `leanchecker` 175/175. Details are in `VERIFICATION.md`.
 
 ## Verification record
 
