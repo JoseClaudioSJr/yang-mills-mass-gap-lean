@@ -128,7 +128,26 @@ machine or from the first run.
 
 As with the first run, this is an independent build, not an independent reading of the proofs.
 
+## `Dob` modules: the seed at very strong coupling (added 2026-12-22)
+
+Ten modules in `Dob/` prove the seed at very strong coupling by a Dobrushin comparison in total
+variation, without the seed hypothesis: `Dob.Seed.seed0_strong` (`|D_ret(512)| ≤ 0.008` for
+`0 ≤ β ≤ 1/100`, every gauge group), `Dob.Final.strong_rect` and `Dob.Final.strong_S1_S2` (composition
+with `Pure3`), plus `Dob.Phi` (general class-function action) and `Dob.Rob` (comparison step under
+local perturbations).
+- Compiled on the author's machine (Docker, Lean `v4.32.0`, Mathlib `81a5d25`) against the bridge
+  oleans. 10/10 compiled; no forbidden word.
+- `scripts/CheckAxiomsDob.lean`: all 27 listed theorems depend only on `propext`,
+  `Classical.choice` and `Quot.sound`.
+- `leanchecker` accepted all 10 modules.
+- The files are the working versions of 2026-12-14 with their `#print axioms` lines moved to
+  `scripts/CheckAxiomsDob.lean`. An earlier extension to `β ≤ 1/20` (`L ≥ 2048`) was lost with the
+  author's working folder and is not included.
+- **Not yet run on GitHub's machines.**
+
 ## What was NOT checked yet
+
+- An independent reading of the `Dob` modules and a GitHub run that includes them.
 
 - An independent reading of the `Purity` modules (nobody else has read them).
 - An independent reading of the proofs, in particular of the imported modules the single-phase

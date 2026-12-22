@@ -184,6 +184,18 @@
   "SylInd64",
   "SylWilson64"
  ],
+ "Dob": [
+  "DobCore",
+  "DobTV",
+  "DobGibbs",
+  "DobWilson",
+  "DobGeom",
+  "DobSlab",
+  "DobSeed",
+  "DobPure3",
+  "DobPhi",
+  "DobRob"
+ ],
  "source": {
   "HB095Gap": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Gap.lean",
   "HB095Global": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Global.lean",
@@ -359,6 +371,16 @@
   "SylWilson": "YM-recuperado/SYL_formal/lean/SylWilson.lean",
   "SylBar64": "YM-recuperado/SYL_formal/lean/SylBar64.lean",
   "SylInd64": "YM-recuperado/SYL_formal/lean/SylInd64.lean",
-  "SylWilson64": "YM-recuperado/SYL_formal/lean/SylWilson64.lean"
+  "SylWilson64": "YM-recuperado/SYL_formal/lean/SylWilson64.lean",
+  "DobCore": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobCore.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobTV": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobTV.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobGibbs": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobGibbs.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobWilson": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobWilson.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobGeom": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobGeom.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobSlab": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobSlab.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobSeed": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobSeed.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobPure3": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobPure3.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobPhi": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobPhi.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobRob": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobRob.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)"
  }
 }
