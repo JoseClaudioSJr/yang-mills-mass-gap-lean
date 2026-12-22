@@ -1,6 +1,9 @@
 # Yang–Mills mass gap: spectral interface in Lean 4
 
 [![CI](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25263851.svg)](https://doi.org/10.5281/zenodo.25263851)
+
+*Cite as:* J. C. da Silva Junior, *Yang–Mills mass gap: a Lean 4 reduction to one finite-volume inequality*, Zenodo, [doi:10.5281/zenodo.25263851](https://doi.org/10.5281/zenodo.25263851) (all versions; v0.2.1 is [doi:10.5281/zenodo.25508176](https://doi.org/10.5281/zenodo.25508176)). This is a conditional reduction, not a solution of the problem.
 
 Lean 4 / Mathlib statements and proofs about the **mass gap**, written directly against the public
 Wightman API (`PublicTheory.lean`) of OpenAI's construction of four-dimensional quantum Yang–Mills
