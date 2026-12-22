@@ -16,6 +16,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
 | `Purity` (12 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). |
+| `Dob` (10 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. |
 | `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
 ## Main statements
@@ -43,6 +44,14 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 - `SylWilson.bridge_of_relaxed_proved`, `SylWilson.bridge_of_relaxed64_proved`: the bridge from the
   relaxed seed (`δ ≤ 0.058` with `b₀ ≥ 256`, or `δ ≤ 0.055` with `b₀ ≥ 64`) instead of `δ ≤ 0.008`.
   The relaxed seed is still open.
+- `Dob.Seed.seed0_strong`, `Dob.Final.strong_rect`: for every gauge group and `0 ≤ β ≤ 1/100`, the
+  rectangular defect at `L = 512` is at most 0.008, so the seed holds there unconditionally.
+  `Dob.Final.strong_S1_S2` feeds this into `Pure3` (electric and neutral targets at scale `4·512`).
+  `Dob.Phi.phi_seed_strong` does the same for a general class-function plaquette action with
+  `β·B ≤ 1/50`. `Dob.Rob` contains the comparison step for local perturbations of the Wilson action
+  (not connected to an RG trajectory). This is fixed strong coupling at fixed lattice spacing; it says
+  nothing about the continuum trajectory, and it is much weaker than the paper result for
+  `β ≤ 0.6246`.
 - `Pure1.rect_seed_to_4L`, `Pure3.wilson_S1_S2_sectors`: `D_ret(L) ≤ 0.008` implies the
   electric and neutral targets at scale `4L`.
 - `YangMills.EX02.su2Gauge_isSimple`: SU(2) is a `GaugeGroup` with `IsSimple`, so the upstream
@@ -68,6 +77,8 @@ Known caveats:
   realized construction; if it never does, the conditional theorems are vacuous.
 - Nobody else has read the `Purity` modules yet. They have been compiled and checked on the
   author's machine and on GitHub's machines (run 50726392771).
+- The `Dob` modules have been compiled and checked only on the author's machine, and nobody else
+  has read them.
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
@@ -89,6 +100,7 @@ lake env lean scripts/CheckAxioms.lean
 lake env lean scripts/CheckAxiomsEX02.lean
 lake env lean scripts/CheckAxiomsSinglePhase.lean
 lake env lean scripts/CheckAxiomsPurity.lean
+lake env lean scripts/CheckAxiomsDob.lean
 ```
 
 Expected axioms for every listed theorem: `propext`, `Classical.choice`, `Quot.sound`.
