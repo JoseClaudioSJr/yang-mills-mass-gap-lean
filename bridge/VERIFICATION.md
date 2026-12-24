@@ -143,12 +143,27 @@ local perturbations).
 - The files are the working versions of 2026-12-14 with their `#print axioms` lines moved to
   `scripts/CheckAxiomsDob.lean`. An earlier extension to `β ≤ 1/20` (`L ≥ 2048`) was lost with the
   author's working folder and is not included.
-- **Not yet run on GitHub's machines.**
+- Run on GitHub's machines: see the next section.
+
+## Third clean build on GitHub's machines, with `Dob` (2026-12-22)
+
+The same workflow ran again on the merge commit `39ebcfe`, which adds the `Dob` modules:
+[run 50961715334](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/runs/50961715334).
+Same runners and versions as the earlier runs; nothing was reused from the author's machine or from
+those runs.
+- The build ran from 03:17 to 09:39 UTC, in two stages. All 10,182 modules compiled (the 10,172
+  of the second run plus the 10 `Dob` modules), with 0 failures. The later stages found nothing
+  left to build.
+- The final job ended at 09:50 UTC and passed (`BRIDGE CHECK PASSED`). Every theorem listed in
+  `scripts/CheckAxioms*.lean`, now including `CheckAxiomsDob.lean`, depends only on `propext`,
+  `Classical.choice` and `Quot.sound`. No forbidden word was found. `leanchecker` accepted 185/185
+  bridge modules.
+
+As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
 ## What was NOT checked yet
 
-- An independent reading of the `Dob` modules and a GitHub run that includes them.
-
+- An independent reading of the `Dob` modules (nobody else has read them).
 - An independent reading of the `Purity` modules (nobody else has read them).
 - An independent reading of the proofs, in particular of the imported modules the single-phase
   theorems rely on (`HB114SeedX`, `HB106`, `HB097`, `EX02`, `SeedPublic`).

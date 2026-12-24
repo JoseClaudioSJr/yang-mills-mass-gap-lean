@@ -77,8 +77,8 @@ Known caveats:
   realized construction; if it never does, the conditional theorems are vacuous.
 - Nobody else has read the `Purity` modules yet. They have been compiled and checked on the
   author's machine and on GitHub's machines (run 50726392771).
-- The `Dob` modules have been compiled and checked only on the author's machine, and nobody else
-  has read them.
+- Nobody else has read the `Dob` modules yet. They have been compiled and checked on the
+  author's machine and on GitHub's machines (run 50961715334).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
@@ -126,7 +126,9 @@ Modules of the upstream project are compiled, but `leanchecker` is not run on th
 It passed on 2026-12-20 on commit `6543ad7` (run 50633384800): 10,160/10,160 modules compiled,
 standard axioms only, `leanchecker` 163/163. It passed again on 2026-12-21 on commit `1398586`
 (run 50726392771), with the 12 `Purity` modules: 10,172/10,172 modules compiled, standard axioms
-only, `leanchecker` 175/175. Details are in `VERIFICATION.md`.
+only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39ebcfe`
+(run 50961715334), with the 10 `Dob` modules: 10,182/10,182 modules compiled, standard axioms
+only, `leanchecker` 185/185. Details are in `VERIFICATION.md`.
 
 ## Verification record
 
