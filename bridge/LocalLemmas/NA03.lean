@@ -305,8 +305,7 @@ theorem ibp_sum (w p : Fin 4 → ℝ) :
   congr 1
   funext s
   have hN := norm_c s
-  simp only [dot, ip, sq, c0_mul, c1_mul, c2_mul, c3_mul, c0_mk, c1_mk, c2_mk, c3_mk,
-    Pi.add_apply]
+  simp only [dot, ip, sq, c0_mul, c1_mul, c2_mul, c3_mul, c0_mk, c1_mk, c2_mk, c3_mk]
   rw [← add_mul, ← add_mul]
   congr 1
   linear_combination (-(w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 + w 3 ^ 2)

@@ -5,13 +5,18 @@ import SylInd
 # BSTAR-EQUIV-01: the rectangular seed and hypothesis (B*) of 4Y-M, version 1
 
 Source of (B*): D. Bhattacharjee et al., *The Yang–Mills mass gap from one bound at one scale*,
-Preprints 202611.1282 **version 1** (12 Nov 2026), Section 1.4 and Theorem 7.56, read in the PDF of
-the repository `anaxia-research/4Y-M`, commit `857591f`. Nothing here is about later versions.
+Preprints 202611.1282, **version 1** (posted 12 Nov 2026), Section 1.4 and Theorem 7.56. The
+conventions were read in the PDF that the authors committed on 12 Nov 2026 (`anaxia-research/4Y-M`,
+commit `857591f`, sha256 `8b35a463…d81b`; their own release label is v5.0.0, which is not the
+version 5 of the preprint). See `README.md` for what was and was not compared. Nothing here is
+about later versions of the preprint.
 
 (B*) there: `T₀ ≥ 3` is an integer; `Z_s(T)` is the partition function of the torus `s × ℤ/T`
 divided by the `T`-th power of the leading eigenvalue of the transfer matrix of `s`; and
 `log Z_s(T₀) ≤ γ V(s)` for every spatial torus `s` with all sides in `[2T₀, 48T₀)`, where
-`2γ(96T₀)³ ≤ 1/20`. Their coupling is normalised differently from ours; every statement below is at
+`2γ(96T₀)³ ≤ 1/20`. The definition `BStarV1` does not record `T₀ ≥ 3` nor `0 ≤ γ`: the first
+implication therefore holds under a weaker hypothesis, and the converse produces `γ > 0` and
+`T₀ ≥ 64`. Their coupling is normalised differently from ours; every statement below is at
 one fixed coupling `β ≥ 0`, so this does not matter.
 
 * `defect_rect_le_dyadic_sum` (geometric lemma, any aspect ratio, finite sum).
