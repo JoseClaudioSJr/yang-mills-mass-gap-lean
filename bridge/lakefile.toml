@@ -48,3 +48,9 @@ roots = ["SylKey", "SylTime", "SylInf", "SylLoss", "SylBar", "SylSpec", "SylInd"
 name = "Dob"
 srcDir = "Dob"
 roots = ["DobCore", "DobTV", "DobGibbs", "DobWilson", "DobGeom", "DobSlab", "DobSeed", "DobPure3", "DobPhi", "DobRob"]
+
+[[lean_lib]]
+name = "LocalLemmas"
+srcDir = "LocalLemmas"
+leanOptions = { autoImplicit = false }
+roots = ["BStarEquiv", "NA03"]
