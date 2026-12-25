@@ -273,7 +273,7 @@ theorem ibp (w p : Fin 4 → ℝ) (n1 n2 n3 : ℝ) (hn : n1 ^ 2 + n2 ^ 2 + n3 ^ 
       = Real.cos t * dot w (mk 0 n1 n2 n3 hE * s) - Real.sin t * dot w s := by
     simp only [dot, c0_mul, c1_mul, c2_mul, c3_mul, c0_mk, c1_mk, c2_mk, c3_mk]
     linear_combination (-(Real.sin t) * (w 0 * c0 s + w 1 * c1 s + w 2 * c2 s + w 3 * c3 s)) * hn
-  simp only [e1, e2, Function.comp]
+  simp only [e1, e2]
 
 /-- Sum of the three integrations by parts. -/
 theorem ibp_sum (w p : Fin 4 → ℝ) :
@@ -291,10 +291,15 @@ theorem ibp_sum (w p : Fin 4 → ℝ) :
     have a3 := cont_dot w
     have a4 := cont_dot p
     exact ((((a1.pow 2).sub (a3.pow 2)).add ((a3.mul a1).mul a2))).mul a4.rexp
+  have i12 : ∀ E E' : SU2, Integrable (fun s : SU2 =>
+      (dot w (E * s) ^ 2 - dot w s ^ 2 + dot w s * dot w (E * s) * dot p (E * s))
+        * Real.exp (dot p s)
+      + (dot w (E' * s) ^ 2 - dot w s ^ 2 + dot w s * dot w (E' * s) * dot p (E' * s))
+        * Real.exp (dot p s)) haar := fun E E' => (integ (ct E)).add (integ (ct E'))
   have hs := congrArg₂ (· + ·) (congrArg₂ (· + ·) h1 h2) h3
   beta_reduce at hs
   rw [← integral_add (integ (ct _)) (integ (ct _)),
-    ← integral_add ((integ (ct _)).add (integ (ct _))) (integ (ct _))] at hs
+    ← integral_add (i12 _ _) (integ (ct _))] at hs
   rw [add_zero, add_zero] at hs
   rw [← hs]
   congr 1
@@ -551,7 +556,7 @@ theorem one_link_law (hT : 2 ≤ T) (hS : ∀ k, 2 ≤ S k) {β : ℝ} (hβ : 0 
     rw [integral_const_mul, mul_div_mul_left _ _ (Real.exp_pos _).ne']
 
 /-- `p·s ≤ κ` on the whole sphere means `|p| ≤ κ`. -/
-theorem norm_of_le {p : Fin 4 → ℝ} {κ : ℝ} (hκ : 0 ≤ κ) (h : ∀ s, dot p s ≤ κ) :
+theorem norm_of_le {p : Fin 4 → ℝ} {κ : ℝ} (h : ∀ s, dot p s ≤ κ) :
     sq p ≤ κ ^ 2 := by
   rcases (sq_nonneg' p).eq_or_lt with h0 | h0
   · rw [← h0]; positivity
@@ -584,9 +589,15 @@ theorem kernel_lower (hT : 2 ≤ T) (hS : ∀ k, 2 ≤ S k) {β : ℝ} (hβ : 0 
   linarith
 
 theorem continuous_kernel (β : ℝ) (ℓ : Link (RTorus T S))
-    (U : GaugeConfig UGroup.su2 (RTorus T S)) : Continuous (wilsonK β ℓ U) :=
-  (continuous_condK (haarG UGroup.su2) (continuous_wilsonAction' β) ℓ).comp
-    (continuous_const.prodMk continuous_id)
+    (U : GaugeConfig UGroup.su2 (RTorus T S)) : Continuous (wilsonK β ℓ U) := by
+  have h : Continuous (Function.uncurry (condK (haarG UGroup.su2)
+      (wilsonAction (G := UGroup.su2) (Site := RTorus T S) β) ℓ)) :=
+    continuous_condK (haarG UGroup.su2) (continuous_wilsonAction' β) ℓ
+  have h2 : Continuous fun s : SU2 => Function.uncurry (condK (haarG UGroup.su2)
+      (wilsonAction (G := UGroup.su2) (Site := RTorus T S) β) ℓ) (U, s) :=
+    h.comp (continuous_const.prodMk continuous_id)
+  unfold wilsonK
+  exact h2
 
 /-- Links `(x,0)` and `(x+e₂,3)` have no common plaquette: an example, one link in each of the two
 plaquettes of `na03`, where `kernel_indep` applies. -/
@@ -709,7 +720,9 @@ theorem three_lower (hT : 2 ≤ T) (hS : ∀ k, 2 ≤ S k) {β : ℝ} (hβ : 0 �
       = dot a (s * R) ^ 2 * wilsonK β ℓ U s + dot b (s * R) ^ 2 * wilsonK β ℓ U s
         + dot c (s * R) ^ 2 * wilsonK β ℓ U s := fun s => by ring
   simp only [e]
-  rw [integral_add (i1.add i2) i3, integral_add i1 i2, add_div, add_div]
+  have i12 : Integrable (fun s => dot a (s * R) ^ 2 * wilsonK β ℓ U s
+      + dot b (s * R) ^ 2 * wilsonK β ℓ U s) haar := i1.add i2
+  rw [integral_add i12 i3, integral_add i1 i2, add_div, add_div]
   linarith
 
 /-- Changing the first link of a plaquette multiplies its holonomy on the left. -/

@@ -227,8 +227,8 @@ theorem seedAt_of_seed0 {β : ℝ} {L : ℕ} {δ : ℝ} (h : seed0 (FwG G β) L 
 theorem bstar_v1_implies_seed_sharp {β : ℝ} (hβ : 0 ≤ β) {T : ℕ} (hT : 2 ≤ T)
     (h : BStarV1 G hβ T) : SeedAt G β T (8 / (20 * 96 ^ 3)) := by
   obtain ⟨γ, hγ, hB⟩ := h
-  haveI : ∀ k, NeZero ((fun _ : Fin 3 => 2 * T) k) := fun _ => ⟨by omega⟩
-  have h1 := hB (fun _ => 2 * T) fun _ => ⟨le_rfl, by omega⟩
+  haveI : NeZero (2 * T) := ⟨by omega⟩
+  have h1 := hB (fun _ => 2 * T) fun _ => ⟨le_rfl, by show 2 * T < 48 * T; omega⟩
   have h2 := (logZnorm_le_defect_le G hβ hT (fun _ : Fin 3 => 2 * T)).2
   refine seedAt_of_seed0 G ?_
   unfold seed0
@@ -289,7 +289,7 @@ theorem seed_implies_bstar_v1_scale32 {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (hL 
           ∑ j ∈ range 6, Ddef (FwG G β) (2 ^ j * T) / 16 ^ j
         ≤ vol S / (8 * (T : ℝ) ^ 3) * (24 / 10 ^ 9) := by
           unfold vol; exact mul_le_mul_of_nonneg_left hsum (by positivity)
-      _ = vol S / (T : ℝ) ^ 3 * (3 / 10 ^ 9) := by field_simp; norm_num
+      _ = vol S / (T : ℝ) ^ 3 * (3 / 10 ^ 9) := by field_simp; ring
       _ ≤ vol S / (T : ℝ) ^ 3 * (1 / (40 * 96 ^ 3)) :=
           mul_le_mul_of_nonneg_left (by norm_num) (by positivity)
       _ = 1 / (40 * (96 * (T : ℝ)) ^ 3) * vol S := by field_simp

@@ -23,12 +23,18 @@ jobs:
         run: bash scripts/bridge_ci/install.sh
       - name: Compiled modules that LocalLemmas imports
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/deps-oleans
           key: local-lemmas-${{ hashFiles('bridge/Corridor/**', 'bridge/Purity/**', 'bridge/Dob/**', 'bridge/lake-manifest.json', 'bridge/lean-toolchain') }}
       - name: Compile the imports
         if: steps.cache.outputs.cache-hit != 'true'
         run: python3 scripts/bridge_ci/build.py --out ~/deps-oleans --only YangMillsMassGap.R5_Wilson SylInd DobGeom
+      - name: Keep them for the next run
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/deps-oleans
+          key: ${{ steps.cache.outputs.cache-primary-key }}
       - name: Compile LocalLemmas, forbidden words, axioms, leanchecker
         run: bash scripts/bridge_ci/local_lemmas.sh ~/deps-oleans "$RUNNER_TEMP/out"
