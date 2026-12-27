@@ -32,7 +32,7 @@
 2. What is known about non-triviality of the continuum limit is limited. The upstream statement includes short-distance conditions on the trace field (`TraceTest`). From them we derived in Lean that every limit it produces has a state orthogonal to the vacuum with nonzero energy-momentum. This rules out a theory containing only the vacuum. It does not give a mass gap, and we have not proved separately that the limit is interacting (non-Gaussian). The Lean files are in [`bridge/EX02/`](../bridge/EX02) and do not use the seed. (An earlier version of this page said that non-triviality depends on the seed. That was wrong.)
 3. "Compiles in Lean" means the formal statements are proved. It does not by itself mean the formal statements match the physical problem; see the notes on statement fidelity.
 4. Monte Carlo data, where mentioned, is never used as proof.
-5. The finite-volume seed strategy predates this project (OpenAI family 268; Grover; rStation; Ursachi; Bhattacharjee et al., 4Y-M; Rajabu; SYLforge). Both the higher-dimensional recursion and the rectangular ratio D_ret appeared elsewhere first. See [RELATED_WORK.md](RELATED_WORK.md). No priority is claimed.
+5. The finite-volume seed strategy predates this project (OpenAI families 215 and 268; Grover; rStation; Ursachi; Bhattacharjee et al., 4Y-M; Rajabu; SYLforge). Both the higher-dimensional recursion and the rectangular ratio D_ret appeared elsewhere first. See [RELATED_WORK.md](RELATED_WORK.md). No priority is claimed.
 
 ## Existence check
 Run of 2026-12-20, following the upstream `NOTES.md`, with the pinned tool versions (Lean 4.32.0, comparator `07bc4ea`, lean4export `4e79152`, landrun `5ed4a3d`). Before the run, all 37,673 entries of the upstream `SOURCES.sha256` matched.
