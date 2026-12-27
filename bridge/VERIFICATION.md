@@ -207,11 +207,15 @@ recompiled; `Pure3`, `R5.eigen_family` and the HB-114 chain were used as they ar
 
 ## Lean changes after the third run (2026-12-27)
 
-Two Lean changes were made after the GitHub run recorded above. That run does **not** cover them.
+Three Lean changes were made after the GitHub run recorded above. That run does **not** cover them.
 - `Dob/DobPhi.lean`: the unused hypothesis `β ≤ 1` of `Dob.Phi.phi_seed_strong` was removed. The
   proof is unchanged.
 - `Dob/DobTrajectory.lean` (new, the 11th `Dob` module): `Dob.Trajectory.dob_seedAt`,
   `beta_unbounded`, `dob_window_finite` and `no_dob_seedData`. It imports `DobSeed` and `SylWilson`.
+- `Purity/SEM13BPressure.lean` (new, the 13th `Purity` module): `SEM13B.fixed_iff_relaxed`,
+  `pressure_iff_relaxed` and `bridge_of_pressure`. It imports `SylWilson` only. It restates the
+  relaxed seed of row `L ≥ 256` at one lattice length `L = K·d_N` and as a bound on a pressure
+  difference. It proves no instance of the seed.
 
 Checks, on the author's machine only (Docker, Lean `v4.32.0`, against the oleans of the other
 modules recompiled from `39ebcfe` on the same day):
@@ -220,13 +224,25 @@ modules recompiled from `39ebcfe` on the same day):
   and `Quot.sound` for all of them.
 - `leanchecker` accepted both modules.
 
-The bridge now has 186 modules. A new run of the `Bridge` workflow is needed before the numbers of
+Checks of `SEM13BPressure`, on the author's machine only (same setup; the 12 other `Purity` modules
+were recompiled from `b773da2` into an empty output folder first; Mathlib, the upstream and the rest
+of the bridge were not recompiled):
+- The file compiled with 0 errors and 0 warnings.
+- All 50 declarations of the module depend only on `propext`, `Classical.choice` and `Quot.sound`.
+  `scripts/CheckAxiomsPurity.lean`, now with 9 theorems, reports the same for the listed ones.
+- `leanchecker` accepted the module.
+- The definition `SEM13B.PressureG` was compared with an independent transcription of the target
+  (threshold `N₀` existential for each period, form `L⁴(P_R − P_C) ≤ 0.003625`, pressures written
+  with `log Z`): the two are proved equivalent in a test file kept outside this repository. The
+  check was done by the AI system that co-wrote the bridge, so it is not an independent reading.
+
+The bridge now has 187 modules. A new run of the `Bridge` workflow is needed before the numbers of
 the third run can be quoted for the current sources.
 
 ## What was NOT checked yet
 
-- A GitHub run that includes the Lean changes of 2026-12-27 (`DobPhi` edited, `DobTrajectory`
-  added).
+- A GitHub run that includes the Lean changes of 2026-12-27 (`DobPhi` edited, `DobTrajectory` and
+  `SEM13BPressure` added).
 
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.
