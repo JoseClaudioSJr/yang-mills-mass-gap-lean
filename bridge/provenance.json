@@ -194,7 +194,8 @@
   "DobSeed",
   "DobPure3",
   "DobPhi",
-  "DobRob"
+  "DobRob",
+  "DobTrajectory"
  ],
  "source": {
   "HB095Gap": "Downloads/YM_corredor_v1/ENVIAR_hb095r/src/HB095Gap.lean",
@@ -380,7 +381,8 @@
   "DobSlab": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobSlab.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
   "DobSeed": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobSeed.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
   "DobPure3": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobPure3.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
-  "DobPhi": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobPhi.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
-  "DobRob": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobRob.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)"
+  "DobPhi": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobPhi.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean; unused hypothesis of phi_seed_strong removed on 2026-12-27)",
+  "DobRob": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobRob.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
+  "DobTrajectory": "YM-recuperado/YM_AUDIT_01/CheckInterfaces.lean (theorems I1-I4 of the second reading of 2026-12-27, namespace changed to Dob.Trajectory)"
  }
 }

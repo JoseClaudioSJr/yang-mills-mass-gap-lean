@@ -47,4 +47,4 @@ roots = ["SylKey", "SylTime", "SylInf", "SylLoss", "SylBar", "SylSpec", "SylInd"
 [[lean_lib]]
 name = "Dob"
 srcDir = "Dob"
-roots = ["DobCore", "DobTV", "DobGibbs", "DobWilson", "DobGeom", "DobSlab", "DobSeed", "DobPure3", "DobPhi", "DobRob"]
+roots = ["DobCore", "DobTV", "DobGibbs", "DobWilson", "DobGeom", "DobSlab", "DobSeed", "DobPure3", "DobPhi", "DobRob", "DobTrajectory"]

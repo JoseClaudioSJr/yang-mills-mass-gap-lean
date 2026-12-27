@@ -1,6 +1,7 @@
 import DobPure3
 import DobPhi
 import DobRob
+import DobTrajectory
 #print axioms Dob.compare
 #print axioms Dob.oscBound_Kop
 #print axioms Dob.Geom.wilsonK_cover
@@ -28,3 +29,7 @@ import DobRob
 #print axioms Dob.Seed.seed0_strong
 #print axioms Dob.Wilson.wilson_kerDataTV
 #print axioms Dob.Wilson.ym_invariant
+#print axioms Dob.Trajectory.dob_seedAt
+#print axioms Dob.Trajectory.beta_unbounded
+#print axioms Dob.Trajectory.dob_window_finite
+#print axioms Dob.Trajectory.no_dob_seedData
