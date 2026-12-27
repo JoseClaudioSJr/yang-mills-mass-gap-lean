@@ -15,7 +15,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
-| `Purity` (12 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). |
+| `Purity` (13 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference. |
 | `Dob` (11 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. `DobTrajectory` shows that this range is left on every realized construction. |
 | `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
@@ -44,6 +44,12 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 - `SylWilson.bridge_of_relaxed_proved`, `SylWilson.bridge_of_relaxed64_proved`: the bridge from the
   relaxed seed (`δ ≤ 0.058` with `b₀ ≥ 256`, or `δ ≤ 0.055` with `b₀ ≥ 64`) instead of `δ ≤ 0.008`.
   The relaxed seed is still open.
+- `SEM13B.pressure_iff_relaxed`: the relaxed seed of row `L ≥ 256` is equivalent to a bound at one
+  lattice length `L = K·d_N`, with a single integer `K ≥ 1` and `d_N` the denominator of the mesh
+  (so the box has fixed physical side `K`): `P_R − P_C ≤ 0.003625/L⁴`, where `P_R` and `P_C` are the
+  per-site pressures `log Z / volume` of the tori `L×(2L)³` and `(2L)⁴`, and `0.003625 = 0.058/16`.
+  `SEM13B.bridge_of_pressure` composes this form with the bridge. It is a restatement of the open
+  hypothesis, not progress on it.
 - `Dob.Seed.seed0_strong`, `Dob.Final.strong_rect`: for every gauge group and `0 ≤ β ≤ 1/100`, the
   rectangular defect at `L = 512` is at most 0.008, so the seed holds there unconditionally.
   `Dob.Final.strong_S1_S2` feeds this into `Pure3` (electric and neutral targets at scale `4·512`).
@@ -137,9 +143,9 @@ standard axioms only, `leanchecker` 163/163. It passed again on 2026-12-21 on co
 (run 50726392771), with the 12 `Purity` modules: 10,172/10,172 modules compiled, standard axioms
 only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39ebcfe`
 (run 50961715334), with the 10 `Dob` modules: 10,182/10,182 modules compiled, standard axioms
-only, `leanchecker` 185/185. Details are in `VERIFICATION.md`. Two Lean changes of 2026-12-27
-(`DobPhi` edited, `DobTrajectory` added) came after that run and have only been checked on the
-author's machine.
+only, `leanchecker` 185/185. Details are in `VERIFICATION.md`. Three Lean changes of 2026-12-27
+(`DobPhi` edited, `DobTrajectory` and `SEM13BPressure` added) came after that run and have only been
+checked on the author's machine.
 
 ## Verification record
 

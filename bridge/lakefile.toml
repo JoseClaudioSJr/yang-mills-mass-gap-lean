@@ -42,7 +42,7 @@ roots = ["EX02.SU2", "EX02.Excited", "EX02.JointExcited", "EX02.Final"]
 [[lean_lib]]
 name = "Purity"
 srcDir = "Purity"
-roots = ["SylKey", "SylTime", "SylInf", "SylLoss", "SylBar", "SylSpec", "SylInd", "E7SYL", "SylWilson", "SylBar64", "SylInd64", "SylWilson64"]
+roots = ["SylKey", "SylTime", "SylInf", "SylLoss", "SylBar", "SylSpec", "SylInd", "E7SYL", "SylWilson", "SylBar64", "SylInd64", "SylWilson64", "SEM13BPressure"]
 
 [[lean_lib]]
 name = "Dob"
