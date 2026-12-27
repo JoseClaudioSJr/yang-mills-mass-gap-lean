@@ -15,9 +15,9 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
-| `Purity` (13 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference. |
+| `Purity` (14 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference; `SEM13BTarget` holds consistency checks on that form. |
 | `Dob` (11 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. `DobTrajectory` shows that this range is left on every realized construction. |
-| `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
+| `EX02` (5 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. `EX02.SU2Running` computes the one-loop coefficient of SU(2) and bounds the couplings of a realized construction. |
 
 ## Main statements
 
@@ -50,6 +50,18 @@ and independent auditing. Everything here is meant to be re-checked by machine.
   per-site pressures `log Z / volume` of the tori `L×(2L)³` and `(2L)⁴`, and `0.003625 = 0.058/16`.
   `SEM13B.bridge_of_pressure` composes this form with the bridge. It is a restatement of the open
   hypothesis, not progress on it.
+- `SEM13B.paper_iff`, `SEM13B.drop256`, `SEM13B.pressure_decay` (module `SEM13BTarget`): checks on
+  that pressure form. An independent transcription of the target is equivalent to it; its clause
+  `256 ≤ K·d_N` is redundant; and if the bound holds at `(β, L)` with `L ≥ 256`, then
+  `S⁴(P_R − P_C)(S) ≤ exp(−S/(100L))/8` for every `S ≥ L`, so the threshold `0.003625` is not sharp.
+  `SEM13B.beta_le_log`, `SEM13B.beta_ge_log`: on a realized construction,
+  `(2c₁ − ε)·log d_N ≤ β_{N,p} ≤ (2c₁ + ε)·log(K·d_N)` for all large `N`, uniformly in the period,
+  with `c₁` the upstream one-loop coefficient. None of this proves the seed.
+- `YangMills.EX02.Running.su2_wilsonOneLoop`: for SU(2) and every reference, the upstream
+  normalization forces `c₁ = 11/(6π²)`, so `β_{N,p}/log d_N → 11/(3π²)`.
+  `YangMills.EX02.Running.su2_beta_wedge`: on a realized SU(2) construction,
+  `0.36·log d_N ≤ β_{N,p} ≤ 0.4·log(K·d_N)` for all large `N`. Only the ratio is controlled; the
+  next term of `β_{N,p}` has no bound in the public contract.
 - `Dob.Seed.seed0_strong`, `Dob.Final.strong_rect`: for every gauge group and `0 ≤ β ≤ 1/100`, the
   rectangular defect at `L = 512` is at most 0.008, so the seed holds there unconditionally.
   `Dob.Final.strong_S1_S2` feeds this into `Pure3` (electric and neutral targets at scale `4·512`).
@@ -146,7 +158,8 @@ only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39e
 only, `leanchecker` 185/185. It passed a fourth time on 2026-12-27 on commit `0fe53de`
 (run 52103961790), with the three Lean changes of that day (`DobPhi` edited, `DobTrajectory` and
 `SEM13BPressure` added): 10,184/10,184 modules compiled, standard axioms only, `leanchecker`
-187/187. Details are in `VERIFICATION.md`.
+187/187. Details are in `VERIFICATION.md`. Two modules added later that day (`SEM13BTarget`,
+`EX02.SU2Running`) came after that run and have only been checked on the author's machine.
 
 ## Verification record
 
