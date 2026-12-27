@@ -168,7 +168,8 @@
   "EX02.SU2",
   "EX02.Excited",
   "EX02.JointExcited",
-  "EX02.Final"
+  "EX02.Final",
+  "EX02.SU2Running"
  ],
  "Purity": [
   "SylKey",
@@ -183,7 +184,8 @@
   "SylBar64",
   "SylInd64",
   "SylWilson64",
-  "SEM13BPressure"
+  "SEM13BPressure",
+  "SEM13BTarget"
  ],
  "Dob": [
   "DobCore",
@@ -354,6 +356,7 @@
   "EX02.Excited": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Excited.lean",
   "EX02.JointExcited": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/JointExcited.lean",
   "EX02.Final": "Downloads/YM_corredor_v1/ENVIAR_exist2/lean/EX02/Final.lean",
+  "EX02.SU2Running": "YM-recuperado/SEM13B_D/CheckSU2Running.lean (test file of the check of 2026-12-27; namespace changed to YangMills.EX02.Running, comments translated)",
   "HB114Aux": "split from HB114Final (this repository, 2026-12-20)",
   "SPBridge": "YM-recuperado/4YM_13_3/lean/SPBridge.lean (header comments edited)",
   "SPLat": "YM-recuperado/4YM_13_3/lean/SPLat.lean",
@@ -375,6 +378,7 @@
   "SylInd64": "YM-recuperado/SYL_formal/lean/SylInd64.lean",
   "SylWilson64": "YM-recuperado/SYL_formal/lean/SylWilson64.lean",
   "SEM13BPressure": "YM-recuperado/SEM13B_D/recebido/SEM13BPressure.lean (draft of 2026-12-27; header comment rewritten, two tactic lines cleaned, #print axioms lines moved to scripts/CheckAxiomsPurity.lean)",
+  "SEM13BTarget": "YM-recuperado/SEM13B_D/CheckSEM13B.lean (test file of the check of 2026-12-27; axiom-audit command removed, namespace changed to SEM13B, comments translated)",
   "DobCore": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobCore.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
   "DobTV": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobTV.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
   "DobGibbs": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobGibbs.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",

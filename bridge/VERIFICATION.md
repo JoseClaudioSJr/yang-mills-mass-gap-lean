@@ -256,8 +256,38 @@ stage because it did not include `SEM13BPressure`.)
 
 As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
+## Lean changes after the fourth run (2026-12-27)
+
+Two modules were added after the fourth run. That run does **not** cover them.
+- `Purity/SEM13BTarget.lean` (new, the 14th `Purity` module): checks on the pressure form of
+  `SEM13BPressure` (`SEM13B.paper_iff`, `drop256`, `pressure_iff_seedAt_gen`, `pressure_decay`,
+  `pressure_dob`, `pressure_of_limsup`) and bounds for the couplings of a realized construction
+  (`SEM13B.beta_le_log`, `beta_ge_log`, `beta_window`). It imports `SEM13BPressure` and
+  `DobTrajectory`.
+- `EX02/SU2Running.lean` (new, the 5th `EX02` module): `YangMills.EX02.Running.su2_wilsonOneLoop`
+  (`wilsonOneLoop B = 11/(6π²)` for `su2Gauge` and every reference `B`), `su2_running_bounds` and
+  `su2_beta_wedge`. It imports `EX02.SU2` and `SEM13BTarget`.
+
+Both files come from the test files written during the check of `SEM13BPressure` recorded above.
+They prove no instance of the seed.
+
+Checks, on the author's machine only (Docker, Lean `v4.32.0`, against the oleans of the other
+modules; Mathlib, the upstream and the rest of the bridge were not recompiled):
+- Both files compiled with 0 errors and 0 warnings.
+- All declarations of the two modules (24 and 17) depend only on `propext`, `Classical.choice` and
+  `Quot.sound`. `scripts/CheckAxiomsPurity.lean` (now 18 theorems) and
+  `scripts/CheckAxiomsEX02.lean` (now 10 theorems) report the same for the listed ones.
+- `leanchecker` accepted both modules.
+- The checks were done by the AI system that co-wrote the bridge, which also wrote these two
+  modules. Nobody else has read them.
+
+The bridge now has 189 modules. A new run of the `Bridge` workflow is needed before the numbers of
+the fourth run can be quoted for the current sources.
+
 ## What was NOT checked yet
 
+- A GitHub run that includes the two modules added after the fourth run (`SEM13BTarget`,
+  `EX02.SU2Running`), and any reading of them by someone else.
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.
 - An independent reading of the `Purity` modules. Same remark.
