@@ -2,7 +2,7 @@
 
 *A self-contained finite-volume inequality for 4D SU(2) lattice gauge theory. If it is proved on the relevant coupling trajectory, the formally verified machinery of this project upgrades it to a mass gap statement. It is open.*
 
-*Updated 2026-12-21: the target is now **D_ret ≤ 0.058** (for some even L ≥ 256). The earlier threshold 0.008 is no longer needed, because SYLforge's purity theorem, now formalized in Lean, bridges the gap (§2).*
+*Updated 2026-12-21: the target is now **D_ret ≤ 0.058** (for some L ≥ 256). The earlier threshold 0.008 is no longer needed, because SYLforge's purity theorem, now formalized in Lean, bridges the gap (§2).*
 
 ## 1. Setting
 - Wilson lattice gauge theory with gauge group SU(2) on a 4D periodic box Λ = L × (2L)³ (time × space).
@@ -16,15 +16,15 @@
 
 D_ret(L) ≥ 0 is minus the log-purity of the "thermal state" at inverse temperature L.
 
-**Seed (current target):** on the relevant trajectory, at a scale bounded in physical units, there exists an even L ≥ 256 with
+**Seed (current target):** on the relevant trajectory, at a scale bounded in physical units, there exists an L ≥ 256 with
 
   **D_ret(L) ≤ 0.058**
 
 (or, alternatively, some L ≥ 64 with D_ret(L) ≤ 0.055).
 
-**Why 0.058 suffices.** The bridge was first proved from the stronger condition D_ret ≤ 0.008. A theorem of SYLforge ([one-box draft](https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-box.tex), "purity" theorem, rows L ≥ 256 and L ≥ 64) gives exponential decay of the excited weight on all larger tori. Hence D_ret ≤ 0.058 at L implies D_ret ≤ 0.008 at scale about 553L (185L for the second row), which is still bounded in physical units. The bridge then applies unchanged.
+**Why 0.058 suffices.** The bridge was first proved from the stronger condition D_ret ≤ 0.008. A theorem of SYLforge ([one-box draft](https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-box.tex), "purity" theorem, rows L ≥ 256 and L ≥ 64) gives exponential decay of the excited weight on all larger tori. Hence D_ret ≤ 0.058 at L implies D_ret ≤ 0.008 at scale 560L (190L for the second row), which is still bounded in physical units. The bridge then applies unchanged. These are the factors used in the Lean proof; the smallest integers that would do are 553 and 185. The gap guaranteed by the bridge is smaller by the same factor, because it is inversely proportional to the physical scale of the seed.
 - This is SYLforge's result, not ours.
-- Both rows and their composition with the bridge are formalized in Lean (`bridge/Purity`, 2026-12-21): `SylWilson.bridge_of_relaxed_proved` takes D_ret ≤ 0.058 at some even L ≥ 256 as its only hypothesis about the theory, and `bridge_of_relaxed64_proved` the second row. Standard axioms only. Our proof of the "loss" lemma differs from SYLforge's.
+- Both rows and their composition with the bridge are formalized in Lean (`bridge/Purity`, 2026-12-21): `SylWilson.bridge_of_relaxed_proved` has the relaxed seed `E7SYL.RelaxedSeedG` as its only hypothesis about the theory, and `bridge_of_relaxed64_proved` the second row. The relaxed seed is more than the inequality at one L: for one realized construction it asks for a single δ ≤ 0.058, a single physical length ℓ and an infinite set of periods such that, for each of these periods and every sufficiently fine lattice, D_ret ≤ δ holds at some scale b₀ ≥ 256 with a·b₀ ≤ ℓ. No parity condition on L is needed. In SYLforge's paper evenness belongs to the information test (their Theorem 1), not to the purity theorem. Standard axioms only. Our proof of the "loss" lemma differs from SYLforge's.
 - The `Purity` modules compiled from scratch on GitHub's machines (run 50726392771, `leanchecker` 175/175). Nobody else has read the proofs yet.
 
 The original threshold **0.008** remains a valid, stronger target, and proving it for some L ≥ 2, under the same conditions on the trajectory and the scale, also suffices.
@@ -75,7 +75,7 @@ The split does not make the problem easier. The neutral condition is the seed ag
 |---|---|
 | Free lattice photon (U(1), 2 polarizations, k ≠ 0) | ≈ 1.946 (scale invariant) |
 | Free SU(2) (3 colours, same approximation) | ≈ 5.84 |
-| Target | 0.058 at some even L ≥ 256 (original: 0.008) |
+| Target | 0.058 at some L ≥ 256 (original: 0.008) |
 
 - A massless theory has a scale-invariant D_ret of order 1. The seed can therefore only hold at a scale where the theory has developed a gap: a box several correlation lengths wide.
 - No argument that controls only scales where the running coupling is small can certify the seed. (This is a heuristic, conditional on small-volume perturbation theory.)

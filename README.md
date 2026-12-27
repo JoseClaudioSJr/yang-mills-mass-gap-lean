@@ -18,7 +18,7 @@ future proof would plug into, and keeps a strict record of what is proved.
 > itself is believed to contain the core difficulty of the problem. **No proof of the mass gap is claimed.**
 >
 > Since 2026-12-15 (both items compiled from scratch on GitHub's machines; independent reading of the proofs pending):
-> - **The target is weaker.** The seed is now D_ret ≤ 0.058 at some even L ≥ 256, instead of 0.008. This uses SYLforge's purity theorem, which is their result; the Lean formalization is in [`bridge/Purity`](bridge/Purity).
+> - **The target is weaker.** The seed is now D_ret ≤ 0.058 at some L ≥ 256, instead of 0.008. This uses SYLforge's purity theorem, which is their result; the Lean formalization is in [`bridge/Purity`](bridge/Purity).
 > - **The seed holds at very strong coupling, in Lean** (β ≤ 1/100, L = 512, every gauge group; [`bridge/Dob`](bridge/Dob)). This is at fixed lattice spacing and says nothing about the continuum trajectory, where the seed is open.
 >
 > Where to read more:
