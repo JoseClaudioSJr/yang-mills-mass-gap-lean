@@ -91,9 +91,11 @@ Known caveats:
   realized construction; if it never does, the conditional theorems are vacuous.
 - Nobody independent has read the `Purity` modules yet (a second reading by the AI system that
   co-wrote them is recorded in `VERIFICATION.md`). They have been compiled and checked on the
-  author's machine and on GitHub's machines (run 50726392771).
+  author's machine and on GitHub's machines (run 50726392771; run 52103961790 for the current 13
+  modules).
 - Nobody independent has read the `Dob` modules yet (same remark). They have been compiled and checked on the
-  author's machine and on GitHub's machines (run 50961715334).
+  author's machine and on GitHub's machines (run 50961715334; run 52103961790 for the current 11
+  modules).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
 
@@ -143,9 +145,10 @@ standard axioms only, `leanchecker` 163/163. It passed again on 2026-12-21 on co
 (run 50726392771), with the 12 `Purity` modules: 10,172/10,172 modules compiled, standard axioms
 only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39ebcfe`
 (run 50961715334), with the 10 `Dob` modules: 10,182/10,182 modules compiled, standard axioms
-only, `leanchecker` 185/185. Details are in `VERIFICATION.md`. Three Lean changes of 2026-12-27
-(`DobPhi` edited, `DobTrajectory` and `SEM13BPressure` added) came after that run and have only been
-checked on the author's machine.
+only, `leanchecker` 185/185. It passed a fourth time on 2026-12-27 on commit `0fe53de`
+(run 52103961790), with the three Lean changes of that day (`DobPhi` edited, `DobTrajectory` and
+`SEM13BPressure` added): 10,184/10,184 modules compiled, standard axioms only, `leanchecker`
+187/187. Details are in `VERIFICATION.md`.
 
 ## Verification record
 
