@@ -585,7 +585,7 @@ end Seed
 
 /-- **Constantes:** `βB ≤ 1/50`, `L = 512` ⇒ `|F_φ| ≤ 8/1000`. -/
 theorem phi_seed_strong {φ : G.carrier → ℝ} {B : ℝ} (hφ : PhiData φ B) {β : ℝ} (hβ : 0 ≤ β)
-    (hβB : β * B ≤ 1 / 50) (hβ1 : β ≤ 1) :
+    (hβB : β * B ≤ 1 / 50) :
     |Fphi φ 512 (Ssp 512) β| ≤ 8 / 1000 := by
   have hB : 0 ≤ B := by
     haveI : Nonempty G.carrier := ⟨1⟩

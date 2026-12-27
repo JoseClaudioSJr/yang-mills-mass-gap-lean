@@ -189,22 +189,44 @@ findings were all minor and concern wording:
 - `Dob.Phi` was described as covering class-function actions; the hypothesis is only continuity
   and `0 ≤ φ ≤ B`, and its defect is not connected to the bridge. Corrected here and in
   `README.md`.
-- `Dob.Phi.phi_seed_strong` carries a hypothesis `β ≤ 1` that its proof does not use. Not changed
-  here, because changing a Lean file would put it outside the GitHub run recorded above.
+- `Dob.Phi.phi_seed_strong` carried a hypothesis `β ≤ 1` that its proof did not use. Removed
+  (see the next section).
 - `Dob.Seed.seed0_strong` controls the first of the four rectangular defects. The full predicate
-  `SeedAt` used by the bridge follows by the axis symmetry, but that three-line composition is not
-  stated in the modules.
+  `SeedAt` used by the bridge follows by the axis symmetry; it is now stated as
+  `Dob.Trajectory.dob_seedAt` (next section).
 - Some internal lemmas of `Purity` have unused hypotheses.
 
 The reading also showed, from the upstream definitions (`WilsonTrajectory.bare` and
 `WilsonData.positive`), that on every realized construction the couplings `β_{N,p}` tend to
 infinity uniformly in `p`. Hence the `Dob` result (`β ≤ 1/100`) cannot supply the seed required by
-the bridge. This agrees with what this file and `docs/STATUS.md` already said.
+the bridge. This agrees with what this file and `docs/STATUS.md` already said. It is now a Lean
+theorem, `Dob.Trajectory.beta_unbounded` (next section).
 
 Not covered by this reading: Mathlib, the upstream and the other 163 bridge modules were not
 recompiled; `Pure3`, `R5.eigen_family` and the HB-114 chain were used as they are.
 
+## Lean changes after the third run (2026-12-27)
+
+Two Lean changes were made after the GitHub run recorded above. That run does **not** cover them.
+- `Dob/DobPhi.lean`: the unused hypothesis `β ≤ 1` of `Dob.Phi.phi_seed_strong` was removed. The
+  proof is unchanged.
+- `Dob/DobTrajectory.lean` (new, the 11th `Dob` module): `Dob.Trajectory.dob_seedAt`,
+  `beta_unbounded`, `dob_window_finite` and `no_dob_seedData`. It imports `DobSeed` and `SylWilson`.
+
+Checks, on the author's machine only (Docker, Lean `v4.32.0`, against the oleans of the other
+modules recompiled from `39ebcfe` on the same day):
+- Both files compiled with 0 errors.
+- `scripts/CheckAxiomsDob.lean`, now with 31 theorems, reports only `propext`, `Classical.choice`
+  and `Quot.sound` for all of them.
+- `leanchecker` accepted both modules.
+
+The bridge now has 186 modules. A new run of the `Bridge` workflow is needed before the numbers of
+the third run can be quoted for the current sources.
+
 ## What was NOT checked yet
+
+- A GitHub run that includes the Lean changes of 2026-12-27 (`DobPhi` edited, `DobTrajectory`
+  added).
 
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.

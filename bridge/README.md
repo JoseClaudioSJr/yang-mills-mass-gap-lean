@@ -16,7 +16,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
 | `Purity` (12 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). |
-| `Dob` (10 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. |
+| `Dob` (11 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. `DobTrajectory` shows that this range is left on every realized construction. |
 | `EX02` (4 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. |
 
 ## Main statements
@@ -54,6 +54,12 @@ and independent auditing. Everything here is meant to be re-checked by machine.
   (not connected to an RG trajectory). This is fixed strong coupling at fixed lattice spacing; it says
   nothing about the continuum trajectory, and it is much weaker than the paper result for
   `β ≤ 0.6246`.
+- `Dob.Trajectory.dob_seedAt`: the full predicate `SeedAt` of the bridge (all four rectangular
+  defects) at `L = 512`, `δ = 0.008`, for `0 ≤ β ≤ 1/100`.
+  `Dob.Trajectory.beta_unbounded`: on every realized construction the couplings `β_{N,p}` tend to
+  infinity, uniformly in `p` (from the upstream definitions). Hence
+  `Dob.Trajectory.no_dob_seedData`: no `SeedData` of a realized construction has all its couplings
+  in the range `β ≤ 1/100`. The strong-coupling result cannot supply the seed of the bridge.
 - `Pure1.rect_seed_to_4L`, `Pure3.wilson_S1_S2_sectors`: `D_ret(L) ≤ 0.008` implies the
   electric and neutral targets at scale `4L`.
 - `YangMills.EX02.su2Gauge_isSimple`: SU(2) is a `GaugeGroup` with `IsSimple`, so the upstream
@@ -131,7 +137,9 @@ standard axioms only, `leanchecker` 163/163. It passed again on 2026-12-21 on co
 (run 50726392771), with the 12 `Purity` modules: 10,172/10,172 modules compiled, standard axioms
 only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39ebcfe`
 (run 50961715334), with the 10 `Dob` modules: 10,182/10,182 modules compiled, standard axioms
-only, `leanchecker` 185/185. Details are in `VERIFICATION.md`.
+only, `leanchecker` 185/185. Details are in `VERIFICATION.md`. Two Lean changes of 2026-12-27
+(`DobPhi` edited, `DobTrajectory` added) came after that run and have only been checked on the
+author's machine.
 
 ## Verification record
 
