@@ -133,7 +133,8 @@ As with the first run, this is an independent build, not an independent reading 
 Ten modules in `Dob/` prove the seed at very strong coupling by a Dobrushin comparison in total
 variation, without the seed hypothesis: `Dob.Seed.seed0_strong` (`|D_ret(512)| ≤ 0.008` for
 `0 ≤ β ≤ 1/100`, every gauge group), `Dob.Final.strong_rect` and `Dob.Final.strong_S1_S2` (composition
-with `Pure3`), plus `Dob.Phi` (general class-function action) and `Dob.Rob` (comparison step under
+with `Pure3`), plus `Dob.Phi` (any continuous plaquette action `β Σ_p φ(U_p)` with `0 ≤ φ ≤ B`; `φ` need not be a
+class function) and `Dob.Rob` (comparison step under
 local perturbations).
 - Compiled on the author's machine (Docker, Lean `v4.32.0`, Mathlib `81a5d25`) against the bridge
   oleans. 10/10 compiled; no forbidden word.
@@ -161,10 +162,53 @@ those runs.
 
 As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
+## Second reading of `Dob` and `Purity` (2026-12-27, not independent)
+
+On 2026-12-27 the 22 modules of `Dob/` and `Purity/` at commit `39ebcfe` were read again, in full
+and adversarially, by Claude (Anthropic). The modules were written with Claude, so this is a second
+reading by the same AI system on the author's machine. It is **not** an independent reading, and the
+status of both libraries stays 🔶.
+
+What was done:
+- Both proofs were rewritten as ordinary mathematics and checked step by step, including the
+  "loss" lemma (our own proof) and the comparison with SYLforge's paper at revision `6235f22`.
+- The 22 modules were recompiled from a clean clone into an empty output folder, against the
+  dependency oleans already on the machine: 22/22 compiled and `leanchecker` accepted 22/22.
+- The axioms of every declaration of the 22 modules were collected, not only of the listed
+  theorems: 357 declarations in `Dob`, 331 in `Purity`, all depending only on `propext`,
+  `Classical.choice` and `Quot.sound`.
+- The constants were recomputed with exact rationals and outward-rounded interval arithmetic
+  (both base inequalities and both barrier inequalities of `Purity`; the final constant of `Dob`
+  is exactly 3·2⁻⁴⁶⁴). Numerical counterexample searches found no violation of any intermediate
+  inequality.
+
+Result: no mathematical error, no circularity and no misplaced quantifier were found. The
+findings were all minor and concern wording:
+- `docs/SEED_CHALLENGE.md` asked for an even `L` and quoted the scale factors 553 and 185; the Lean
+  statements have no parity condition and use 560 and 190. Corrected.
+- `Dob.Phi` was described as covering class-function actions; the hypothesis is only continuity
+  and `0 ≤ φ ≤ B`, and its defect is not connected to the bridge. Corrected here and in
+  `README.md`.
+- `Dob.Phi.phi_seed_strong` carries a hypothesis `β ≤ 1` that its proof does not use. Not changed
+  here, because changing a Lean file would put it outside the GitHub run recorded above.
+- `Dob.Seed.seed0_strong` controls the first of the four rectangular defects. The full predicate
+  `SeedAt` used by the bridge follows by the axis symmetry, but that three-line composition is not
+  stated in the modules.
+- Some internal lemmas of `Purity` have unused hypotheses.
+
+The reading also showed, from the upstream definitions (`WilsonTrajectory.bare` and
+`WilsonData.positive`), that on every realized construction the couplings `β_{N,p}` tend to
+infinity uniformly in `p`. Hence the `Dob` result (`β ≤ 1/100`) cannot supply the seed required by
+the bridge. This agrees with what this file and `docs/STATUS.md` already said.
+
+Not covered by this reading: Mathlib, the upstream and the other 163 bridge modules were not
+recompiled; `Pure3`, `R5.eigen_family` and the HB-114 chain were used as they are.
+
 ## What was NOT checked yet
 
-- An independent reading of the `Dob` modules (nobody else has read them).
-- An independent reading of the `Purity` modules (nobody else has read them).
+- An independent reading of the `Dob` modules. The only second reading so far is the one above, by
+  the AI system that co-wrote them.
+- An independent reading of the `Purity` modules. Same remark.
 - An independent reading of the proofs, in particular of the imported modules the single-phase
   theorems rely on (`HB114SeedX`, `HB106`, `HB097`, `EX02`, `SeedPublic`).
 - `leanchecker` on the upstream modules. The workflow compiles them, but does not run

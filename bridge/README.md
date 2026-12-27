@@ -47,8 +47,10 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 - `Dob.Seed.seed0_strong`, `Dob.Final.strong_rect`: for every gauge group and `0 ≤ β ≤ 1/100`, the
   rectangular defect at `L = 512` is at most 0.008, so the seed holds there unconditionally.
   `Dob.Final.strong_S1_S2` feeds this into `Pure3` (electric and neutral targets at scale `4·512`).
-  `Dob.Phi.phi_seed_strong` does the same for a general class-function plaquette action with
-  `β·B ≤ 1/50`. `Dob.Rob` contains the comparison step for local perturbations of the Wilson action
+  `Dob.Phi.phi_seed_strong` proves the analogous bound for any continuous plaquette action
+  `β Σ_p φ(U_p)` with `0 ≤ φ ≤ B` and `β·B ≤ 1/50`. The estimate does not need `φ` to be a class
+  function. The defect there is that of the action's own partition function; for general `φ` it is
+  not connected to the bridge. `Dob.Rob` contains the comparison step for local perturbations of the Wilson action
   (not connected to an RG trajectory). This is fixed strong coupling at fixed lattice spacing; it says
   nothing about the continuum trajectory, and it is much weaker than the paper result for
   `β ≤ 0.6246`.
@@ -75,9 +77,10 @@ Known caveats:
 - The clustering statements cover separations by integer time steps only and give no decay rate.
 - The seed may turn out to be unsatisfiable. We have no proof that `SeedData` holds for any
   realized construction; if it never does, the conditional theorems are vacuous.
-- Nobody else has read the `Purity` modules yet. They have been compiled and checked on the
+- Nobody independent has read the `Purity` modules yet (a second reading by the AI system that
+  co-wrote them is recorded in `VERIFICATION.md`). They have been compiled and checked on the
   author's machine and on GitHub's machines (run 50726392771).
-- Nobody else has read the `Dob` modules yet. They have been compiled and checked on the
+- Nobody independent has read the `Dob` modules yet (same remark). They have been compiled and checked on the
   author's machine and on GitHub's machines (run 50961715334).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
   is interacting (non-Gaussian).
