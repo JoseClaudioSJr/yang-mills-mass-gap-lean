@@ -207,7 +207,8 @@ recompiled; `Pure3`, `R5.eigen_family` and the HB-114 chain were used as they ar
 
 ## Lean changes after the third run (2026-12-27)
 
-Three Lean changes were made after the GitHub run recorded above. That run does **not** cover them.
+Three Lean changes were made after the GitHub run recorded above. That run does **not** cover them;
+the fourth run, recorded in the next section, does.
 - `Dob/DobPhi.lean`: the unused hypothesis `β ≤ 1` of `Dob.Phi.phi_seed_strong` was removed. The
   proof is unchanged.
 - `Dob/DobTrajectory.lean` (new, the 11th `Dob` module): `Dob.Trajectory.dob_seedAt`,
@@ -236,13 +237,26 @@ of the bridge were not recompiled):
   with `log Z`): the two are proved equivalent in a test file kept outside this repository. The
   check was done by the AI system that co-wrote the bridge, so it is not an independent reading.
 
-The bridge now has 187 modules. A new run of the `Bridge` workflow is needed before the numbers of
-the third run can be quoted for the current sources.
+The bridge now has 187 modules.
+
+## Fourth clean build on GitHub's machines, with the changes of 2026-12-27
+
+The same workflow ran again on the merge commit `0fe53de`, which contains the three changes above:
+[run 52103961790](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/runs/52103961790).
+Same runners and versions as the earlier runs; nothing was reused from the author's machine or from
+those runs. (An earlier run of the same day on `b773da2`, 52096266907, was cancelled in its first
+stage because it did not include `SEM13BPressure`.)
+- The build ran from 11:50 to 20:37 UTC, in two stages. All 10,184 modules compiled (the 10,182
+  of the third run plus `DobTrajectory` and `SEM13BPressure`), with 0 failures. The later stages
+  found nothing left to build.
+- The final job ended at 20:55 UTC and passed (`BRIDGE CHECK PASSED`). The 60 theorems listed in
+  `scripts/CheckAxioms*.lean` and the 11 of `SeedBridge/HB114Audit.lean` depend only on `propext`,
+  `Classical.choice` and `Quot.sound`. No forbidden word was found. `leanchecker` accepted 187/187
+  bridge modules.
+
+As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
 ## What was NOT checked yet
-
-- A GitHub run that includes the Lean changes of 2026-12-27 (`DobPhi` edited, `DobTrajectory` and
-  `SEM13BPressure` added).
 
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.
