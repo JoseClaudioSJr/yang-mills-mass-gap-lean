@@ -3,7 +3,9 @@ import SylTime
 /-! # SYL-ONEBOX in Lean, part 3: Lemma "time" for a summable spectrum
 
 `Z n = Σᵢ μᵢⁿ` (`n ≥ 2`) with `0 ≤ μᵢ ≤ μ_{j0}`, `μ_{j0} > 0`. The purity at integer time `n` is
-`Z(2n)/Z(n)²`. Lemma "time" passes from finite truncations to the limit. -/
+`Z(2n)/Z(n)²`. Lemma "time" passes from finite truncations to the limit.
+
+Credit: SYLforge (`papers/one-box.tex`, commit 6235f22), Lemma "time". -/
 
 open Real Finset Set Filter Topology
 

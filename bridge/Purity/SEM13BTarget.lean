@@ -22,6 +22,9 @@ couplings of a realized construction. Written during a check of that module on 2
 * `pressure_of_limsup`: a sufficient criterion with a strict `limsup`.
 
 Nothing here proves that `PressureG` holds.
+
+Credit: SYLforge (`papers/one-box.tex`, commit 6235f22) for the purity theorem
+(`SylWilson.sylPurityAt`), which `pressure_decay` uses.
 -/
 
 set_option autoImplicit false

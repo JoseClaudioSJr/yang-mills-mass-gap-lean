@@ -21,6 +21,9 @@ the defect is at most `φ(exp(−(a·S/L + c + c/S)))`, with `(a, c) = (0.01, 3.
 
 Nothing here proves an instance of the seed. No existing module is modified; `E7SYL` and
 `SylWilson.bridge_of_relaxed_proved` keep the factors `560` and `190`.
+
+Credit: SYLforge (`papers/one-box.tex`, commit 6235f22) for the purity theorem and the invariant
+of its proof, which this module uses.
 -/
 
 set_option autoImplicit false
