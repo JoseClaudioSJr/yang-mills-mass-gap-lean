@@ -281,13 +281,37 @@ modules; Mathlib, the upstream and the rest of the bridge were not recompiled):
 - The checks were done by the AI system that co-wrote the bridge, which also wrote these two
   modules. Nobody else has read them.
 
-The bridge now has 189 modules. A new run of the `Bridge` workflow is needed before the numbers of
+A third module was added later the same day. The fourth run does **not** cover it either.
+- `Purity/PuritySharp.lean` (new, the 15th `Purity` module): `PuritySharp.all_larger204`,
+  `all_larger68`, `seedData204`, `seedData68`, `seedG204`, `seedG68`, `bridge204`, `bridge68`. From
+  the relaxed seed at scale `L` it gives the original seed at every scale `S ≥ 204·L` (row
+  `L ≥ 64`: `S ≥ 68·L`), where `E7SYL` has `560·L` and `190·L`. It imports `SylWilson64` only and
+  changes no existing module. It proves no instance of the seed.
+
+Origin: the file was received as a draft script (`PuritySharp_204_68.zip`, sha256 `c7f46ff9…d9c8`)
+written by another AI system, which had not compiled it. In the repository the header comment was
+rewritten, the `#print axioms` lines moved to `scripts/CheckAxiomsPurity.lean`, and
+`seedData204_ell`, `seedData68_ell`, `bridge204` and `bridge68` were added by the AI system that
+co-wrote the bridge.
+
+Checks of `PuritySharp`, on the author's machine only (same setup; the 12 `Purity` modules it
+depends on were recompiled into an empty output folder first):
+- The draft compiled unchanged against `dcd77c6`, with 0 errors, and its four listed theorems
+  depend only on `propext`, `Classical.choice` and `Quot.sound`.
+- The module as committed compiled with 0 errors and 0 warnings. `scripts/CheckAxiomsPurity.lean`
+  (now 24 theorems) reports only the three standard axioms for all of them.
+- `leanchecker` accepted the module.
+- The arithmetic was checked independently with exact rational numbers: `0.01·204 + 3.4835` and
+  `0.03·68 + 3.479` are at least `5.519`, and `φ(exp(−5.519)) ≤ 0.008`. With 203 and 67 the bound
+  of the invariant is above 0.008 for every admissible `L`. This last statement is not formalized.
+
+The bridge now has 190 modules. A new run of the `Bridge` workflow is needed before the numbers of
 the fourth run can be quoted for the current sources.
 
 ## What was NOT checked yet
 
-- A GitHub run that includes the two modules added after the fourth run (`SEM13BTarget`,
-  `EX02.SU2Running`), and any reading of them by someone else.
+- A GitHub run that includes the three modules added after the fourth run (`SEM13BTarget`,
+  `EX02.SU2Running`, `PuritySharp`), and any reading of them by someone else.
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.
 - An independent reading of the `Purity` modules. Same remark.
