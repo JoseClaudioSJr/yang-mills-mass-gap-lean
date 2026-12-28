@@ -110,7 +110,8 @@ Known caveats:
   realized construction; if it never does, the conditional theorems are vacuous.
 - Nobody independent has read the `Purity` modules yet (a second reading by the AI system that
   co-wrote them is recorded in `VERIFICATION.md`). They have been compiled and checked on the
-  author's machine and on GitHub's machines (runs 50726392771 and, with `SEM13BPressure`, 52103961790).
+  author's machine and on GitHub's machines (runs 50726392771; with `SEM13BPressure`, 52103961790;
+  with `SEM13BTarget` and `PuritySharp`, 52204696796).
 - Nobody independent has read the `Dob` modules yet (same remark). They have been compiled and checked on the
   author's machine and on GitHub's machines (runs 50961715334 and, with `DobTrajectory`, 52103961790).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
@@ -165,9 +166,11 @@ only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39e
 only, `leanchecker` 185/185. It passed a fourth time on 2026-12-27 on commit `0fe53de`
 (run 52103961790), with the three Lean changes of that day (`DobPhi` edited, `DobTrajectory` and
 `SEM13BPressure` added): 10,184/10,184 modules compiled, standard axioms only, `leanchecker`
-187/187. Details are in `VERIFICATION.md`. Three modules added later that day (`SEM13BTarget`,
-`EX02.SU2Running`, `PuritySharp`) came after that run and have only been checked on the author's
-machine.
+187/187. It passed a fifth time on 2026-12-28 on commit `2c29c74` (run 52204696796), with the three
+modules added after the fourth run (`SEM13BTarget`, `EX02.SU2Running`, `PuritySharp`):
+10,187/10,187 modules compiled, standard axioms only, `leanchecker` 190/190. Details are in
+`VERIFICATION.md`. After that run, the header comments of four `Purity` modules gained a credit
+line (a comment-only change, not recompiled).
 
 ## Verification record
 

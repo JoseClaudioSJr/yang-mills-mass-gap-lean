@@ -258,7 +258,8 @@ As with the earlier runs, this is an independent build, not an independent readi
 
 ## Lean changes after the fourth run (2026-12-27)
 
-Two modules were added after the fourth run. That run does **not** cover them.
+Two modules were added after the fourth run. That run does **not** cover them; the fifth run,
+recorded in the next section, does.
 - `Purity/SEM13BTarget.lean` (new, the 14th `Purity` module): checks on the pressure form of
   `SEM13BPressure` (`SEM13B.paper_iff`, `drop256`, `pressure_iff_seedAt_gen`, `pressure_decay`,
   `pressure_dob`, `pressure_of_limsup`) and bounds for the couplings of a realized construction
@@ -281,7 +282,8 @@ modules; Mathlib, the upstream and the rest of the bridge were not recompiled):
 - The checks were done by the AI system that co-wrote the bridge, which also wrote these two
   modules. Nobody else has read them.
 
-A third module was added later the same day. The fourth run does **not** cover it either.
+A third module was added later the same day. The fourth run does **not** cover it either; the
+fifth run does.
 - `Purity/PuritySharp.lean` (new, the 15th `Purity` module): `PuritySharp.all_larger204`,
   `all_larger68`, `seedData204`, `seedData68`, `seedG204`, `seedG68`, `bridge204`, `bridge68`. From
   the relaxed seed at scale `L` it gives the original seed at every scale `S ≥ 204·L` (row
@@ -305,8 +307,25 @@ depends on were recompiled into an empty output folder first):
   `0.03·68 + 3.479` are at least `5.519`, and `φ(exp(−5.519)) ≤ 0.008`. With 203 and 67 the bound
   of the invariant is above 0.008 for every admissible `L`. This last statement is not formalized.
 
-The bridge now has 190 modules. A new run of the `Bridge` workflow is needed before the numbers of
-the fourth run can be quoted for the current sources.
+The bridge now has 190 modules.
+
+## Fifth clean build on GitHub's machines, with the three modules added after the fourth run (2026-12-28)
+
+The same workflow ran again on the merge commit `2c29c74`, which contains the three modules above
+(`SEM13BTarget`, `EX02.SU2Running`, `PuritySharp`):
+[run 52204696796](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/runs/52204696796).
+Same runners and versions as the earlier runs; nothing was reused from the author's machine or from
+those runs. (An earlier run on `dcd77c6`, 52178562267, was cancelled in its first stage because it
+did not include `PuritySharp`.)
+- The build ran from 01:54 to 09:05 UTC, in two stages. All 10,187 modules compiled (the 10,184
+  of the fourth run plus the three new ones), with 0 failures. The later stages found nothing left
+  to build.
+- The final job ended at 09:25 UTC and passed (`BRIDGE CHECK PASSED`). The 79 theorems listed in
+  `scripts/CheckAxioms*.lean` and the 11 of `SeedBridge/HB114Audit.lean` depend only on `propext`,
+  `Classical.choice` and `Quot.sound`. No forbidden word was found. `leanchecker` accepted 190/190
+  bridge modules.
+
+As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
 ## Credit lines in four `Purity` headers (2026-12-28)
 
@@ -318,12 +337,15 @@ say so.
   the previous commit (`b58dde2`): no import, declaration or tactic line was touched.
 - The four modules were **not** recompiled after this change, on any machine. Each edited comment
   was checked to parse with Lean `v4.32.0` in a file without imports.
-- Runs of the `Bridge` workflow on earlier commits compiled the earlier text of these comments.
+- Runs of the `Bridge` workflow on earlier commits, including the fifth run above (`2c29c74`),
+  compiled the earlier text of these comments.
 
 ## What was NOT checked yet
 
-- A GitHub run that includes the three modules added after the fourth run (`SEM13BTarget`,
-  `EX02.SU2Running`, `PuritySharp`), and any reading of them by someone else.
+- Any reading, by someone else, of the three modules added after the fourth run (`SEM13BTarget`,
+  `EX02.SU2Running`, `PuritySharp`).
+- A GitHub run on the sources after the credit lines of 2026-12-28 (a comment-only change in four
+  `Purity` headers).
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.
 - An independent reading of the `Purity` modules. Same remark.
