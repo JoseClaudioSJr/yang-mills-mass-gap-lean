@@ -2,6 +2,7 @@ import SylWilson
 import SylWilson64
 import SEM13BPressure
 import SEM13BTarget
+import PuritySharp
 #print axioms Syl.purity_abstract
 #print axioms Syl.R64.purity_abstract
 #print axioms SylWilson.sylPurity
@@ -20,3 +21,9 @@ import SEM13BTarget
 #print axioms SEM13B.beta_ge_log
 #print axioms SEM13B.beta_window
 #print axioms SEM13B.pressure_of_limsup
+#print axioms PuritySharp.all_larger204
+#print axioms PuritySharp.all_larger68
+#print axioms PuritySharp.seedG204
+#print axioms PuritySharp.seedG68
+#print axioms PuritySharp.bridge204
+#print axioms PuritySharp.bridge68

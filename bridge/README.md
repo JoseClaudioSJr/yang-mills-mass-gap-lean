@@ -15,7 +15,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
-| `Purity` (14 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference; `SEM13BTarget` holds consistency checks on that form. |
+| `Purity` (15 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference; `SEM13BTarget` holds consistency checks on that form. `PuritySharp` lowers the scale factors of the composition from 560 and 190 to 204 and 68. |
 | `Dob` (11 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. `DobTrajectory` shows that this range is left on every realized construction. |
 | `EX02` (5 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. `EX02.SU2Running` computes the one-loop coefficient of SU(2) and bounds the couplings of a realized construction. |
 
@@ -44,6 +44,13 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 - `SylWilson.bridge_of_relaxed_proved`, `SylWilson.bridge_of_relaxed64_proved`: the bridge from the
   relaxed seed (`δ ≤ 0.058` with `b₀ ≥ 256`, or `δ ≤ 0.055` with `b₀ ≥ 64`) instead of `δ ≤ 0.008`.
   The relaxed seed is still open.
+- `PuritySharp.all_larger204`, `PuritySharp.all_larger68`: if the four defects at scale `L ≥ 256`
+  are at most 0.058, they are at most 0.008 at every scale `S ≥ 204·L` (row `L ≥ 64`: 0.055 and
+  `S ≥ 68·L`). The first composition (`E7SYL.pregain`, `pregain64`) needs `560·L` and `190·L`,
+  because it uses only the decay rate; this one keeps the constant in the bound of the purity
+  proof. `PuritySharp.bridge204`, `PuritySharp.bridge68`: for a realized construction with relaxed
+  seed data at physical length `ℓ`, the gaps hold at `gapTarget (204·ℓ)` (resp. `gapTarget (68·ℓ)`).
+  This improves a constant. It proves no instance of the seed.
 - `SEM13B.pressure_iff_relaxed`: the relaxed seed of row `L ≥ 256` is equivalent to a bound at one
   lattice length `L = K·d_N`, with a single integer `K ≥ 1` and `d_N` the denominator of the mesh
   (so the box has fixed physical side `K`): `P_R − P_C ≤ 0.003625/L⁴`, where `P_R` and `P_C` are the
@@ -158,8 +165,9 @@ only, `leanchecker` 175/175. It passed a third time on 2026-12-22 on commit `39e
 only, `leanchecker` 185/185. It passed a fourth time on 2026-12-27 on commit `0fe53de`
 (run 52103961790), with the three Lean changes of that day (`DobPhi` edited, `DobTrajectory` and
 `SEM13BPressure` added): 10,184/10,184 modules compiled, standard axioms only, `leanchecker`
-187/187. Details are in `VERIFICATION.md`. Two modules added later that day (`SEM13BTarget`,
-`EX02.SU2Running`) came after that run and have only been checked on the author's machine.
+187/187. Details are in `VERIFICATION.md`. Three modules added later that day (`SEM13BTarget`,
+`EX02.SU2Running`, `PuritySharp`) came after that run and have only been checked on the author's
+machine.
 
 ## Verification record
 
