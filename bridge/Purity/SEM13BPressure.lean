@@ -19,6 +19,9 @@ the mesh (`a_N = 1/d_N`), so that `a_N L = K`.
 
 These are equivalent forms of the open hypothesis. Nothing here proves that `PressureG`, `FixedG`
 or the relaxed seed holds.
+
+Credit: SYLforge (`papers/one-box.tex`, commit 6235f22) for the purity theorem
+(`SylWilson.sylPurity`), which `fixed_iff_relaxed` uses.
 -/
 
 set_option autoImplicit false

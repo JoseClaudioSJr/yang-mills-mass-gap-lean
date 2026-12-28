@@ -308,6 +308,18 @@ depends on were recompiled into an empty output folder first):
 The bridge now has 190 modules. A new run of the `Bridge` workflow is needed before the numbers of
 the fourth run can be quoted for the current sources.
 
+## Credit lines in four `Purity` headers (2026-12-28)
+
+The header comments of `Purity/SylInf.lean`, `Purity/SEM13BPressure.lean`,
+`Purity/SEM13BTarget.lean` and `Purity/PuritySharp.lean` gained one sentence crediting SYLforge.
+These four modules use SYLforge's purity theorem or its Lemma "time", and their headers did not
+say so.
+- Only the header comments changed. Outside them the four files are identical, byte for byte, to
+  the previous commit (`b58dde2`): no import, declaration or tactic line was touched.
+- The four modules were **not** recompiled after this change, on any machine. Each edited comment
+  was checked to parse with Lean `v4.32.0` in a file without imports.
+- Runs of the `Bridge` workflow on earlier commits compiled the earlier text of these comments.
+
 ## What was NOT checked yet
 
 - A GitHub run that includes the three modules added after the fourth run (`SEM13BTarget`,
