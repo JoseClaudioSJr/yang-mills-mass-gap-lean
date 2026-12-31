@@ -4,6 +4,7 @@ title: "Yang–Mills mass gap: a Lean 4 reduction to one finite-volume inequalit
 authors:
   - family-names: "da Silva Junior"
     given-names: "José Cláudio"
+    orcid: "https://orcid.org/0000-0002-5486-0626"
 type: software
 license: MIT
 doi: "10.5281/zenodo.25263851"
