@@ -3,6 +3,7 @@ import SylWilson64
 import SEM13BPressure
 import SEM13BTarget
 import PuritySharp
+import MirrorDoubling
 #print axioms Syl.purity_abstract
 #print axioms Syl.R64.purity_abstract
 #print axioms SylWilson.sylPurity
@@ -27,3 +28,7 @@ import PuritySharp
 #print axioms PuritySharp.seedG68
 #print axioms PuritySharp.bridge204
 #print axioms PuritySharp.bridge68
+#print axioms MirrorDoubling.iterate
+#print axioms MirrorDoubling.pregain
+#print axioms MirrorDoubling.seedG_of_mirror
+#print axioms MirrorDoubling.bridge_of_mirror
