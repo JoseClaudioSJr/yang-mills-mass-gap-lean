@@ -111,7 +111,8 @@ Known caveats:
 - Nobody independent has read the `Purity` modules yet (a second reading by the AI system that
   co-wrote them is recorded in `VERIFICATION.md`). They have been compiled and checked on the
   author's machine and on GitHub's machines (runs 50726392771; with `SEM13BPressure`, 52103961790;
-  with `SEM13BTarget` and `PuritySharp`, 52204696796).
+  with `SEM13BTarget` and `PuritySharp`, 52204696796; with the credit lines of 2026-12-28,
+  52286205353).
 - Nobody independent has read the `Dob` modules yet (same remark). They have been compiled and checked on the
   author's machine and on GitHub's machines (runs 50961715334 and, with `DobTrajectory`, 52103961790).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
@@ -170,7 +171,9 @@ only, `leanchecker` 185/185. It passed a fourth time on 2026-12-27 on commit `0f
 modules added after the fourth run (`SEM13BTarget`, `EX02.SU2Running`, `PuritySharp`):
 10,187/10,187 modules compiled, standard axioms only, `leanchecker` 190/190. Details are in
 `VERIFICATION.md`. After that run, the header comments of four `Purity` modules gained a credit
-line (a comment-only change, not recompiled).
+line (a comment-only change). It passed a sixth time on 2026-12-28 on commit `74ff5cf`
+(run 52286205353), the first run on the sources with those lines: 10,187/10,187 modules compiled,
+standard axioms only, `leanchecker` 190/190.
 
 ## Verification record
 

@@ -335,17 +335,35 @@ These four modules use SYLforge's purity theorem or its Lemma "time", and their 
 say so.
 - Only the header comments changed. Outside them the four files are identical, byte for byte, to
   the previous commit (`b58dde2`): no import, declaration or tactic line was touched.
-- The four modules were **not** recompiled after this change, on any machine. Each edited comment
-  was checked to parse with Lean `v4.32.0` in a file without imports.
+- The four modules were not recompiled on the author's machine after this change. Each edited
+  comment was checked to parse with Lean `v4.32.0` in a file without imports. The sixth run, below,
+  compiled them on GitHub's machines.
 - Runs of the `Bridge` workflow on earlier commits, including the fifth run above (`2c29c74`),
-  compiled the earlier text of these comments.
+  compiled the earlier text of these comments. The sixth run, below, compiled the new text.
+
+## Sixth clean build on GitHub's machines, on the sources with the credit lines (2026-12-28)
+
+The same workflow ran again on the merge commit `74ff5cf`, the first run on sources that contain
+the credit lines above:
+[run 52286205353](https://github.com/JoseClaudioSJr/yang-mills-mass-gap-lean/actions/runs/52286205353).
+Same runners and versions as the earlier runs; nothing was reused from the author's machine or from
+those runs. The set of modules is the same as in the fifth run.
+- The build ran from 11:33 to 18:34 UTC, in two stages. All 10,187 modules compiled, with 0
+  failures. The later stages found nothing left to build.
+- The final job ended at 18:54 UTC and passed (`BRIDGE CHECK PASSED`). The 79 theorems listed in
+  `scripts/CheckAxioms*.lean` and the 11 of `SeedBridge/HB114Audit.lean` depend only on `propext`,
+  `Classical.choice` and `Quot.sound`. No forbidden word was found. `leanchecker` accepted 190/190
+  bridge modules.
+- This record was written on 2027-01-01 from the logs of the run. Between `74ff5cf` and the commit
+  of this record's base (`a554c4d`), no Lean file and no build file changed on `main`: the only
+  changes are in `docs/RELATED_WORK.md`, `.zenodo.json` and `CITATION.cff`.
+
+As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
 ## What was NOT checked yet
 
 - Any reading, by someone else, of the three modules added after the fourth run (`SEM13BTarget`,
   `EX02.SU2Running`, `PuritySharp`).
-- A GitHub run on the sources after the credit lines of 2026-12-28 (a comment-only change in four
-  `Purity` headers).
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
   the AI system that co-wrote them.
 - An independent reading of the `Purity` modules. Same remark.
