@@ -4,6 +4,8 @@
 
 *Updated 2026-12-21: the target is now **D_ret ≤ 0.058** (for some L ≥ 256). The earlier threshold 0.008 is no longer needed, because SYLforge's purity theorem, now formalized in Lean, bridges the gap (§2).*
 
+*Updated 2027-01-02: under an external doubling law of E. Boston III, **D_ret ≤ 0.15** at some L ≥ 1 would suffice (§2). In this repository that law is an explicit hypothesis, so the target stated below is unchanged.*
+
 ## 1. Setting
 - Wilson lattice gauge theory with gauge group SU(2) on a 4D periodic box Λ = L × (2L)³ (time × space).
 - Action β Σ_p (1 − ½ Re Tr U_p), with Haar measure on the links.
@@ -31,11 +33,19 @@ As a formal hypothesis this is a family of inequalities, not a single one: the i
 
 The original threshold **0.008** remains a valid, stronger target, and proving it for some L ≥ 2, under the same conditions on the trajectory and the scale, also suffices.
 
+**A larger threshold through an external doubling law (added 2027-01-02).** The Lean development of E. Boston III ([Clay-Complete-Yang-Mills-III](https://github.com/edwinboston1-svg/Clay-Complete-Yang-Mills-III), commit `38022b0`, module `Aperanton.MirrorsOfTheSliceAndTheBarThirtyOneTwoHundredths4D`, theorem `wilson_box_under_the_mirrors`) states, for every compact group, every representation and every β ≥ 0: if D_ret(L) < 31/200, then D_ret(2L) ≤ (32/5)·D_ret(L)². A. Rivero pointed this route out to us (issue 1 of SYLforge's repository, 1 Jan 2027). Since 0.15 = (5/32)·(24/25), seven doublings give D_ret(128L) ≤ (5/32)·(24/25)¹²⁸ ≈ 0.00084 ≤ 0.008. So D_ret ≤ 0.15 at some L, with no lower bound on L, would give the original seed at scale 128L, and the bridge would apply unchanged.
+- This is Boston's result, not ours. His repository states that the continuum existence and mass-gap endpoint remains open.
+- In this repository the law is the explicit hypothesis `MirrorDoubling.MirrorLaw` (`bridge/Purity/MirrorDoubling.lean`). It is not proved here and it is not an axiom. Under it, `MirrorDoubling.pregain` gives the step from 3/20 to 0.008 at 128 times the scale, and `MirrorDoubling.bridge_of_mirror` gives the gaps at `gapTarget(128·ℓ)` for a realized construction with seed data δ ≤ 3/20 at scales b₀ ≥ 1. Standard axioms only. The purity theorem is not used on this route.
+- We compiled the source module on the author's machine on 2027-01-02 (Lean `v4.35.0`, exit status 0). Its theorems `wilson_box_under_the_mirrors`, `defect_double_mirrors` and `cold_of_box_under_the_mirrors` depend only on `propext`, `Classical.choice` and `Quot.sound`. We did not run `leanchecker` on it and did not read its proofs. See `bridge/VERIFICATION.md`.
+- The two developments cannot be linked as they are: the source uses another Lean version (the bridge uses `v4.32.0`) and its own definition of the lattice model. The passage from its statement to our hypothesis rests on three facts that we checked on paper only: the defect is nonnegative; the four defects, one for each short axis, are equal by the symmetry of the torus; the two normalizations of the Wilson weight give the same defect after a rescaling of β. Until this passage is formalized, the threshold 0.15 is conditional in this repository.
+- A note by Rivero ([arivero/ym-gap](https://github.com/arivero/ym-gap), `notes/box-purity.md`, Section 2A, marked there as a working derivation) states a similar doubling from D_ret ≤ 4/25. It is on paper. We have not formalized it.
+
 **How far can the threshold be relaxed?** These are our own observations (2026-12-21); nobody else has reviewed them.
 - *The purity argument is already at its optimum.* In each step of the induction the three spatial sides grow and the excited weight grows with them, while the time step shrinks it. The barrier condition (`HypC` in `bridge/Purity/SylSpec.lean`) is exactly the infinitesimal balance condition, so it has no slack. The best threshold this argument can give is about **0.0594**, reached as L → ∞, from the fixed point log(1/r) = 3·C(r) with r ≈ 0.03064. The current value 0.058 is within 2.4% of it.
 - *Within the same family of arguments* (growth of the excited weight with the spatial volume, and powers in time), even a cost exactly linear in the volume would give only φ(e⁻³) ≈ **0.0947**. The 3 is the number of spatial directions. That would require new versions of the "cross" and "loss" lemmas.
 - *Absolute ceiling.* No criterion of the form "D_ret(L) ≤ c ⇒ decay", valid for every family with the symmetry and spectral properties used here, can have c ≥ **log 2 ≈ 0.693**. The family Z ≡ 2 (two degenerate vacua) has D_ret = log 2 at every scale and no decay. Between 0.0594 and log 2 the optimal threshold is unknown.
-- *What it is worth.* By a rough numerical estimate (not a proof), 0.058 corresponds to a box of about 1.75 fm and log 2 to about 1.3 fm. Even a threshold near log 2 would leave the seed at weak coupling.
+- *Beyond the purity argument.* The doubling law of the previous paragraph is a different argument. It uses the reflections and quarter turns of the spatial sides, and its threshold is 31/200 = 0.155. This does not contradict the first item, which concerns the purity induction only.
+- *What it is worth.* By a rough numerical estimate (not a proof), 0.058 corresponds to a box of about 1.75 fm, 0.15 to about 1.6 fm and log 2 to about 1.3 fm. Even a threshold near log 2 would leave the seed at weak coupling.
 
 ## 3. What it means (exact reformulation)
 Write the spectrum relative to the vacuum. The vacuum is simple by Perron–Frobenius. Set r_n = e^{−LΔ_n} and R = Σ_{n≥1} r_n. Then exactly
@@ -55,6 +65,7 @@ So the seed D_ret ≤ 0.058 holds essentially iff R ≤ 0.0296. The necessary an
 | D_ret ≤ 0.058 (L ≥ 256) | 0.029425 / 0.029884 | ≤ 2.9% | ≥ 3.510 |
 | D_ret ≤ 0.055 (L ≥ 64) | 0.027882 / 0.028293 | ≤ 2.75% | ≥ 3.565 |
 | D_ret ≤ 0.008 (original) | 0.0040080 / 0.0040161 | ≤ 0.4% | ≥ 5.517 |
+| D_ret ≤ 0.15 (any L; conditional on the doubling law of §2) | 0.077884 / 0.081454 | ≤ 8% | ≥ 2.507 |
 
 **Electric-flux sectors (SU(2)).** The centre ℤ₂ splits the physical space on the spatial torus into 8 sectors e ∈ (ℤ₂)³. Let Z_e(t) = Tr(P_e T^t), p_el = 1 − Z_0(L)/Z(L), and let D_0 be the defect of the neutral sector alone. Then exactly
 

@@ -360,8 +360,74 @@ those runs. The set of modules is the same as in the fifth run.
 
 As with the earlier runs, this is an independent build, not an independent reading of the proofs.
 
+## Lean change after the sixth run (2027-01-02): `MirrorDoubling`
+
+One module was added after the sixth run. **No run of the `Bridge` workflow covers it.**
+- `Purity/MirrorDoubling.lean` (new, the 16th `Purity` module): `MirrorDoubling.MirrorLawAt`,
+  `MirrorLaw` (definitions of the hypothesis), `iterate`, `pregain`, `seedData_of_mirror`,
+  `seedData_of_mirror_ell`, `seedG_of_mirror`, `bridge_of_mirror`. Under the hypothesis `MirrorLaw`,
+  a seed `≤ 3/20` at scale `b ≥ 1` gives the original seed (`0.008`) at scale `128·b`, and the
+  bridge applies at `gapTarget (128·ℓ)`. It imports `E7SYL` only and changes no existing module.
+  It proves no instance of the seed and no instance of the law.
+
+`MirrorLaw` is an explicit `Prop`. It is not an axiom and it is not proved in this package. Its
+source is the theorem `wilson_box_under_the_mirrors` of E. Boston III (next section). The header of
+the module lists the three facts used to pass from the source statement to `MirrorLaw`; they were
+checked on paper only.
+
+Checks, on the author's machine only (Docker without network, Lean `v4.32.0`, against the oleans of
+the other modules; Mathlib, the upstream and the rest of the bridge were not recompiled):
+- `E7SYL` and `MirrorDoubling` were compiled into an empty output folder, both with exit status 0.
+  The compiled source of `MirrorDoubling` has sha256 `54b38362…9dc9`, which is the committed file.
+- `iterate`, `pregain`, `seedData_of_mirror`, `seedG_of_mirror` and `bridge_of_mirror` depend only on
+  `propext`, `Classical.choice` and `Quot.sound`. `scripts/CheckAxiomsPurity.lean` now lists 28
+  theorems (four of them from this module); the script itself was not rerun as a whole.
+- `leanchecker` accepted the module.
+- The module was compiled against `a554c4d`. The commits added to `main` since then changed no
+  Lean file and no build file.
+- The arithmetic was checked independently: `3/20 = (5/32)·(24/25)` and
+  `(5/32)·(24/25)^128 ≈ 0.00084 ≤ 0.008`.
+- The module was written and checked by the AI system that co-wrote the bridge. Nobody else has
+  read it.
+
+The bridge now has 191 modules.
+
+## Local build of the source of the mirror law (2027-01-02)
+
+The source of `MirrorLaw` is a separate Lean development:
+`edwinboston1-svg/Clay-Complete-Yang-Mills-III`, commit
+`38022b0cbc0512a31159b898cacdfb0f23f3ad51a53c369e66a3f443544522c1`, module
+`Aperanton.MirrorsOfTheSliceAndTheBarThirtyOneTwoHundredths4D`. Its README says that a fresh build
+is still required to reproduce its own verification records. We built that one module with its
+imports. This is a check of an external statement; it is not part of the bridge and the `Bridge`
+workflow does not repeat it.
+- Setup: the author's machine (macOS, arm64), the repository's own pins (Lean `v4.35.0`, its
+  Mathlib manifest), Mathlib from `lake exe cache get`, then
+  `lake build Aperanton.MirrorsOfTheSliceAndTheBarThirtyOneTwoHundredths4D`.
+- The module and its imports inside the repository are 1,132 modules. A text search of these
+  sources found no `sorry`, `axiom` or `native_decide`.
+- The build stopped twice (the second time because the machine restarted) and was resumed with
+  the same command; Lake reuses the files already built. It ended on 2027-01-02 at 12:53 (UTC−3) with
+  `Build completed successfully (10178 jobs)` and exit status 0.
+- `#print axioms`, run with `lake env lean` in a file importing the module, reports only `propext`,
+  `Classical.choice` and `Quot.sound` for `wilson_box_under_the_mirrors`, `defect_double_mirrors`
+  and `cold_of_box_under_the_mirrors`.
+- The printed statement of `wilson_box_under_the_mirrors`: for a compact Hausdorff second-countable
+  topological group `G`, a continuous unitary representation `R`, `0 ≤ β` and `0 < N`, if
+  `swapDefect4D G (charPlaq G R) β N < 31/200` then
+  `swapDefect4D … (2N) ≤ 32/5 · (swapDefect4D … N)²`, and some `M > 0` has defect `≤ 1/80`.
+
+Not done for this source: `leanchecker`; a build on another machine; a build of the rest of that
+repository (3,602 modules); any reading of the proofs; a formal proof that `swapDefect4D` is the
+defect `seed0 … seed3` of this package. The last point is the paper step described in the header of
+`MirrorDoubling`.
+
 ## What was NOT checked yet
 
+- A run of the `Bridge` workflow on sources that contain `MirrorDoubling`, and any reading of that
+  module by someone else.
+- A formal link between `MirrorDoubling.MirrorLaw` and its external source (different Lean version
+  and different lattice model; see the two sections above).
 - Any reading, by someone else, of the three modules added after the fourth run (`SEM13BTarget`,
   `EX02.SU2Running`, `PuritySharp`).
 - An independent reading of the `Dob` modules. The only second reading so far is the one above, by
