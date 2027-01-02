@@ -1,8 +1,8 @@
 # Project status
 
-*Last updated: 2026-12-28. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
+*Last updated: 2027-01-02. This file is updated as results are audited. Labels are strict: nothing moves to ✅ without an independent audit.*
 
-**What this project is NOT.** It is not a solution of the Yang–Mills mass gap problem. It is a reduction of that problem to one explicit finite-volume inequality, the "seed", together with formal (Lean 4) verification of the reduction. The seed is open, and we believe it contains the core difficulty of the problem.
+**What this project is NOT.** It is not a solution of the Yang–Mills mass gap problem. It is a reduction of that problem to an explicit finite-volume condition, the "seed", together with formal (Lean 4) verification of the reduction. The seed is open, and we believe it contains the core difficulty of the problem. The seed is one inequality on a ratio of partition functions, but the formal hypothesis asks for it on a family of lattices (every short axis, every sufficiently fine lattice, infinitely many periods): see [SEED_CHALLENGE.md](SEED_CHALLENGE.md), §2.
 
 *Formal sources for the bridge, the E8 machine and PURE-1/2/3 are in [`bridge/`](../bridge/README.md), with a verification record in [`bridge/VERIFICATION.md`](../bridge/VERIFICATION.md).*
 
@@ -29,10 +29,11 @@
 
 ## Known limitations (read before citing)
 1. The seed at the coupling relevant for the continuum construction is open. All strong-coupling results are at fixed lattice spacing.
-2. What is known about non-triviality of the continuum limit is limited. The upstream statement includes short-distance conditions on the trace field (`TraceTest`). From them we derived in Lean that every limit it produces has a state orthogonal to the vacuum with nonzero energy-momentum. This rules out a theory containing only the vacuum. It does not give a mass gap, and we have not proved separately that the limit is interacting (non-Gaussian). The Lean files are in [`bridge/EX02/`](../bridge/EX02) and do not use the seed. (An earlier version of this page said that non-triviality depends on the seed. That was wrong.)
+2. What is known about non-triviality of the continuum limit is limited. The upstream statement includes short-distance conditions on the trace field (`TraceTest`). From them we derived in Lean that every limit it produces has a state orthogonal to the vacuum with nonzero energy-momentum. This rules out a theory containing only the vacuum. It does not give a mass gap, and we have not proved separately that the limit is interacting (non-Gaussian). The Lean files are in [`bridge/EX02/`](../bridge/EX02) and do not use the seed. (An earlier version of this page said that non-triviality depends on the seed. That was wrong.) S. Ohta ([arXiv:2612.40437](https://arxiv.org/abs/2612.40437), 24 Dec 2026) proves the same conclusion, which he calls finite mass, for the submission of 27 October, where it is harder: see limitation 6 and [RELATED_WORK.md](RELATED_WORK.md).
 3. "Compiles in Lean" means the formal statements are proved. It does not by itself mean the formal statements match the physical problem; see the notes on statement fidelity.
 4. Monte Carlo data, where mentioned, is never used as proof.
 5. The finite-volume seed strategy predates this project (OpenAI families 215 and 268; Grover; rStation; Ursachi; Bhattacharjee et al., 4Y-M; Rajabu; SYLforge). Both the higher-dimensional recursion and the rectangular ratio D_ret appeared elsewhere first. See [RELATED_WORK.md](RELATED_WORK.md). No priority is claimed.
+6. The formal sources in `bridge/` (the bridge, the single-phase theorem, the purity composition, `EX02`) are stated over the upstream submission of 4 November 2026 (`OpenAI-YM-20261104`, commit `c1bb5a5`). The Yang–Mills group's assessment of 10 November 2026 covers the earlier submission of 27 October; for the November submission the group's index lists a separate summary dated 25 November 2026. The two public specifications are not identical. For example, the November `TraceTest` (`lean/YangMills/CorrelationHierarchy.lean`) has a clause `linearInsertion`, which makes the correlations linear in a grade-four insertion. The October `TraceTest` (`ChallengeSpec.lean`, archive `OpenAI-YM-20261028` at commit `3456e5e`) has no such clause. Our `EX02` proof uses it. We have not restated the bridge over the October submission.
 
 ## Existence check
 Run of 2026-12-20, following the upstream `NOTES.md`, with the pinned tool versions (Lean 4.32.0, comparator `07bc4ea`, lean4export `4e79152`, landrun `5ed4a3d`). Before the run, all 37,673 entries of the upstream `SOURCES.sha256` matched.

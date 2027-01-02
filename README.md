@@ -5,8 +5,9 @@
 
 *Cite as:* J. C. da Silva Junior, *Yang–Mills mass gap: a Lean 4 reduction to one finite-volume inequality*, Zenodo, [doi:10.5281/zenodo.25263851](https://doi.org/10.5281/zenodo.25263851) (all versions; v0.2.1 is [doi:10.5281/zenodo.25508176](https://doi.org/10.5281/zenodo.25508176)). This is a conditional reduction, not a solution of the problem.
 **What this is.** A Lean 4 / Mathlib project that reduces the mass gap of four-dimensional
-Yang–Mills theory to one explicit finite-volume inequality on the lattice, the **seed**. The
-reduction is formally verified. The seed is **open**, and **no proof of the mass gap is claimed**.
+Yang–Mills theory to an explicit finite-volume condition on the lattice, the **seed**: one
+inequality on a ratio of partition functions, required for a family of lattices along the continuum
+trajectory (the quantifiers are spelled out below). The reduction is formally verified. The seed is **open**, and **no proof of the mass gap is claimed**.
 
 | | |
 |---|---|
@@ -34,9 +35,16 @@ D_ret(L) ≤ 0.058
 (or an `L ≥ 64` with `D_ret(L) ≤ 0.055`).
 
 In words: at temperature `1/L`, in a spatial box of side `2L`, at most about 2.9% of the thermal
-weight may sit in excited states. The formal hypothesis (`E7SYL.RelaxedSeedG`) asks for more than
-the inequality at one `L`. Its exact form, the controls and the approaches already examined are in
-[`docs/SEED_CHALLENGE.md`](docs/SEED_CHALLENGE.md).
+weight may sit in excited states.
+
+**The formal hypothesis is a family of such inequalities, not a single one.** For one construction
+realizing the upstream specification, `E7SYL.RelaxedSeedG` asks for one `δ ≤ 0.058`, one physical
+length `ℓ` and an infinite set of periods such that, for each of these periods and every
+sufficiently fine lattice, all four rectangular defects (one for each choice of the short axis) are
+`≤ δ` at some lattice scale `b₀ ≥ 256` with `(mesh)·b₀ ≤ ℓ`. The coupling changes with the lattice,
+so these are inequalities at infinitely many couplings. The title of the Zenodo record says "one
+finite-volume inequality"; it should be read in this sense. The controls and the approaches already
+examined are in [`docs/SEED_CHALLENGE.md`](docs/SEED_CHALLENGE.md).
 
 What is known about it:
 
@@ -74,6 +82,15 @@ The top-level library (`YangMillsMassGap/`) is written directly against the publ
 commit `3456e5e`). That construction proves existence (Wightman axioms W0–W3 in a selected phase)
 but **not** a mass gap. This library does not prove one either: it builds the spectral interface a
 proof would plug into.
+
+**Two upstream submissions.** This top-level library uses the submission that the Yang–Mills group
+received on 27 October 2026 (archive `OpenAI-YM-20261028`). That is the submission covered by the
+group's assessment of 10 November 2026. The bridge in [`bridge/`](bridge/README.md) is stated over
+the later submission of 4 November 2026
+([yang-mills-group/OpenAI-YM-20261104](https://github.com/yang-mills-group/OpenAI-YM-20261104),
+commit `c1bb5a5`), for which the group's index lists a separate summary dated 25 November 2026.
+The two public specifications are not identical. One difference that matters here is recorded in
+[`docs/STATUS.md`](docs/STATUS.md), limitation 6.
 
 Definitions (`YangMillsMassGap/Gap.lean`):
 
