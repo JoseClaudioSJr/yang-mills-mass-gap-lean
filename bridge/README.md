@@ -116,12 +116,18 @@ Known caveats:
 - Nobody independent has read the `Dob` modules yet (same remark). They have been compiled and checked on the
   author's machine and on GitHub's machines (runs 50961715334 and, with `DobTrajectory`, 52103961790).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
-  is interacting (non-Gaussian).
+  is interacting (non-Gaussian). S. Ohta ([arXiv:2612.40437](https://arxiv.org/abs/2612.40437),
+  24 Dec 2026) proved the same conclusion independently for the submission of 27 October, whose
+  specification lacks the `linearInsertion` clause that our proof uses. See
+  [`docs/RELATED_WORK.md`](../docs/RELATED_WORK.md).
+- All statements here are over the submission of 4 November 2026. The Yang–Mills group's
+  assessment of 10 November 2026 covers the earlier submission of 27 October
+  (`OpenAI-YM-20261028`). See [`docs/STATUS.md`](../docs/STATUS.md), limitation 6.
 
 ## Dependencies (pinned)
 
 - Lean `v4.32.0` (`lean-toolchain`).
-- Upstream construction: `yang-mills-group/OpenAI-YM-20261104` at commit
+- Upstream construction (submission of 4 November 2026): `yang-mills-group/OpenAI-YM-20261104` at commit
   `c1bb5a5566b2bad9d593980d470439f815895317`, subdirectory `lean/` (Apache-2.0). It is **not
   copied** here and no upstream file is modified.
 - Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`.
