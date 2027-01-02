@@ -56,9 +56,13 @@ What is known about it:
   continuum trajectory, where the seed is open.
 - **The threshold was 0.008 and is now 0.058.** This uses SYLforge's purity theorem, which is
   their result. The Lean formalization is in [`bridge/Purity`](bridge/Purity).
+- **Under an external doubling law, 0.15 would suffice.** The law is a theorem of E. Boston III's
+  separate Lean development. Here it is only an explicit hypothesis
+  (`bridge/Purity/MirrorDoubling.lean`), so the threshold above is unchanged. See
+  [`docs/SEED_CHALLENGE.md`](docs/SEED_CHALLENGE.md), §2.
 
-Both Lean items were compiled from scratch on GitHub's machines. An independent reading of the
-proofs is still pending.
+The first two Lean items were compiled from scratch on GitHub's machines. `MirrorDoubling` has been
+compiled on the author's machine only. An independent reading of the proofs is still pending.
 
 ## Where to read more
 

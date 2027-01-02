@@ -15,7 +15,7 @@ and independent auditing. Everything here is meant to be re-checked by machine.
 | `MassGapBridge` (45 modules) | Downstream interface to the upstream construction: transfer kernel, gauge projection, OS/thermal/replica machinery. |
 | `Corridor` (48 modules, namespace `YangMillsMassGap`) | Lattice corridor: SU(2) Wilson setup, reflection positivity, spectral lemmas, the E8 amplification machine. |
 | `SeedBridge` (66 modules) | The HB-095…HB-114 chain ending in the bridge theorems, PURE-1/2/3 (seed ⇒ electric/neutral targets via physical sectors), and the single-phase theorem (`SinglePhase`, `SPVac`, `SPLat`, `SPPhase`, `SPPoints`, `SPBridge`, `MultiCluster`). |
-| `Purity` (15 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference; `SEM13BTarget` holds consistency checks on that form. `PuritySharp` lowers the scale factors of the composition from 560 and 190 to 204 and 68. |
+| `Purity` (16 modules) | SYLforge's "purity" theorem (rows `L ≥ 256` and `L ≥ 64`) for the Wilson free energy, and its composition with the bridge: the seed threshold relaxes from 0.008 to 0.058 (or 0.055). `SEM13BPressure` restates the relaxed seed at one fixed physical box, as a bound on a pressure difference; `SEM13BTarget` holds consistency checks on that form. `PuritySharp` lowers the scale factors of the composition from 560 and 190 to 204 and 68. `MirrorDoubling` takes an external doubling law (E. Boston III) as an explicit hypothesis and derives the original seed from a seed `≤ 3/20` at any scale. |
 | `Dob` (11 modules) | The seed at very strong coupling, by Dobrushin comparison in total variation: `D_ret(512) ≤ 0.008` for `0 ≤ β ≤ 1/100`, every gauge group. Independent of the seed hypothesis. `DobTrajectory` shows that this range is left on every realized construction. |
 | `EX02` (5 modules) | Two facts about the upstream existence theorem, independent of the seed: SU(2) satisfies its hypotheses, and every limit it produces has an excited state. `EX02.SU2Running` computes the one-loop coefficient of SU(2) and bounds the couplings of a realized construction. |
 
@@ -51,6 +51,17 @@ and independent auditing. Everything here is meant to be re-checked by machine.
   proof. `PuritySharp.bridge204`, `PuritySharp.bridge68`: for a realized construction with relaxed
   seed data at physical length `ℓ`, the gaps hold at `gapTarget (204·ℓ)` (resp. `gapTarget (68·ℓ)`).
   This improves a constant. It proves no instance of the seed.
+- `MirrorDoubling.MirrorLaw` is a hypothesis, not a theorem: for every `β > 0`, if the four
+  rectangular defects at scale `L` are at most `δ < 31/200`, then at scale `2L` they are at most
+  `(32/5)·δ²`. Its source is E. Boston III's theorem `wilson_box_under_the_mirrors`
+  (`edwinboston1-svg/Clay-Complete-Yang-Mills-III`, commit `38022b0`), which is stated over another
+  Lean version and another definition of the lattice model; the passage to this form is checked on
+  paper only (see the header of the module). `MirrorDoubling.pregain`: under the law, a seed
+  `≤ 3/20` at scale `b ≥ 1` gives a seed `≤ 0.008` at scale `128·b`.
+  `MirrorDoubling.bridge_of_mirror`: under the law, for a realized construction with seed data
+  `δ ≤ 3/20`, `b₀ ≥ 1` at physical length `ℓ`, the gaps hold at `gapTarget (128·ℓ)`. The purity
+  theorem is not used on this route. The route was pointed out by A. Rivero. It proves no instance
+  of the seed and no instance of the law.
 - `SEM13B.pressure_iff_relaxed`: the relaxed seed of row `L ≥ 256` is equivalent to a bound at one
   lattice length `L = K·d_N`, with a single integer `K ≥ 1` and `d_N` the denominator of the mesh
   (so the box has fixed physical side `K`): `P_R − P_C ≤ 0.003625/L⁴`, where `P_R` and `P_C` are the
@@ -113,6 +124,9 @@ Known caveats:
   author's machine and on GitHub's machines (runs 50726392771; with `SEM13BPressure`, 52103961790;
   with `SEM13BTarget` and `PuritySharp`, 52204696796; with the credit lines of 2026-12-28,
   52286205353).
+- `MirrorDoubling` (added 2027-01-02) has been compiled and checked on the author's machine only.
+  No run of the `Bridge` workflow covers it yet, and nobody else has read it. Its theorems are
+  conditional on `MirrorLaw`, which this package does not prove.
 - Nobody independent has read the `Dob` modules yet (same remark). They have been compiled and checked on the
   author's machine and on GitHub's machines (runs 50961715334 and, with `DobTrajectory`, 52103961790).
 - `EX02` rules out a vacuum-only limit. It gives no mass gap, and it does not show that the limit
@@ -179,7 +193,8 @@ modules added after the fourth run (`SEM13BTarget`, `EX02.SU2Running`, `PuritySh
 `VERIFICATION.md`. After that run, the header comments of four `Purity` modules gained a credit
 line (a comment-only change). It passed a sixth time on 2026-12-28 on commit `74ff5cf`
 (run 52286205353), the first run on the sources with those lines: 10,187/10,187 modules compiled,
-standard axioms only, `leanchecker` 190/190.
+standard axioms only, `leanchecker` 190/190. The module `MirrorDoubling`, added on 2027-01-02, is
+not covered by any of these runs.
 
 ## Verification record
 
@@ -191,4 +206,5 @@ what remains unchecked (for instance, a from-scratch `lake build` of this packag
 `provenance.json` maps every module to the working file it was copied from. Module contents are
 byte-identical copies of the audited working versions, except for the `HB114Aux` / `HB114Final`
 split and the single-phase modules described in `VERIFICATION.md`. The `Purity` modules come from
-the author's working folder for this formalization.
+the author's working folder for this formalization, except `MirrorDoubling`, which was written in
+this repository.

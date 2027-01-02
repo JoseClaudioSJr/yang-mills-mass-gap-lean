@@ -186,7 +186,8 @@
   "SylWilson64",
   "SEM13BPressure",
   "SEM13BTarget",
-  "PuritySharp"
+  "PuritySharp",
+  "MirrorDoubling"
  ],
  "Dob": [
   "DobCore",
@@ -381,6 +382,7 @@
   "SEM13BPressure": "YM-recuperado/SEM13B_D/recebido/SEM13BPressure.lean (draft of 2026-12-27; header comment rewritten, two tactic lines cleaned, #print axioms lines moved to scripts/CheckAxiomsPurity.lean)",
   "SEM13BTarget": "YM-recuperado/SEM13B_D/CheckSEM13B.lean (test file of the check of 2026-12-27; axiom-audit command removed, namespace changed to SEM13B, comments translated)",
   "PuritySharp": "YM-recuperado/PURITY_SHARP/recebido/bridge/scripts/PuritySharp.lean (draft of 2026-12-27, received as a script; header comment rewritten, #print axioms lines moved to scripts/CheckAxiomsPurity.lean, seedData204_ell, seedData68_ell, bridge204 and bridge68 added)",
+  "MirrorDoubling": "written in this repository (2027-01-01); the doubling law of E. Boston III enters as the explicit hypothesis MirrorLaw",
   "DobCore": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobCore.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
   "DobTV": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobTV.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
   "DobGibbs": "YM-recuperado/YM_corredor_v1/ENVIAR_fecho/lean/DobGibbs.lean (#print axioms lines moved to scripts/CheckAxiomsDob.lean)",
